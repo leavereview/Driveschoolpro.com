@@ -28,7 +28,9 @@ DriveSchoolPro is a product of JOHN POWELL LTD (company number 05408918, England
 ## Features
 
 - [All features](https://driveschoolpro.com/features/): Every feature, arranged by when an instructor uses it
-- [Lesson scheduling](https://driveschoolpro.com/features/scheduling/): Drag-and-drop diary with conflict checks on pupil, instructor and vehicle
+- [Lesson scheduling](https://driveschoolpro.com/features/scheduling/): Drag-and-drop diary with conflict checks on pupil, instructor and vehicle; any start time in 5-minute steps; block time from a free slot; one-way calendar feed for Google, Apple and Outlook; search across pupils, lessons and payments
+- [Lesson reminders](https://driveschoolpro.com/features/lesson-reminders/): Email reminder the day before every lesson and the 11 automatic messages pupils receive; timing and wording are fixed; text and WhatsApp reminders coming soon
+- [Pupil import](https://driveschoolpro.com/features/pupil-import/): Import pupils, booked and past lessons and unused prepaid hours from Total Drive and MyDriveTime CSV exports; old payments kept as a note, not as payments; pupils only from other spreadsheets
 - [Online booking](https://driveschoolpro.com/features/online-booking/): Pupils book from the instructor's website or their portal, into free times only
 - [Taking lesson payments online](https://driveschoolpro.com/features/getting-paid/): Card payments via Stripe, lesson blocks, pay-links and chasing unpaid lessons (UK guide)
 - [DVSA progress tracking](https://driveschoolpro.com/features/progress-tracking/): All 27 DVSA competencies on a six-level scale, visible to the pupil
@@ -36,7 +38,7 @@ DriveSchoolPro is a product of JOHN POWELL LTD (company number 05408918, England
 - [Lesson packages and block bookings](https://driveschoolpro.com/features/lesson-packages/): Pupils buy lesson blocks by card; balances count down after each lesson
 - [Pupil app](https://driveschoolpro.com/features/pupil-app/): What learners see in the app (iPhone, Android, web): next lesson, DVSA progress, booking, payments and messages
 - [Google review requests](https://driveschoolpro.com/features/reviews/): Review request emailed to pupils who have just passed their test
-- [Vehicle tracking](https://driveschoolpro.com/features/vehicles/): MOT, road tax, insurance and servicing for each training car
+- [Vehicle tracking](https://driveschoolpro.com/features/vehicles/): MOT, road tax, insurance and next-service dates for each training car
 
 ## DVSA Skills Reference
 
@@ -56,8 +58,8 @@ Comparisons use each vendor's own public website, with the date checked shown on
 - [All comparisons](https://driveschoolpro.com/compare/): Index of every comparison page
 - [Total Drive vs DriveSchoolPro, and alternatives](https://driveschoolpro.com/compare/total-drive/): Feature comparison plus UK alternatives to Total Drive
 - [MyDriveTime vs DriveSchoolPro, and alternatives](https://driveschoolpro.com/compare/my-drive-time/): Feature comparison plus UK alternatives to MyDriveTime (My Drive Time)
-- [Total Drive alternative: switching to DriveSchoolPro](https://driveschoolpro.com/switch/total-drive/): How to move from Total Drive: upload Total Drive's pupil export as it is (pupils only, not lessons or payments), what comes across and what doesn't, prices and trainee offers dated 12 Nov 2026
-- [MyDriveTime alternative: switching to DriveSchoolPro](https://driveschoolpro.com/switch/mydrivetime/): How to move from MyDriveTime (My Drive Time): upload its students export as it is, what comes across and what doesn't, prices dated 12 Nov 2026
+- [Total Drive alternative: switching to DriveSchoolPro](https://driveschoolpro.com/switch/total-drive/): How to move from Total Drive: upload Total Drive's pupil, lesson and finance exports as they are (pupils, booked and past lessons, unused prepaid hours; old payments kept as a note), what comes across and what doesn't, prices and trainee offers dated 12 Nov 2026
+- [MyDriveTime alternative: switching to DriveSchoolPro](https://driveschoolpro.com/switch/mydrivetime/): How to move from MyDriveTime (My Drive Time): upload its students, diary and income exports as they are (pupils, booked and past lessons, unused prepaid hours; old payments kept as a note), what comes across and what doesn't, prices dated 12 Nov 2026
 - [GoRoadie Pro vs DriveSchoolPro, and alternatives](https://driveschoolpro.com/compare/goroadie/): Feature comparison plus UK alternatives to GoRoadie Pro
 - [Total Drive vs My Drive Time](https://driveschoolpro.com/compare/total-drive-vs-mydrivetime/): Neutral three-way comparison of Total Drive, My Drive Time and DriveSchoolPro; no competitor prices quoted
 - [DriveSchoolPro vs ADI Network](https://driveschoolpro.com/compare/adi-network/): The free PassMeFast instructor app compared

@@ -125,7 +125,7 @@ Go to [DriveSchoolPro and get started free](https://app.driveschoolpro.com/signu
 - Set your working days and hours (block out days you never teach)
 - Set your standard lesson price
 - Configure your cancellation policy message if you have one
-- Set up automated reminder timing (24 hours before and 2 hours before are the standard settings)
+- Check how the software's automatic reminders work (a reminder the day before is the usual minimum; some apps add a second one closer to the lesson)
 
 This takes around 10 minutes. Do not try to do everything on day one — just get the basics configured.
 

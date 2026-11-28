@@ -73,7 +73,7 @@ const faqs = [
   },
   {
     question: 'Can I import my pupils from another system?',
-    answer: "Yes. The account owner can import a pupil list from a CSV file, with ready-made options for Total Drive and MyDriveTime exports and a general option for any spreadsheet. The import brings in pupils only, not lesson history or payments.",
+    answer: "Yes. The account owner can import a pupil list from a CSV file, with ready-made options for Total Drive and MyDriveTime exports and a general option for any spreadsheet. From Total Drive and MyDriveTime it can also bring booked lessons, past lessons as read-only history and lesson time a pupil has already paid for. Old payments are saved as a note on each pupil, not as payments or invoices.",
     links: [{ text: 'Company fact sheet', url: '/about/facts/' }],
   },
   {
@@ -122,7 +122,7 @@ const softwareSchema = {
   description="Driving school CRM for UK instructors and schools: one record per pupil with lessons, notes, DVSA progress, balance and messages. Free until 31 March 2027."
   image="/images/marketing/student-list.webp"
   publishedDate="2026-11-24"
-  modifiedDate="2026-11-24"
+  modifiedDate="2026-11-28"
   showUpdated
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -263,7 +263,7 @@ const softwareSchema = {
         <li>A learner who books through the booking button on your website arrives as a pupil record straight away, with the name, email, phone number and pick-up address they gave, and their first lesson already in the diary. See <a href="/features/online-booking/" class="text-brand-red hover:underline">online booking</a>.</li>
         <li>A learner who signs up on your school's own registration page also gets a record, and can then book and pay from the app.</li>
         <li>You can add a pupil yourself in a minute, record where they heard about you, and invite them to the app by email from their record.</li>
-        <li>Moving from another system? The account owner can import a pupil list from a CSV file, with ready-made options for Total Drive and MyDriveTime exports.</li>
+        <li>Moving from another system? The account owner can import a pupil list from a CSV file, with ready-made options for Total Drive and MyDriveTime exports that also bring lessons and lesson time already paid for. See <a href="/features/pupil-import/" class="text-brand-red hover:underline">pupil import</a>.</li>
       </ul>
       <h3 class="text-xl font-semibold text-brand-navy mb-2">What it doesn't do</h3>
       <p class="text-lg text-gray-600">

@@ -99,6 +99,23 @@ const FORBIDDEN = [
   ['our two-way', 'calendar feed is one-way only'],
   ['instantly updates your calendar', 'calendar apps refresh subscribed feeds on their own schedule'],
   ['updates instantly in google calendar', 'calendar apps refresh subscribed feeds on their own schedule'],
+  // 2026-11-28 scan against app @ d57095202. Notification rules are hardcoded for every
+  // school (src/lib/notifications/rule-defaults.ts, #1434): no per-school timing or wording.
+  // The site said "configurable timing" / "you choose how far ahead" in 12 places.
+  ['with configurable timing', 'reminder timing is fixed for every school (rule-defaults.ts)'],
+  ['reminders with configurable', 'reminder timing is fixed for every school (rule-defaults.ts)'],
+  ['you choose how far in advance', 'reminder timing is fixed for every school (rule-defaults.ts)'],
+  ['you control how far in advance', 'reminder timing is fixed for every school (rule-defaults.ts)'],
+  // Removed from the app on 24 Nov 2026 (#2345 A, D, B). Service DATES on a vehicle remain.
+  ['document storage is coming soon', 'pupil documents were removed (#2345 A), not upcoming'],
+  ['a maintenance log', 'vehicle maintenance log was removed (#2345 D)'],
+  ['saved message templates you', 'message templates were removed (#2345 B)'],
+  // "On my way / Running late / Arrived" quick messages sit behind PUPIL_SMS_REMINDERS_ENABLED,
+  // which is unset in Production.
+  ['running late, on my way', 'quick messages are behind PUPIL_SMS_REMINDERS_ENABLED (off)'],
+  // Importer (#2221): payment history lands as a note; prepaid hours are applied by hand.
+  ['imports your payments', 'imported payment history is a note, not Payment rows (#2221 slice 6)'],
+  ['hours are applied automatically', 'imported prepaid hours are applied by hand (#2221 slice 5)'],
   // No per-pupil switch for AI briefings exists anywhere in validations, config
   // or schema.prisma. Claimed on two pages before this scan.
   ['turned off per pupil', 'no per-pupil briefing toggle exists'],

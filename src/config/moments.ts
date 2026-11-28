@@ -65,7 +65,7 @@ export const MOMENTS: Record<MomentId, Moment> = {
     eyebrow: 'The night before',
     pain: 'A no-show is an hour you don’t get back.',
     headline: 'Reminded without you sending a text.',
-    body: 'Every pupil gets an email reminder before every lesson, automatically — you choose how far ahead.',
+    body: 'Every pupil gets an email reminder the day before every lesson, automatically.',
     media: { kind: 'none' },
   },
   diary: {

@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     question: 'Does the diary app send lesson reminders by text?',
-    answer: `Reminders go out automatically before every lesson, and you choose how far in advance. Today they go by email, on every plan including Free. Text and WhatsApp reminders are coming soon on the paid ${PRICING.solo.name} and ${PRICING.school.name} plans.`,
+    answer: `Reminders go out automatically the day before every lesson. Today they go by email, on every plan including Free. Text and WhatsApp reminders are coming soon on the paid ${PRICING.solo.name} and ${PRICING.school.name} plans.`,
     links: [{ text: 'Scheduling features', url: '/features/scheduling/' }],
   },
   {
@@ -135,7 +135,7 @@ const softwareSchema = {
   description="An ADI diary app for web, iPhone and Android that blocks double-bookings of pupil, instructor and car and emails reminders. Free until 31 March 2027."
   image="/images/marketing/calendar-week-view.webp"
   publishedDate="2026-10-16"
-  modifiedDate="2026-11-19"
+  modifiedDate="2026-11-28"
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
@@ -374,7 +374,7 @@ const softwareSchema = {
 
         <p>
           Automatic email reminders go out before every lesson (text and WhatsApp coming soon on
-          {PRICING.solo.name} and {PRICING.school.name}), and you choose how far in advance. When
+          {PRICING.solo.name} and {PRICING.school.name}), the day before each one. When
           you drag a lesson to a new time, the reminder moves with it. Email reminders are on every
           plan, including Free. For more on cutting missed lessons, read
           <a href="/blog/reduce-driving-lesson-no-shows/" class="text-brand-red hover:underline">how to reduce driving lesson no-shows</a>.
