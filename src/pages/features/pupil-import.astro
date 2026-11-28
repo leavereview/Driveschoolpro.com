@@ -1,0 +1,224 @@
+---
+// /features/pupil-import/ — what the importer (Settings > Import Pupils) brings across.
+// Facts checked against the app on 28 Nov 2026 (driveschoolpro @ d57095202):
+//  - owner only (lib/students/pupil-import-offer.ts PUPIL_IMPORTER_ROLES)
+//  - presets: Total Drive, MyDriveTime, "Other spreadsheet"; CSV only, no Excel
+//  - 1,000 pupils per file (lib/import/csv.ts), 10,000 lessons or payments per file (lib/import/bundle.ts)
+//  - future lessons -> SCHEDULED, clashes skipped; past lessons -> read-only £0 history
+//  - prepaid hours -> "Hours brought across" package, applied by hand with Use package
+//  - payment history -> dated list in the pupil's notes; no Payment/Invoice rows; expenses skipped
+//  - no undo; nothing is sent to pupils by the import itself
+// Never claim: Excel upload, undo, payments imported as payments, hours applied automatically.
+import { OFFER } from '../../config/offer';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
+
+const faqs = [
+  {
+    question: "Which systems can I import from?",
+    answer: "There are ready-made options for Total Drive and MyDriveTime, which read those apps' export files exactly as they come out. For anything else, including a spreadsheet you keep yourself, choose Other spreadsheet and match your columns to ours. That route brings in pupils only.",
+    links: [{ text: 'Switching from Total Drive', url: '/switch/total-drive/' }, { text: 'Switching from MyDriveTime', url: '/switch/mydrivetime/' }]
+  },
+  {
+    question: "Does it take Excel files?",
+    answer: "No, CSV files only. Total Drive and MyDriveTime both export CSV, so there is nothing to convert. If your own list is in Excel or Google Sheets, save a copy as CSV first. Don't open and re-save a Total Drive export, though: its file has no header row and is read by column position.",
+    links: []
+  },
+  {
+    question: "Will my pupils be emailed when I import them?",
+    answer: "No. The import sends nothing to anyone. Once a pupil has an upcoming lesson in DriveSchoolPro they get the normal email reminder the day before it, so switch reminders off in your old app at the same time or they will be reminded twice.",
+    links: [{ text: 'What gets sent automatically', url: '/features/lesson-reminders/' }]
+  },
+  {
+    question: "Do my old payments come across?",
+    answer: "As a record, not as money. Each pupil's payment history is saved as a dated list in their notes so you can look back at it. It does not create payments, invoices or balances in DriveSchoolPro, so your reports and what pupils owe are unchanged. Expenses are not imported at all. Keep your old system's finance export for your tax return.",
+    links: []
+  },
+  {
+    question: "What happens to hours a pupil has already paid for?",
+    answer: "They come across as a package on the pupil called Hours brought across. You can correct the figure for each pupil before you import. The hours are not taken off lessons automatically: open the lesson and choose Use package, otherwise that lesson is invoiced as normal.",
+    links: [{ text: 'How lesson packages work', url: '/features/lesson-packages/' }]
+  },
+  {
+    question: "Can I undo an import?",
+    answer: "There is no undo button, so check the preview before you tap Import. It shows what will be added, what will be skipped and anything it couldn't read. Importing the same file twice is safe: pupils, lessons and payment notes that are already there are not added again.",
+    links: []
+  },
+  {
+    question: "Who can run the import?",
+    answer: "The account owner. Instructors and office staff don't see it. In a one-person school that is you.",
+    links: []
+  },
+  {
+    question: "I use a paper diary. Can you help?",
+    answer: "Yes. New schools can reply to their welcome email with a photo of the diary or a pupil list and we will add the pupils by hand, free. It is a person doing it rather than the software, so allow a little time.",
+    links: [{ text: 'Contact us', url: '/contact/' }]
+  }
+];
+---
+
+<BaseLayout
+  title="Import Pupils and Lessons From Your Old Diary App | DriveSchoolPro"
+  description="Move to DriveSchoolPro in an evening: import pupils, booked lessons and prepaid hours from Total Drive or MyDriveTime CSV exports. Free until 31 March 2027."
+  modifiedDate="2026-11-28"
+  showUpdated
+>
+  <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Features', href: '/features/' }, { label: 'Pupil import' }]} site="driveschool" />
+
+  <section class="section bg-white">
+    <div class="container-custom">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-sm uppercase tracking-wider text-gray-400 mb-3">Moving in</p>
+          <h1 class="text-4xl md:text-5xl font-bold text-brand-navy leading-tight mb-6">
+            Bring your pupils and your diary with you.
+          </h1>
+          <p class="text-xl text-gray-600 leading-relaxed mb-6">
+            The reason most instructors stay on an app they have outgrown is not the app. It is
+            the thought of typing forty pupils and three weeks of lessons into a new one. So
+            DriveSchoolPro reads the files your old system already gives you. Pupils, booked
+            lessons, past lessons and the hours pupils have paid for in advance come across in
+            one go.
+          </p>
+          <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label} &rarr;</a>
+          <p class="mt-4 text-sm text-gray-500">No credit card required &bull; {OFFER.short}</p>
+        </div>
+        <div class="flex justify-center">
+          <video
+            data-howto
+            class="rounded-3xl shadow-xl border border-gray-200 w-full max-w-[360px] h-auto"
+            src="/videos/import-your-pupils.mp4"
+            poster="/images/marketing/import-your-pupils-poster.webp"
+            width="720" height="1564"
+            controls playsinline preload="metadata"
+            aria-label="On a phone: open the menu, tap Settings, then Import Pupils, choose a CSV file, check the matched columns, tap Check rows, then Import 8 pupils. The new pupils appear in the Students list."
+          ></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">What comes across</h2>
+      <p class="text-lg text-gray-600 mb-8">
+        From Total Drive and MyDriveTime, four things. From any other spreadsheet, the first one.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border border-gray-200 bg-white rounded-xl overflow-hidden">
+          <thead class="bg-brand-navy text-white">
+            <tr>
+              <th class="p-4 font-semibold">From your old system</th>
+              <th class="p-4 font-semibold">What you get in DriveSchoolPro</th>
+              <th class="p-4 font-semibold">Why it matters</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-gray-700">
+            <tr>
+              <td class="p-4 font-semibold text-brand-navy">Pupils</td>
+              <td class="p-4">A record for each pupil: name, phone, email, address, date of birth, gearbox, status and your notes.</td>
+              <td class="p-4">Nobody is retyped, and nobody is added twice if they are already there.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-brand-navy">Booked lessons</td>
+              <td class="p-4">Lessons in your diary at the price of the lesson type you match them to. Anything that clashes with a lesson already there is skipped and listed.</td>
+              <td class="p-4">Next week's diary is ready the same evening, with reminders running from the next day.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-brand-navy">Past lessons</td>
+              <td class="p-4">Read-only history on the pupil. It counts towards their hours and is never invoiced or charged.</td>
+              <td class="p-4">You can still see that a pupil has had 22 hours with you, not zero.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-brand-navy">Unused prepaid hours</td>
+              <td class="p-4">A package on the pupil called Hours brought across. You apply it to a lesson with Use package.</td>
+              <td class="p-4">A pupil who paid for ten hours last month is not asked to pay again.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-brand-navy">Payment history</td>
+              <td class="p-4">A dated list in the pupil's notes. Not payments, invoices or balances.</td>
+              <td class="p-4">You can answer "did I pay you in October?" without opening the old app.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mt-6">
+        A driving test in a Total Drive lesson file is recorded as a test on the pupil.
+        MyDriveTime's diary export doesn't include test dates, so add those by hand.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-white border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-8">How it works</h2>
+      <ol class="space-y-6">
+        <li class="flex gap-4">
+          <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">1</span>
+          <div>
+            <h3 class="font-bold text-brand-navy mb-1">Export from your old app</h3>
+            <p class="text-gray-600">The import screen has a short guide for each system that tells you which menu to open and which file each step wants. Export on the day you import, so nothing is out of date.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">2</span>
+          <div>
+            <h3 class="font-bold text-brand-navy mb-1">Upload the files</h3>
+            <p class="text-gray-600">Open Settings, then Import Pupils, and pick your old system. The pupil file is the only one you need. Lessons, prepaid hours and payment history are optional extras, each with its own step.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">3</span>
+          <div>
+            <h3 class="font-bold text-brand-navy mb-1">Check the preview</h3>
+            <p class="text-gray-600">Before anything is saved you see how many pupils and lessons will be added, which rows will be skipped and why, and each pupil's prepaid hours, which you can correct.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">4</span>
+          <div>
+            <h3 class="font-bold text-brand-navy mb-1">Import, then run both for a week</h3>
+            <p class="text-gray-600">Nothing is sent to your pupils. Keep your old app open alongside until you trust the new diary, and switch its reminders off so pupils aren't reminded twice.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">What it won't do</h2>
+      <p class="text-lg text-gray-600 mb-4">Better to know before you start than halfway through.</p>
+      <ul class="list-disc pl-6 space-y-2 text-lg text-gray-600">
+        <li><strong>Progress ratings don't transfer.</strong> DriveSchoolPro tracks the <a href="/features/progress-tracking/" class="text-brand-red hover:underline">DVSA 27 skills</a>, so you rate each pupil afresh at their next lesson.</li>
+        <li><strong>Old payments are a note, not accounts.</strong> They never appear in your DriveSchoolPro income figures or the <a href="/driving-instructor-accounting-software/" class="text-brand-red hover:underline">income export for your accountant</a>.</li>
+        <li><strong>Prepaid hours are applied by you.</strong> One tap on each lesson, but it is not automatic.</li>
+        <li><strong>CSV only, and no undo.</strong> Up to 1,000 pupils and 10,000 lessons per file.</li>
+        <li><strong>Other systems bring pupils only.</strong> Lessons and hours need the Total Drive or MyDriveTime option.</li>
+      </ul>
+    </div>
+  </section>
+
+  <FAQEnhanced faqs={faqs} site="driveschool" pageUrl="https://driveschoolpro.com/features/pupil-import/" title="Import questions" />
+
+  <section class="section bg-brand-navy text-white">
+    <div class="container-custom text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Move this evening, teach from it tomorrow</h2>
+      <p class="text-lg text-gray-300 mb-8">Free until 31 March 2027. No card, no contract, cancel any time.</p>
+      <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label} &rarr;</a>
+    </div>
+  </section>
+
+  <section class="section bg-white border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-xl font-bold text-brand-navy mb-6">Related</h2>
+      <ul class="space-y-3 text-lg">
+        <li><a href="/switch/total-drive/" class="text-brand-red font-semibold hover:underline">Switching from Total Drive &rarr;</a> <span class="text-gray-500">— the step-by-step guide, with what Total Drive does that we don't</span></li>
+        <li><a href="/switch/mydrivetime/" class="text-brand-red font-semibold hover:underline">Switching from MyDriveTime &rarr;</a> <span class="text-gray-500">— the same for a MyDriveTime export</span></li>
+        <li><a href="/features/scheduling/" class="text-brand-red font-semibold hover:underline">Scheduling &rarr;</a> <span class="text-gray-500">— what your imported diary can do once it's in</span></li>
+        <li><a href="/features/lesson-packages/" class="text-brand-red font-semibold hover:underline">Lesson packages &rarr;</a> <span class="text-gray-500">— how the hours you bring across are used</span></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -8,7 +8,7 @@ import ProductDemo from '../../components/ProductDemo.astro';
 const faqs = [
   {
     question: "What does it track for each car?",
-    answer: "Registration, make, model, year, colour, transmission and fuel; MOT, road tax and insurance expiry dates (with the insurer and policy number); last and next service dates; mileage; whether it has dual controls and when they were last checked; and free-text notes. A maintenance log records each job with its date, mileage, cost and who did it.",
+    answer: "Registration, make, model, year, colour, transmission and fuel; MOT, road tax and insurance expiry dates (with the insurer and policy number); last and next service dates; mileage; whether it has dual controls and when they were last checked; and free-text notes. It keeps the dates rather than a job-by-job service history.",
     links: []
   },
   {
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: "Can it stop a lesson being booked in a car with no MOT?",
-    answer: "Yes, if you switch it on. There are three separate options: block bookings on a vehicle with an expired MOT, with expired insurance, or with expired road tax. A lesson that breaks one of them cannot be booked until the document is renewed and updated. They are off until you choose them.",
+    answer: "Yes, if you switch it on. There are three separate options: block bookings on a vehicle with an expired MOT, with expired insurance, or with expired road tax. A lesson that breaks one of them cannot be booked until the document is renewed and updated. You choose which of the three apply in Settings.",
     links: []
   },
   {
@@ -41,8 +41,8 @@ const faqs = [
 
 <BaseLayout
   title="Driving School Vehicle Tracking: MOT, Tax and Insurance | DriveSchoolPro"
-  description="Track MOT, road tax, insurance and servicing for every training car, and stop lessons being booked in a car that is out of date. Free until 31 March 2027."
-  modifiedDate="2026-10-19"
+  description="Track MOT, road tax, insurance and service dates for every training car, and stop lessons being booked in a car that is out of date. Free until 31 March 2027."
+  modifiedDate="2026-11-28"
   showUpdated
 >
   <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Features', href: '/features/' }, { label: 'Vehicles' }]} site="driveschool" />
@@ -80,8 +80,8 @@ const faqs = [
         <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Every date in one place</h2>
         <p class="text-lg text-gray-600 mb-4">
           Each car has its MOT, road tax and insurance expiry, its last and next service, its
-          mileage, and whether it has dual controls and when they were last checked. A maintenance
-          log keeps the history: what was done, when, at what mileage and what it cost.
+          mileage, and whether it has dual controls and when they were last checked. It holds the
+          dates that matter, not a job-by-job service history, so keep your garage invoices.
         </p>
         <p class="text-lg text-gray-600">
           For UK schools, typing the registration fills in the car's details and its MOT and tax

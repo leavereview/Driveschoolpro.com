@@ -51,7 +51,7 @@ const rows = [
   { label: 'Vehicle MOT, tax and insurance tracking', values: [true, 'Not listed', 'Not listed'] },
   { label: 'Google review requests at each test pass', values: [true, 'Not listed', 'Not listed'] },
   { label: 'Theory content for pupils', values: [false, 'Yes (Theory Suite)', 'Not listed'] },
-  { label: 'Help moving records from another system', values: ['Pupil import from Total Drive and MyDriveTime spreadsheets (pupils, not lesson history)', 'Migration support listed', 'Yes (Free Data Transfer)'] },
+  { label: 'Help moving records from another system', values: ['Self-serve import from Total Drive and MyDriveTime CSV exports: pupils, lessons and unused prepaid hours; old payments kept as a note', 'Migration support listed', 'Yes (Free Data Transfer)'] },
   { label: 'Multi-instructor schools', values: ['Yes (School plan)', true, 'Yes (Schools & Teams)'] },
   { label: 'Works offline', values: ['Not advertised', 'Yes (Offline Mode)', 'Yes (mobile app)'] },
   { label: 'Apple CarPlay and Android Auto', values: [false, 'Yes', "No (MyDriveTime says its app can't interface with them)"] },
@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     question: 'Can I move my pupils from one to the other?',
-    answer: "Both vendors offer help. My Drive Time advertises Free Data Transfer from another system, and Total Drive lists migration of pupils, lessons and diary after you start its trial. DriveSchoolPro has a pupil import for Total Drive and MyDriveTime spreadsheets (pupils only, not lesson history), and most instructors run both diaries side by side for a week or two.",
+    answer: "Both vendors offer help. My Drive Time advertises Free Data Transfer from another system, and Total Drive lists migration of pupils, lessons and diary after you start its trial. DriveSchoolPro has a self-serve import for Total Drive and MyDriveTime CSV exports (pupils, booked and past lessons and unused prepaid hours; old payments are kept as a note on each pupil), and most instructors run both diaries side by side for a week or two.",
     links: [{ text: 'Switching from a paper diary', url: '/blog/switch-paper-diary-to-driving-school-software/' }],
   },
   {
@@ -121,7 +121,7 @@ const schemaMarkup = {
   description="Total Drive vs MyDriveTime feature by feature, from each vendor's own site and help guides (checked Nov 2026), plus where DriveSchoolPro fits. No prices quoted."
   image="/images/marketing/dashboard-overview.webp"
   publishedDate="2026-10-16"
-  modifiedDate="2026-11-10"
+  modifiedDate="2026-11-28"
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
 
@@ -211,7 +211,7 @@ const schemaMarkup = {
           competitors={['Total Drive', 'My Drive Time']}
           trialNote="Cells marked “tested” come from our own Total Drive trial (web app and iPhone app) on 10 November 2026. We haven't used My Drive Time's software."
           checkedOn={checkedOn}
-          updates={[{ date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the Total Drive or My Drive Time columns was re-checked.' }, { date: '10 November 2026', text: 'checked Total Drive hands-on in a trial (web and iPhone app). Its calendar link is a one-way feed out, not two-way sync, and its default syllabus is its own 34 skills in 5 groups rather than the DVSA list. We corrected both, along with the clash-check cell, and noted that DriveSchoolPro now imports pupils from a Total Drive or MyDriveTime spreadsheet.' }, { date: '9 November 2026', text: 'checked again, including both vendors\' help guides and app-store listings. Total Drive warns of lesson clashes and sells SMS reminders as a text bundle; My Drive Time starts from the DVSA syllabus, is on Android, and supports drag and drop in its web diary. We added offline use, Apple CarPlay and Android Auto, and route recording.' }]}
+          updates={[{ date: '28 November 2026', text: 'updated our own column only: the DriveSchoolPro import now brings lessons and unused prepaid hours as well as pupils. Nothing in the Total Drive or My Drive Time columns was re-checked.' }, { date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the Total Drive or My Drive Time columns was re-checked.' }, { date: '10 November 2026', text: 'checked Total Drive hands-on in a trial (web and iPhone app). Its calendar link is a one-way feed out, not two-way sync, and its default syllabus is its own 34 skills in 5 groups rather than the DVSA list. We corrected both, along with the clash-check cell, and noted that DriveSchoolPro now imports pupils from a Total Drive or MyDriveTime spreadsheet.' }, { date: '9 November 2026', text: 'checked again, including both vendors\' help guides and app-store listings. Total Drive warns of lesson clashes and sells SMS reminders as a text bundle; My Drive Time starts from the DVSA syllabus, is on Android, and supports drag and drop in its web diary. We added offline use, Apple CarPlay and Android Auto, and route recording.' }]}
         />
       </div>
     </div>
@@ -299,7 +299,7 @@ const schemaMarkup = {
       <p>
         DriveSchoolPro is newer than both, and it shows in the gaps. It has no theory content, no way
         to broadcast a cancelled slot, no repeating lessons yet (coming soon), no two-way Google or Apple
-        Calendar sync (our calendar link is a one-way feed) and no import of lesson history (pupils can be imported from a spreadsheet). Lesson reminders go out by email today; text and
+        Calendar sync (our calendar link is a one-way feed). Its import reads both apps' CSV exports for pupils, lessons and unused prepaid hours, but old payments arrive as a note rather than as payment records. Lesson reminders go out by email today; text and
         WhatsApp reminders are coming soon on the paid Solo and School plans. Recording practical test results is coming soon. Both
         competitors say their apps work offline; DriveSchoolPro does not advertise offline use. Total Drive
         lists Apple CarPlay and Android Auto and My Drive Time lists journey tracking; DriveSchoolPro has neither.

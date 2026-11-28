@@ -288,7 +288,7 @@ On those assumptions the difference is about £230 a week. Even at half that, it
 
 ## Switching: what to expect
 
-- **Week 1:** create your account, add instructors and pupils, set lesson types and prices, connect card payments, set reminder timing. Ask each vendor what migration help they offer; MyDriveTime and Lesson Diary list free migration, and DriveSchoolPro imports your pupil list from a CSV file.
+- **Week 1:** create your account, add instructors and pupils, set lesson types and prices, connect card payments, set reminder timing. Ask each vendor what migration help they offer; MyDriveTime and Lesson Diary list free migration, and DriveSchoolPro imports pupils from a CSV file, plus lessons and unused prepaid hours from Total Drive and MyDriveTime exports.
 - **Week 2:** instructors install the app, set availability and log a few real lessons.
 - **Week 3:** send pupils their booking link and add the booking widget to your website.
 - **Week 4:** check no-shows and reminder timing.

@@ -16,18 +16,18 @@ const rows = [
   { label: 'Free trial', them: '30 days', us: 'No trial needed: every feature is free until 31 March 2027, no card asked for' },
   { label: 'Lesson reminders', them: 'App notifications and SMS (SMS included on the Individuals plan)', us: 'Email today; text and WhatsApp coming soon' },
   { label: 'DVSA progress tracking', them: 'Starts from the standard DVSA syllabus, which you can fully customise', us: 'The DVSA 27 skills in 8 categories, as a fixed framework' },
-  { label: 'Moving your records', them: 'Says it migrates your records from any other system at no cost. Exports students as a CSV file.', us: 'Reads the MyDriveTime students export as it is. Pupils only, not lessons or payments.' },
+  { label: 'Moving your records', them: 'Says it migrates your records from any other system at no cost. Exports students as a CSV file.', us: 'Reads MyDriveTime\'s students, diary and income exports as they are: pupils, booked and past lessons and unused prepaid hours. Old payments are kept as a note on each pupil.' },
 ];
 
 const faqs = [
   {
     question: 'Can I run MyDriveTime and DriveSchoolPro at the same time?',
-    answer: "Yes, and we'd suggest it. Import your pupils, book next week's lessons in DriveSchoolPro, and keep MyDriveTime open for history and payments until you're happy. DriveSchoolPro is free until 31 March 2027 and doesn't ask for a card, so running both costs you nothing extra.",
+    answer: "Yes, and we'd suggest it. Import your pupils and lessons, then keep MyDriveTime open for your payment records until you're happy. Switch off its reminders once your lessons are in DriveSchoolPro, so pupils aren't reminded twice. DriveSchoolPro is free until 31 March 2027 and doesn't ask for a card, so running both costs you nothing extra.",
     links: [{ text: 'Get started free', url: 'https://app.driveschoolpro.com/signup' }],
   },
   {
     question: 'Will my pupils get an email when I import them?',
-    answer: "No. Importing doesn't email or text anyone, so you can tidy the list before your pupils hear from DriveSchoolPro. They start getting lesson reminders once you book them a lesson, and you choose when to invite them to the pupil app.",
+    answer: "No. Importing doesn't email or text anyone, so you can tidy the list before your pupils hear from DriveSchoolPro. Once a pupil has an upcoming lesson in DriveSchoolPro, booked by you or imported, they get the normal email reminder the day before it, so switch reminders off in MyDriveTime at the same time. You choose when to invite pupils to the pupil app.",
     links: [{ text: 'The pupil app', url: '/features/pupil-app/' }],
   },
   {
@@ -37,12 +37,12 @@ const faqs = [
   },
   {
     question: 'Is there a limit on how many pupils I can import?',
-    answer: 'Up to 1,000 pupils per file, which covers almost any solo instructor or school. Pupils already in DriveSchoolPro with the same email or mobile are skipped, so importing the same file twice does no harm.',
+    answer: 'Up to 1,000 pupils per file, which covers almost any solo instructor or school. Lesson and payment files can hold up to 10,000 rows each. A pupil already in DriveSchoolPro with the same name and the same email or phone number is not added twice, so importing the same file again does no harm.',
     links: [],
   },
   {
     question: 'MyDriveTime will migrate my data for free. Why would I import it myself?',
-    answer: "MyDriveTime's free migration is for moving into MyDriveTime. Moving out, you export your students list and upload it to DriveSchoolPro yourself, which takes a few minutes. If the import trips over your file, email it to info@driveschoolpro.com and we'll help.",
+    answer: "MyDriveTime's free migration is for moving into MyDriveTime. Moving out, you export your students, diary and income files and upload them to DriveSchoolPro yourself, which takes a few minutes. If the import trips over your file, email it to info@driveschoolpro.com and we'll help.",
     links: [{ text: 'Contact us', url: '/contact/' }],
   },
   {
@@ -56,11 +56,11 @@ const faqs = [
 <SwitchPage
   competitor={{ name: 'MyDriveTime', slug: 'mydrivetime', compareUrl: '/compare/my-drive-time/' }}
   seo={{
-    title: 'MyDriveTime Alternative: Import Your Pupils in Minutes | DriveSchoolPro',
+    title: 'MyDriveTime Alternative: Import Pupils and Lessons | DriveSchoolPro',
     description: 'A MyDriveTime (My Drive Time) alternative for UK instructors: upload your students export as it is and book this week\'s lessons. Free until 31 March 2027. See the steps.',
   }}
   publishedDate="2026-11-12"
-  modifiedDate="2026-11-12"
+  modifiedDate="2026-11-28"
   checkedOn="12 November 2026"
   h1="A MyDriveTime alternative you can move to in an evening"
   heroIntro="If you're looking for a MyDriveTime (or My Drive Time) alternative, the hard part is rarely choosing the app. It's moving your pupils. DriveSchoolPro reads MyDriveTime's own students export, so your list comes across in a few minutes and you can book this week's lessons straight away."
@@ -80,19 +80,23 @@ const faqs = [
     { label: 'MyDriveTime diary management (reminders)', url: 'https://www.mydrivetime.co.uk/diary-management/' },
   ]}
   stepsQuestion="How long does it take to switch from MyDriveTime?"
-  stepsAnswer="Exporting from MyDriveTime and importing into DriveSchoolPro takes a few minutes for a typical pupil list. The slower part is booking your upcoming lessons by hand, because lesson history doesn't come across yet. You can be running next week's diary in DriveSchoolPro the same evening."
+  stepsAnswer="Exporting from MyDriveTime and importing into DriveSchoolPro takes a few minutes for a typical pupil list. Your booked lessons, past lessons and unused prepaid hours can come across in the same import, so there is very little to type in by hand. You can be running next week's diary in DriveSchoolPro the same evening."
   steps={[
-    { title: 'Export your students from MyDriveTime', time: 'about 2 minutes', body: 'In the MyDriveTime app, go to <strong>Students</strong>, tap the three-dot menu and choose <strong>Export to CSV</strong>. Save the file somewhere you can find it, and don\'t edit it.' },
+    { title: 'Export your files from MyDriveTime', time: 'about 5 minutes', body: 'In the MyDriveTime mobile app, go to <strong>Students</strong>, tap the three-dot menu and choose <strong>Export to CSV</strong>. Export your lessons from the <strong>Diary</strong>, and your <strong>Income &amp; Expense report</strong> from Money, one file for each tax year. Save the files somewhere you can find them, and don\'t edit them.' },
     { title: 'Create your DriveSchoolPro account', time: 'about 2 minutes', body: 'Sign up with your email. There\'s no card to enter and nothing to pay until 31 March 2027.' },
-    { title: 'Upload the file', time: 'a few minutes', body: 'Open <strong>Settings</strong>, then <strong>Import Pupils</strong>, and choose <strong>MyDriveTime export</strong>. DriveSchoolPro reads MyDriveTime\'s columns for you and shows a preview with anything it couldn\'t read. Tap Import and you see how many pupils were added and how many were skipped as already there.' },
-    { title: 'Book this week\'s lessons', time: 'depends on your diary', body: 'Book your upcoming lessons into the DriveSchoolPro diary. Each booking is checked against the pupil, the instructor and the car. Reminders go out by email from then on.' },
-    { title: 'Run both for a week', time: 'optional', body: 'Keep MyDriveTime for lesson history and payments until you\'ve settled up. When you\'re sure, cancel your Direct Debit with MyDriveTime.' },
+    { title: 'Upload the files', time: 'a few minutes', body: 'Open <strong>Settings</strong>, then <strong>Import Pupils</strong>, and choose <strong>MyDriveTime export</strong>. Each step names the file it wants. DriveSchoolPro reads MyDriveTime\'s columns for you and shows a preview of the pupils, lessons and prepaid hours it found, with anything it couldn\'t read. Tap Import and you see what was added and what was skipped. The students file on its own is enough if that is all you want.' },
+    { title: 'Check your diary and prepaid hours', time: 'about 10 minutes', body: 'Look through next week in the DriveSchoolPro diary. Imported lessons that clashed with something already there are skipped and listed, so book those by hand. If you brought prepaid hours across, open each upcoming lesson for those pupils and choose <strong>Use package</strong>, otherwise the lesson is invoiced as normal. Reminders go out by email from the next day.' },
+    { title: 'Run both for a week', time: 'optional', body: 'Keep MyDriveTime for your payment records until you\'ve settled up. When you\'re sure, cancel your Direct Debit with MyDriveTime.' },
   ]}
   sections={[
     {
       question: 'What comes across from MyDriveTime?',
-      answer: "Your pupils' details come across from MyDriveTime's students export: names, phone numbers, email, address, date of birth, licence number, status, theory and practical test status, emergency contact, medical or learning needs, driving experience, gearbox and notes. Pupils already in DriveSchoolPro with the same email or mobile are skipped, and nobody is emailed.",
+      answer: "Pupils, lessons and unused prepaid hours. MyDriveTime's students export brings each pupil's details and their Time Available, its diary export brings your booked lessons and your past ones, and its income report brings a record of what each pupil has paid. Nobody is emailed during the import.",
       list: [
+        'Booked lessons: added to your diary at the price of the lesson type you match them to',
+        'Past lessons: kept as read-only history that counts towards the pupil\'s hours and is never invoiced',
+        'Unused prepaid hours (Time Available): added as a package called Hours brought across, which you apply to a lesson with Use package',
+        'Payment history: saved as a dated list in the pupil\'s notes, not as payments or invoices',
         'First name and surname',
         'Mobile, home phone and email',
         'Address, town and postcode',
@@ -106,18 +110,20 @@ const faqs = [
     },
     {
       question: "What doesn't come across from MyDriveTime?",
-      answer: "Lesson history, payments, balances and progress ratings stay in MyDriveTime for now, because DriveSchoolPro's importer reads the students file only. Your reminder settings, lesson prices and pupils' MyDriveTime student app logins don't transfer either. You set those up once in DriveSchoolPro, and your pupils use its pupil app instead.",
+      answer: "Progress ratings stay in MyDriveTime, and so do your accounts: old payments arrive as a note on each pupil for reference, not as payment or invoice records. Test dates don't come across either, because MyDriveTime's diary export doesn't include them. Lesson prices and pupils' MyDriveTime student app logins don't transfer. You set prices up once in DriveSchoolPro, and your pupils use its pupil app instead.",
       list: [
-        'Past lessons and upcoming bookings: book the upcoming ones by hand',
-        'Payments and balances: settle these in MyDriveTime or note them on the pupil',
-        'Syllabus and progress ratings: DriveSchoolPro uses the DVSA 27 skills, so you rate pupils afresh at their next lesson',
-        'Reminder timings and lesson prices: set once in Settings',
+        'Progress ratings and syllabus: DriveSchoolPro uses the DVSA 27 skills, so you rate pupils afresh at their next lesson',
+        'Payment and invoice records: keep MyDriveTime\'s income and expense report for your tax return',
+        'Driving test dates: add these to the pupil by hand',
+        'Expenses: DriveSchoolPro does not track expenses, so those rows are ignored',
+        'Lesson prices: set once in Settings. Reminders need no setting up',
+        'There is no undo button, so check the preview before you tap Import',
       ],
       body: ['Keep any other exports MyDriveTime gives you, such as your finances spreadsheet. They are your records, and you\'ll want them for your tax return.'],
     },
     {
       question: 'What will be different day to day?',
-      answer: 'Before each lesson you get a short AI briefing written from your last notes and the pupil\'s skill ratings. Progress is tracked against the DVSA\'s 27 skills, pupils can see it in their app, and a pupil who passes their practical test is asked once to review you on Google. Reminders are email only for now.',
+      answer: 'Before each lesson you get a short AI briefing written from your last notes and the pupil\'s skill ratings. Progress is tracked against the DVSA\'s 27 skills, pupils can see it in their app, and a pupil who passes their practical test is asked once to review you on Google. Reminders go out by email the day before each lesson; text and WhatsApp reminders are coming soon.',
       body: [
         'Pupils can book, move or cancel their own lessons in the pupil app, within limits you set, and you can switch that off. Card payments go through Stripe. See <a href="/how-progress-works/" class="text-brand-red font-semibold hover:underline">how progress tracking works</a> and <a href="/features/getting-paid/" class="text-brand-red font-semibold hover:underline">getting paid</a>.',
       ],

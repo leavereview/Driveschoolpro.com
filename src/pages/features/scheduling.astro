@@ -29,8 +29,23 @@ const faqs = [
   },
   {
     question: "How do pupils get reminded about their lesson?",
-    answer: "An email reminder goes out automatically before every lesson, and you control how far in advance. WhatsApp reminders are coming soon.",
-    links: [{ text: 'Our messaging policy', url: '/whatsapp/' }]
+    answer: "An email reminder goes out automatically the day before every lesson, and pupils with the app get a notification too. The timing and wording are the same for every school, and one page in Settings shows you each message exactly as the pupil sees it. WhatsApp reminders are coming soon.",
+    links: [{ text: 'Every automatic message', url: '/features/lesson-reminders/' }, { text: 'Our messaging policy', url: '/whatsapp/' }]
+  },
+  {
+    question: "Do lessons have to start on the hour or half hour?",
+    answer: "No. When you book a lesson yourself you can pick any start time in five-minute steps, so a 9:10 pick-up after the school run is a 9:10 lesson. You can also book outside your working hours or over your own time off; it asks you to confirm first. Pupils booking online are offered the regular start times you set, so their bookings stay tidy.",
+    links: []
+  },
+  {
+    question: "How do I block out time for an appointment?",
+    answer: "Tap the free slot in your diary and choose to block the time instead of booking a lesson. The block shows in your day and week views, pupils can't book into it online, and you can edit or remove it later. It won't block over a lesson that is already there: move or cancel the lesson first. Whole days off and holidays are set under My Working Hours.",
+    links: []
+  },
+  {
+    question: "Can I search for a pupil or a lesson?",
+    answer: "Yes. The search in the top bar finds pupils by name, email or phone number, along with their lessons and payments, from any screen. Instructors in a school see their own pupils; payments show only to people who can see the school's money.",
+    links: []
   },
   {
     question: "Can pupils book their own lessons?",
@@ -43,7 +58,7 @@ const faqs = [
 <BaseLayout
   title="Lesson Scheduling for Driving Instructors | DriveSchoolPro"
   description="Drag-and-drop lesson scheduling that checks pupil, instructor and vehicle for clashes. Move a lesson once and the diary, portal and reminder all update."
-  modifiedDate="2026-10-19"
+  modifiedDate="2026-11-28"
   showUpdated
 >
   <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Features', href: '/features/' }, { label: 'Scheduling' }]} site="driveschool" />
@@ -96,6 +111,55 @@ const faqs = [
           Rescheduling is a drag. Pick the lesson up, drop it where it belongs, and the pupil's
           portal and their reminder move with it. You are not updating the same change in three
           places and hoping you remembered the third.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Book the time that suits, not the nearest slot</h2>
+        <p class="text-lg text-gray-600 mb-4">
+          Real diaries don't run on the half hour. A pupil finishes college at 3:10, another can
+          only do 7:45 before work. When you book a lesson you can choose any start time in
+          five-minute steps, so the diary says what is actually happening rather than the nearest
+          thing the software would allow.
+        </p>
+        <p class="text-lg text-gray-600">
+          Your working hours are there to stop pupils booking you at 9pm, not to stop you. If you
+          decide to fit someone in on your afternoon off, the diary checks you mean it and then
+          lets you. A clash with another lesson is still refused.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Block out the dentist in two taps</h2>
+        <p class="text-lg text-gray-600">
+          Tap a free slot and block the time instead of booking it. The block sits in your diary
+          like a lesson, and pupils booking online are never offered it. That is the difference
+          between a pupil booking your MOT appointment and not. Edit or remove a block whenever
+          plans change.
+        </p>
+      </div>
+
+      <div id="calendar-link">
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Your lessons in the calendar you already check</h2>
+        <p class="text-lg text-gray-600 mb-4">
+          Create a private calendar link and subscribe to it from Google Calendar, Apple Calendar
+          or Outlook. Your lessons then appear next to the school run and the dentist, with the
+          pupil's name, the pick-up address and a link back to the lesson. Moved and cancelled
+          lessons update there too. Pupils' phone numbers are never included.
+        </p>
+        <p class="text-lg text-gray-600">
+          It is a one-way feed, one for each instructor. Nothing you add in the other calendar
+          comes back into DriveSchoolPro, and calendar apps refresh subscribed feeds on their own
+          schedule, so treat it as a view of your diary rather than the diary itself.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Find anyone from anywhere</h2>
+        <p class="text-lg text-gray-600">
+          A pupil rings while you are parked up and you have ninety seconds. Type a name, a
+          phone number or an email into the search in the top bar and you are on their record,
+          their next lesson or their last payment without tapping through menus.
         </p>
       </div>
 
@@ -214,6 +278,8 @@ const faqs = [
     <div class="container-custom max-w-4xl">
       <h2 class="text-xl font-bold text-brand-navy mb-6">Related</h2>
       <ul class="space-y-3 text-lg">
+        <li><a href="/features/lesson-reminders/" class="text-brand-red font-semibold hover:underline">Lesson reminders &rarr;</a> <span class="text-gray-500">— every message pupils get automatically, and when</span></li>
+        <li><a href="/features/pupil-import/" class="text-brand-red font-semibold hover:underline">Pupil import &rarr;</a> <span class="text-gray-500">— bring your pupils and booked lessons from your old app</span></li>
         <li><a href="/features/getting-paid/" class="text-brand-red font-semibold hover:underline">Getting paid &rarr;</a> <span class="text-gray-500">— pupils who have paid up front don't cancel on Sunday night</span></li>
         <li><a href="/features/progress-tracking/" class="text-brand-red font-semibold hover:underline">Progress tracking &rarr;</a> <span class="text-gray-500">— what to teach in the slot you just booked</span></li>
         <li><a href="/driving-school-scheduling-software/" class="text-brand-red font-semibold hover:underline">Driving school scheduling software &rarr;</a> <span class="text-gray-500">— the longer guide</span></li>

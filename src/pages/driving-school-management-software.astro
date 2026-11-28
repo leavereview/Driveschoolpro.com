@@ -173,7 +173,7 @@ const faqItems = [
   },
   {
     question: "What reports and analytics are included?",
-    answer: "Essential reports include: revenue by period, lessons delivered vs cancelled vs no-shows, new student enrolments, test pass rates, instructor performance (utilisation, earnings, feedback), outstanding balances, and package usage. Dashboard shows key metrics at a glance for quick decision-making.",
+    answer: "DriveSchoolPro has financial, revenue, lessons and cancellations reports, a pupil pipeline, who owes you money, and for schools a vehicles report, with revenue filterable by instructor. You can also export your income as a CSV file for your accountant. Reports are for the account owner. There is no utilisation figure for each instructor yet, and pass-rate reporting is coming soon.",
     links: [
       { text: 'Reporting features', url: '/features/' }
     ]
@@ -210,7 +210,7 @@ const faqItems = [
   },
   {
     question: "Can I upload and track student documents?",
-    answer: "Every pupil has a full record — contact details, DVSA progress, lesson history, notes and a running balance — so whoever teaches them next has the whole picture. Document storage is coming soon."
+    answer: "Every pupil has a full record — contact details, DVSA progress, lesson history, notes and a running balance — so whoever teaches them next has the whole picture."
   },
   {
     question: "Is there a student financial ledger?",
@@ -228,7 +228,7 @@ const schemaMarkup = {
     "name": "DriveSchoolPro"
   },
   "datePublished": "2025-01-01",
-  "dateModified": "2026-01-15"
+  "dateModified": "2026-11-28"
 };
 ---
 
@@ -257,7 +257,7 @@ const schemaMarkup = {
         <p class="text-xl text-gray-300 mb-4">
           <strong>Driving school student management software</strong> centralizes pupil records, DVSA progress tracking, driving test readiness, scheduling, payments, and reporting into one integrated system — purpose-built for UK ADIs.
         </p>
-        <p class="text-gray-400 mb-8">Last updated: February 2026 | Reading time: 12 minutes</p>
+        <p class="text-gray-400 mb-8">Last updated: November 2026 | Reading time: 12 minutes</p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label}</a>
           <a href="#what-is" class="btn-secondary text-lg px-8 py-4">Read the Guide</a>
@@ -339,7 +339,7 @@ const schemaMarkup = {
           </div>
           <div class="bg-gray-50 p-6 rounded-lg">
             <h3 class="font-bold text-brand-navy mb-2">Reporting</h3>
-            <p class="text-gray-700 text-sm">Revenue reports, pass rates, instructor performance, and business insights.</p>
+            <p class="text-gray-700 text-sm">Revenue, lessons and cancellations reports, who owes you money, and an income export for your accountant.</p>
           </div>
         </div>
 
@@ -484,7 +484,7 @@ const schemaMarkup = {
 
         <h2 id="document-management" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Student Document Tracking</h2>
 
-        <p>Every pupil has a complete record — contact details, DVSA progress, lesson history, notes and a running balance — so whoever teaches them next has the whole picture without a handover call. Document storage is coming soon.</p>
+        <p>Every pupil has a complete record — contact details, DVSA progress, lesson history, notes and a running balance — so whoever teaches them next has the whole picture without a handover call.</p>
 
         <h2 id="instructor-management" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Instructor Management</h2>
 
@@ -514,9 +514,9 @@ const schemaMarkup = {
 
         <h2 id="communication" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Keeping Pupils in the Loop</h2>
         <p class="text-gray-700 mb-4">
-          Send a pupil a quick update in one tap — running late, on my way, arrived — without digging
-          out your phone and typing it out. Automated email reminders go out before every lesson
-          (WhatsApp coming soon), with configurable timing and full delivery logs so you can see
+          Automated email reminders go out the day before every lesson (WhatsApp coming soon), and
+          pupils are told automatically when a lesson is booked, moved or cancelled. One page in
+          Settings shows every automatic message with a preview, and a delivery history shows
           exactly what was sent and when.
         </p>
         <p class="text-gray-700 mb-4">
@@ -536,6 +536,8 @@ const schemaMarkup = {
           <li><strong>Student reports:</strong> New enrolments, active students, test passes, pass rates.</li>
           <li><strong>Instructor reports:</strong> Lessons per instructor, utilisation rates, pass rates, feedback scores.</li>
         </ul>
+
+        <p class="mt-4"><strong>In DriveSchoolPro:</strong> the account owner gets financial, revenue, lessons and cancellations reports, a pupil pipeline and a list of who owes money, with revenue by instructor for schools, plus an <a href="/driving-instructor-accounting-software/" class="text-brand-red hover:underline">income export as a CSV file</a> for the accountant. Instructor utilisation, pass rates and feedback scores are not reported yet.</p>
 
         <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">Dashboard Overview</h3>
 

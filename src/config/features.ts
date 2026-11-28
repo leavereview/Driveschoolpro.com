@@ -10,9 +10,10 @@
  * is empty in the app's .env.example, and UNSET MEANS HIDDEN — so a feature is
  * only 'live' here once its flag is confirmed on in Vercel (Production).
  *
- * Last verified against the app: 2026-09-03 (app @ a356a489).
- *   /confirm/<token>    -> 404  => lesson confirmation OFF
- *   /portal/find-school -> 200  => student portal LIVE
+ * Last verified against the app: 2026-11-28 (app @ d57095202, flag values read from
+ * Vercel Production). NEXT_PUBLIC_RECURRING_BOOKING_ENABLED exists but is EMPTY, so
+ * recurring series are still hidden. Lesson confirmation was REMOVED from the app
+ * (#2345 F, 24 Nov 2026), so it is no longer "coming soon" and has no entry here.
  */
 
 export const FEATURES = {
@@ -31,11 +32,9 @@ export const FEATURES = {
   /** whatsappFlag: off until the Twilio/Meta template provisioning lands. */
   whatsappReminders: { status: 'soon', phrase: 'WhatsApp reminders (coming soon)' },
 
-  /** recurringBookingFlag: off pending sign-off on series double-booking cases. */
+  /** recurringBookingFlag: built (#2266) but the Production env var is empty, so still hidden. */
   recurringSeries: { status: 'soon', phrase: 'recurring lesson series (coming soon)' },
 
-  /** lessonConfirmationFlag: off — PROVEN by production /confirm/<token> 404. */
-  lessonConfirm: { status: 'soon', phrase: 'one-click lesson confirmation (coming soon)' },
 } as const;
 
 export type FeatureKey = keyof typeof FEATURES;

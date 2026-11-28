@@ -1,0 +1,234 @@
+---
+// /features/lesson-reminders/ — the automatic messages DriveSchoolPro sends to pupils.
+// Facts checked against the app on 28 Nov 2026 (driveschoolpro @ d57095202):
+//  - Settings > Notifications shows 11 automatic messages, read-only, owner only, each with a
+//    preview and "Email me a test" (src/lib/notifications/automatic-messages/presentation.ts)
+//  - rules are hardcoded for every school (src/lib/notifications/rule-defaults.ts, #1434):
+//    no per-school timing, wording or on/off switches
+//  - lesson reminder: daily job, sends for lessons on the NEXT calendar day (not "24 hours before")
+//  - email to the pupil; app notification where the pupil has the app with notifications on
+//  - SMS: PUPIL_SMS_REMINDERS_ENABLED is unset in Production; WhatsApp UI is hidden. Both "coming soon".
+//  - pupil lesson confirmation, saved message templates and the 2-hour reminder were REMOVED (#2345).
+// Never claim: configurable timing, editable wording, a 2-hour reminder, SMS or WhatsApp as live,
+// "confirm your lesson" links.
+import { OFFER, PRICING } from '../../config/offer';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
+
+const groups = [
+  {
+    title: 'Reminders',
+    rows: [
+      ['Lesson reminder', 'The day before the lesson', "Tomorrow's lesson: the time, their instructor and where they're being picked up."],
+      ['Driving test reminder', 'A week before the test', 'A good-luck note ahead of their driving test.'],
+    ],
+  },
+  {
+    title: 'Lesson changes',
+    rows: [
+      ['Lesson booked', 'When you book it', 'The day, time, instructor and lesson type.'],
+      ['Lesson moved', 'When you change it', 'The new day and time.'],
+      ['Lesson cancelled', 'When it is cancelled', 'That the lesson is off, and to get in touch to rebook.'],
+      ['After the lesson', 'When you record the lesson', 'A thank-you, with any skills that moved up.'],
+    ],
+  },
+  {
+    title: 'Online bookings',
+    rows: [
+      ['Online booking confirmed', 'When the pupil books', 'Confirmation of the lesson they booked themselves.'],
+      ['Online booking moved', 'When it is changed', 'The new day or time.'],
+      ['Online booking cancelled', 'When it is cancelled', 'That the booking has been cancelled.'],
+    ],
+  },
+  {
+    title: 'Payments',
+    rows: [
+      ['Payment received', 'When a payment is recorded', 'A thank-you and the amount paid.'],
+      ['Payment failed', 'When a card payment fails', "That the payment didn't go through."],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question: "When does the lesson reminder go out?",
+    answer: "The day before the lesson. Each morning DriveSchoolPro emails every pupil who has a lesson the next day, with the time, the instructor and the pick-up address. A pupil who has the app with notifications switched on gets a notification as well.",
+    links: []
+  },
+  {
+    question: "Can I change the timing or the wording?",
+    answer: "No. The timing and wording are the same for every school. What you get instead is one page in Settings that lists every automatic message, shows each one exactly as the pupil sees it, and lets you email yourself a test. Nothing is hidden and nothing goes out that isn't on that page.",
+    links: []
+  },
+  {
+    question: "Does DriveSchoolPro send text message or WhatsApp reminders?",
+    answer: `Not yet. Reminders go by email today, on every plan including Free. Text and WhatsApp reminders are coming soon on the ${PRICING.solo.name} and ${PRICING.school.name} plans. If a text the night before is essential to how you work right now, that is worth knowing before you switch.`,
+    links: [{ text: 'Our messaging policy', url: '/whatsapp/' }]
+  },
+  {
+    question: "What if I move or cancel a lesson?",
+    answer: "The pupil is told automatically, with the new day and time or the cancellation, and the reminder follows the lesson to its new slot. You don't send a separate message.",
+    links: [{ text: 'How scheduling works', url: '/features/scheduling/' }]
+  },
+  {
+    question: "Do pupils have to confirm their lesson?",
+    answer: "No. There is no confirm-your-lesson step. The reminder tells them when and where, and if your booking rules allow it they can cancel or move a lesson they booked themselves from their app, outside your notice period.",
+    links: [{ text: 'Online booking rules', url: '/features/online-booking/' }]
+  },
+  {
+    question: "What if a pupil has no email address?",
+    answer: "Then they don't get email reminders. A phone number is enough to add a pupil, but add their email when you can. Pupils who have unsubscribed, or whose email has bounced, are skipped as well.",
+    links: []
+  },
+  {
+    question: "Can I see what was actually sent?",
+    answer: "Yes. Settings, then Notifications, has a delivery history of the messages DriveSchoolPro has sent for your school.",
+    links: []
+  },
+  {
+    question: "Can I message a pupil myself?",
+    answer: "Yes. Each pupil has a private message thread with their instructor in the app, and you reply from your Messages inbox. Messages are typed each time; there are no saved templates.",
+    links: [{ text: 'What pupils see in their app', url: '/features/pupil-app/' }]
+  }
+];
+---
+
+<BaseLayout
+  title="Automatic Driving Lesson Reminders | DriveSchoolPro"
+  description="Pupils get an email reminder the day before every lesson, and are told when one is booked, moved or cancelled. See all 11 automatic messages."
+  modifiedDate="2026-11-28"
+  showUpdated
+>
+  <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Features', href: '/features/' }, { label: 'Lesson reminders' }]} site="driveschool" />
+
+  <section class="section bg-white">
+    <div class="container-custom">
+      <div class="max-w-3xl">
+        <p class="text-sm uppercase tracking-wider text-gray-400 mb-3">The night before</p>
+        <h1 class="text-4xl md:text-5xl font-bold text-brand-navy leading-tight mb-6">
+          Reminded without you sending a text.
+        </h1>
+        <p class="text-xl text-gray-600 leading-relaxed mb-6">
+          A no-show is an hour you don't get back, and most of them are not rudeness. The pupil
+          forgot, or thought it was Thursday. The fix is dull and it works: tell them the day
+          before, every time. The hard part is doing that for thirty pupils a week without it
+          becoming a second job. DriveSchoolPro sends the reminder for you, and tells pupils
+          when a lesson is booked, moved or cancelled.
+        </p>
+        <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label} &rarr;</a>
+        <p class="mt-4 text-sm text-gray-500">No credit card required &bull; {OFFER.short}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100">
+    <div class="container-custom max-w-4xl space-y-14">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Nothing to set up, nothing to remember</h2>
+        <p class="text-lg text-gray-600 mb-4">
+          Reminders start working the moment a lesson is in your diary. There is no schedule to
+          build and no template to write. Each morning, every pupil with a lesson the next day
+          gets an email with the time, their instructor and the pick-up address.
+        </p>
+        <p class="text-lg text-gray-600">
+          Move the lesson and the reminder moves with it. Cancel it and the pupil is told. You
+          are not sending the same update by WhatsApp afterwards and hoping you remembered
+          everyone.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">See every message before your pupils do</h2>
+        <p class="text-lg text-gray-600 mb-4">
+          Software that emails your pupils in your name should not be a mystery. One page in
+          Settings lists every automatic message DriveSchoolPro sends, who gets it and when.
+          Open any of them to see it exactly as the pupil will, or email yourself a test.
+        </p>
+        <p class="text-lg text-gray-600">
+          The same page keeps a delivery history, so when a pupil says "I never got a reminder"
+          you can look rather than guess.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">The 11 messages pupils get automatically</h2>
+      <p class="text-lg text-gray-600 mb-8">
+        All of them go by email. The timing and wording are fixed, and the same for every school.
+      </p>
+      <div class="space-y-8">
+        {groups.map((g) => (
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-3">{g.title}</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border border-gray-200 rounded-xl overflow-hidden">
+                <thead class="bg-gray-100 text-brand-navy">
+                  <tr>
+                    <th class="p-3 font-semibold w-1/4">Message</th>
+                    <th class="p-3 font-semibold w-1/4">When</th>
+                    <th class="p-3 font-semibold">What it tells the pupil</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 text-gray-700">
+                  {g.rows.map(([name, when, what]) => (
+                    <tr>
+                      <td class="p-3 font-semibold">{name}</td>
+                      <td class="p-3">{when}</td>
+                      <td class="p-3">{what}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-gray-600 mt-8">
+        Separately, a pupil who passes their practical test is asked once for a
+        <a href="/features/reviews/" class="text-brand-red hover:underline">Google review</a>, and
+        invoices are emailed as they are raised. See <a href="/features/getting-paid/" class="text-brand-red hover:underline">getting paid</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">What it doesn't do yet</h2>
+      <ul class="list-disc pl-6 space-y-2 text-lg text-gray-600">
+        <li><strong>No text message or WhatsApp reminders today.</strong> Both are coming soon on the paid plans.</li>
+        <li><strong>One reminder, the day before.</strong> There is no second reminder closer to the lesson.</li>
+        <li><strong>Fixed timing and wording.</strong> You can't edit the messages or switch individual ones off.</li>
+        <li><strong>Email needs an email address.</strong> A pupil added with only a phone number is not reminded until you add one.</li>
+      </ul>
+      <p class="text-lg text-gray-600 mt-6">
+        For the wider picture on missed lessons, including cancellation policies and deposits, read
+        <a href="/blog/reduce-driving-lesson-no-shows/" class="text-brand-red hover:underline">how to reduce driving lesson no-shows</a>.
+      </p>
+    </div>
+  </section>
+
+  <FAQEnhanced faqs={faqs} site="driveschool" pageUrl="https://driveschoolpro.com/features/lesson-reminders/" title="Reminder questions" />
+
+  <section class="section bg-brand-navy text-white">
+    <div class="container-custom text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Stop being the reminder service</h2>
+      <p class="text-lg text-gray-300 mb-8">Free until 31 March 2027. No card, no contract, cancel any time.</p>
+      <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label} &rarr;</a>
+    </div>
+  </section>
+
+  <section class="section bg-white border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-xl font-bold text-brand-navy mb-6">Related</h2>
+      <ul class="space-y-3 text-lg">
+        <li><a href="/features/scheduling/" class="text-brand-red font-semibold hover:underline">Scheduling &rarr;</a> <span class="text-gray-500">— move a lesson and the reminder follows</span></li>
+        <li><a href="/features/online-booking/" class="text-brand-red font-semibold hover:underline">Online booking &rarr;</a> <span class="text-gray-500">— the cancellation notice pupils have to give</span></li>
+        <li><a href="/features/pupil-app/" class="text-brand-red font-semibold hover:underline">Pupil app &rarr;</a> <span class="text-gray-500">— where pupils see their next lesson and message you</span></li>
+        <li><a href="/driving-school-scheduling-software/" class="text-brand-red font-semibold hover:underline">Driving school scheduling software &rarr;</a> <span class="text-gray-500">— the longer guide</span></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
