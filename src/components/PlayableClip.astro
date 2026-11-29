@@ -52,6 +52,15 @@ const { src, poster, label, alt, width = 540, height = 960, class: className = '
       video.className = 'h-full w-full bg-black object-contain';
       link.replaceWith(video);
       video.play().catch(() => { /* controls are showing; the visitor can press play */ });
+      // Google Analytics: which clip was played and whether it was watched to the end.
+      // gtag is defined by both layouts and respects the visitor's cookie choice (consent mode).
+      const clip = (new URL(video.src).pathname.split('/').pop() || '').replace(/\.mp4$/, '');
+      const track = (name: string) => {
+        const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+        if (typeof w.gtag === 'function') w.gtag('event', name, { clip, page_path: location.pathname });
+      };
+      track('clip_play');
+      video.addEventListener('ended', () => track('clip_complete'), { once: true });
       video.focus();
     });
   });

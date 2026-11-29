@@ -4,6 +4,7 @@ import { OFFER } from '../config/offer';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Testimonials from '../components/Testimonials.astro';
+import PlayableClip from '../components/PlayableClip.astro';
 
 // Schema.org structured data for EEAT
 const personSchema = {
@@ -165,6 +166,23 @@ const testimonials = [
   <section class="section bg-white">
     <div class="container-custom">
       <div class="max-w-4xl mx-auto">
+
+        <!-- Founder video (n15), the same clip as the homepage -->
+        <div class="mb-16 grid gap-8 md:grid-cols-[240px_1fr] md:gap-12 items-center">
+          <PlayableClip
+            src="/videos/people/founder-why-i-built.mp4"
+            poster="/images/people/founder-why-i-built-poster.webp"
+            alt="John Powell, founder of DriveSchoolPro, talking to camera from the driver's seat of a parked car."
+            label="Play: John Powell on why he built DriveSchoolPro (46 seconds, with sound)"
+            class="mx-auto w-full max-w-[240px]"
+          />
+          <div>
+            <h2 class="text-3xl font-bold text-brand-navy mb-4">Why John built DriveSchoolPro</h2>
+            <p class="text-lg text-gray-600">
+              In 46 seconds, John explains what he kept hearing from driving instructors and why he built one app for booking, reminders, payments and tracking progress.
+            </p>
+          </div>
+        </div>
 
         <!-- Professional Background -->
         <div class="mb-16">

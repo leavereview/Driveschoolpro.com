@@ -1,6 +1,8 @@
 ---
 import { OFFER, PROMO } from '../config/offer';
 import LandingLayout from '../layouts/LandingLayout.astro';
+import ReviewQuote from '../components/ReviewQuote.astro';
+import Testimonials from '../components/Testimonials.astro';
 
 const GOOGLE_ADS_ID = import.meta.env.PUBLIC_GOOGLE_ADS_ID || '';
 const GOOGLE_ADS_CONVERSION_LABEL = import.meta.env.PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || '';
@@ -99,7 +101,7 @@ const softwareSchema = {
   canonicalUrl={pageUrl}
   ogImage="/images/marketing/instructor-availability.webp"
   robots="noindex, follow"
-  modifiedDate="2026-11-04"
+  modifiedDate="2026-11-29"
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} slot="head" />
@@ -159,6 +161,7 @@ const softwareSchema = {
             No credit card required &middot; {OFFER.short} &middot;
             <a href="#pricing" class="underline hover:text-gray-600">See pricing</a>
           </p>
+          <ReviewQuote id="james" class="mt-8" />
         </div>
 
         <!-- Hero image — every instructor's availability in one view -->
@@ -294,6 +297,9 @@ const softwareSchema = {
       </div>
     </div>
   </section>
+
+  <!-- ── Reviews: real Trustpilot quotes (the hero carries another) ── -->
+  <Testimonials heading="What instructors say" bg="bg-white" only={['spencer', 'alex', 'richard']} />
 
   <!-- ── FAQ ───────────────────────────────────────────────────────── -->
   <section class="section bg-white">
