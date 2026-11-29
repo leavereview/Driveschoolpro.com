@@ -5,6 +5,8 @@ import Testimonials from '../components/Testimonials.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import BusinessNameCapture from '../components/BusinessNameCapture.astro';
 import OnYourPhone from '../components/marketing/OnYourPhone.astro';
+import ReviewQuote from '../components/ReviewQuote.astro';
+import PlayableClip from '../components/PlayableClip.astro';
 import { OFFER } from '../config/offer';
 import { planOffers } from '../utils/schema/plan-offers';
 
@@ -70,11 +72,39 @@ const features = [
 ];
 
 
-const stats = [
-  { number: 'Unlimited', label: 'Students & Lessons' },
-  { number: 'iOS + Android', label: 'App for you & your pupils' },
-  { number: '27', label: 'DVSA Skills Tracked' },
-  { number: 'Free', label: 'During early access' }
+// Acted skits (John and his daughter), each paired with the feature that fixes the problem.
+// Web encodes live in public/videos/people/; originals are listed in brand/social/MEDIA-LIBRARY.md §3.
+const skits = [
+  {
+    src: '/videos/people/skit-cant-pay-today.mp4',
+    poster: '/images/people/skit-cant-pay-today-poster.webp',
+    title: '“Why I can’t pay you today”',
+    seconds: 17,
+    alt: 'A learner at the wheel of a parked car telling her instructor her mum is paying for this lesson.',
+    fix: 'Pupils pay by card before the lesson, so nobody owes you at the kerb.',
+    href: '#paid-before-they-turn-up',
+    linkText: 'See how getting paid works',
+  },
+  {
+    src: '/videos/people/skit-cant-make-my-lesson.mp4',
+    poster: '/images/people/skit-cant-make-my-lesson-poster.webp',
+    title: '“Why I can’t make my lesson”',
+    seconds: 10,
+    alt: 'A learner in a parked car telling her instructor she forgot about her lesson.',
+    fix: 'Reminders go out before every lesson, so “I forgot” stops being a reason.',
+    href: '/features/lesson-reminders/',
+    linkText: 'See how reminders work',
+  },
+  {
+    src: '/videos/people/skit-am-i-ready.mp4',
+    poster: '/images/people/skit-am-i-ready-poster.webp',
+    title: '“Be honest. Am I ready for my test?”',
+    seconds: 11,
+    alt: 'A learner in a parked car looking at her phone and asking her instructor whether she is ready for her test.',
+    fix: 'Show them. Progress against all 27 DVSA skills is on your phone and theirs.',
+    href: '#log-the-lesson',
+    linkText: 'See how progress tracking works',
+  },
 ];
 
 // Homepage FAQ — answers kept strictly to what the product does (FAQ schema auto-generated)
@@ -133,14 +163,14 @@ const homeFaqs = [
 ];
 ---
 
-<BaseLayout title="Driving School Software UK: Free Until 2027 | DriveSchoolPro" description={`Driving school software for UK instructors and schools: DVSA 27-skill tracking, online booking, clash checks and reminders. ${OFFER.short}, no card.`} image="/images/marketing/dashboard-overview.webp" modifiedDate="2026-11-28" showUpdated>
+<BaseLayout title="Driving School Software UK: Free Until 2027 | DriveSchoolPro" description={`Driving school software for UK instructors and schools: DVSA 27-skill tracking, online booking, clash checks and reminders. ${OFFER.short}, no card.`} image="/images/marketing/dashboard-overview.webp" modifiedDate="2026-11-29" showUpdated>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
   </Fragment>
 
   <!-- Hero -->  <!-- (announcement banner now rendered site-wide via PromoBanner in BaseLayout) -->
   <section id="hero-section" class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white">
-    <div class="container-custom relative py-20 md:py-32">
+    <div class="container-custom relative py-20 md:py-32 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 lg:items-center">
       <div class="max-w-3xl">
         <span class="badge-primary mb-6">Driving school and driving instructor software for the UK</span>
         <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
@@ -156,6 +186,10 @@ const homeFaqs = [
         <BusinessNameCapture id="hero-capture" tone="dark" autofocus />
         <a href="#the-week" class="mt-4 inline-block text-sm text-gray-300 underline hover:text-white">See it work first</a>
         <p class="mt-6 text-sm text-gray-400">No credit card required • {OFFER.short}</p>
+      </div>
+      <!-- A real review beside the signup field on desktop, directly under it on mobile. -->
+      <div class="mt-10 max-w-xl rounded-2xl border border-white/10 bg-white/5 p-6 lg:mt-0">
+        <ReviewQuote id="spencer" tone="dark" />
       </div>
     </div>
   </section>
@@ -199,18 +233,35 @@ const homeFaqs = [
     </div>
   </section>
 
-  <!-- Stats bar -->
-  <section class="py-12 bg-gray-50 border-b border-gray-100">
+  <!-- Sound familiar? Three acted skits, each pointing at the feature that fixes it.
+       Replaced the "At a glance" stats bar (29 Nov 2026): that listed features, not people. -->
+  <section id="sound-familiar" class="section bg-gray-50 border-b border-gray-100">
     <div class="container-custom">
-      <p class="text-center text-sm text-gray-500 uppercase tracking-wider mb-8">At a glance</p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        {stats.map((stat) => (
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-brand-navy">{stat.number}</div>
-            <div class="text-sm text-gray-600 mt-1">{stat.label}</div>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="badge-primary mb-4">Sound familiar?</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">You've heard them all.</h2>
+        <p class="text-lg text-gray-600">
+          Three things every instructor hears, acted out by our founder John and his daughter. Each one is a job DriveSchoolPro takes off you.
+        </p>
+      </div>
+      <!-- Phones: one swipeable row (three stacked 9:16 clips would be three screens of scrolling). -->
+      <div class="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:mx-auto sm:grid sm:max-w-4xl sm:grid-cols-3 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0">
+        {skits.map((skit) => (
+          <div class="flex w-[72%] shrink-0 snap-center flex-col sm:w-auto">
+            <PlayableClip
+              src={skit.src}
+              poster={skit.poster}
+              alt={skit.alt}
+              label={`Play: ${skit.title} (${skit.seconds} seconds, acted, with sound)`}
+              class="mx-auto w-full max-w-[260px]"
+            />
+            <h3 class="mt-5 text-lg font-bold text-brand-navy">{skit.title}</h3>
+            <p class="mt-2 text-gray-600 flex-1">{skit.fix}</p>
+            <a href={skit.href} class="mt-3 text-brand-red font-semibold hover:underline">{skit.linkText} &rarr;</a>
           </div>
         ))}
       </div>
+      <p class="mt-10 text-center text-sm text-gray-500">Acted. Filmed in a parked car. Each clip plays with sound.</p>
     </div>
   </section>
 
@@ -280,6 +331,7 @@ const homeFaqs = [
               Explore the 27 DVSA skills &rarr;
             </a>
           </div>
+          <ReviewQuote id="richard" class="mt-8" />
         </div>
         <div>
           <ProductDemo
@@ -331,6 +383,7 @@ const homeFaqs = [
           <a href="/features/lesson-briefings/" class="text-brand-red font-semibold hover:underline">
             See how briefings work &rarr;
           </a>
+          <ReviewQuote id="alex" class="mt-8" />
         </div>
       </div>
     </div>
@@ -443,8 +496,36 @@ const homeFaqs = [
     </div>
   </section>
 
-  <!-- Real Trustpilot quotes (replaced the illustrative testimonials removed 2026-10-05) -->
-  <Testimonials />
+  <!-- From the founder: the "why I built it" video (n15) beside a short note. -->
+  <section id="from-the-founder" class="section bg-white border-t border-gray-100">
+    <div class="container-custom">
+      <div class="grid gap-10 md:grid-cols-[260px_1fr] md:gap-14 items-center max-w-4xl mx-auto">
+        <PlayableClip
+          src="/videos/people/founder-why-i-built.mp4"
+          poster="/images/people/founder-why-i-built-poster.webp"
+          alt="John Powell, founder of DriveSchoolPro, talking to camera from the driver's seat of a parked car."
+          label="Play: John Powell on why he built DriveSchoolPro (46 seconds, with sound)"
+          class="mx-auto w-full max-w-[260px]"
+        />
+        <div>
+          <span class="badge-primary mb-4">From the founder</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-5">Why I built DriveSchoolPro</h2>
+          <p class="text-lg text-gray-600 mb-4">
+            I'm John Powell. I build software for service businesses, and I built, grew and sold one of my own before this.
+            The instructors I speak to have the same problems those businesses had: bookings, reminders, getting paid and keeping track of progress, spread across a diary, a phone and a spreadsheet.
+          </p>
+          <p class="text-lg text-gray-600 mb-6">
+            So I built one app that does all four. Try it, and if something you need is missing, get in touch and we'll review it.
+          </p>
+          <a href="/about/" class="text-brand-red font-semibold hover:underline">More about John &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Trustpilot quotes. Spencer, Richard and Alex are shown inline above (hero, progress, briefings),
+       so this block carries the others. -->
+  <Testimonials only={['james', 'eva']} />
 
   <!-- Switching reassurance -->
   <section class="section bg-white border-t border-gray-100">

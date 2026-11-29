@@ -1,0 +1,58 @@
+---
+/**
+ * A voiced clip of real people (founder video, acted skits) that plays only when the visitor asks.
+ *
+ * Renders a poster inside a plain link to the MP4, so it works with JavaScript off. With JS on, a
+ * click swaps the poster for a <video> with sound and native controls. Nothing is downloaded until
+ * then, so these clips cost the page one small poster image each.
+ *
+ * Deliberately not ProductDemo: those are silent, looping, autoplaying app clips. No <video> tag is
+ * emitted at build time, so scripts/verify-demos.js (which polices the silent-loop rules) does not apply.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  /** Says what the clip is, for the link's accessible name, e.g. "Play: Why I can't pay today (17 seconds, acted)". */
+  label: string;
+  /** Poster alt text: describe the still. */
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+}
+const { src, poster, label, alt, width = 540, height = 960, class: className = '' } = Astro.props;
+---
+<div class:list={['playable-clip relative overflow-hidden rounded-2xl bg-brand-navy shadow-lg', className]} style={`aspect-ratio:${width}/${height}`}>
+  <a href={src} data-playable aria-label={label} class="group block h-full w-full">
+    <img src={poster} alt={alt} width={width} height={height} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+    <span class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25" aria-hidden="true">
+      <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-110">
+        <svg class="ml-1 h-7 w-7 text-brand-red" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </span>
+  </a>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-playable]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      // Let modified clicks (new tab, download) behave as a normal link.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      // One clip at a time: starting a second pauses the first.
+      document.querySelectorAll<HTMLVideoElement>('.playable-clip video').forEach((v) => v.pause());
+      const img = link.querySelector('img');
+      const video = document.createElement('video');
+      video.src = link.href;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      if (img) video.poster = img.currentSrc || img.src;
+      video.setAttribute('aria-label', (link.getAttribute('aria-label') || '').replace(/^Play:\s*/, ''));
+      video.className = 'h-full w-full bg-black object-contain';
+      link.replaceWith(video);
+      video.play().catch(() => { /* controls are showing; the visitor can press play */ });
+      video.focus();
+    });
+  });
+</script>

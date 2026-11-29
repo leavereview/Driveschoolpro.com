@@ -81,6 +81,7 @@ Style: dry UK humour, laughing *with* instructors, never at learners or the DVSA
   - s-series skits
   - n09, n15, n39
 - **Images and carousels:** `public/social/n*.png`.
+- **On the website homepage (29 Nov 2026):** web encodes (720x1280, with sound, click to play) of s17, s18, s7 and n15 are in `public/videos/people/`, with posters in `public/images/people/`. They are shown by `src/components/PlayableClip.astro`. To swap a clip, re-encode from the original listed in §3 and replace the file.
 - **Filming day 1 shot list and phone screens:** `brand/social/filming-day-1/`.
 
 ## 6. Brand and stills
