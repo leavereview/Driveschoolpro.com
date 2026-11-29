@@ -19,6 +19,8 @@ import FeaturedAnswer from '../seo/FeaturedAnswer.astro';
 import ComparisonTable from '../seo/ComparisonTable.astro';
 import FAQEnhanced from '../seo/FAQEnhanced.astro';
 import CompareMethodNote from './CompareMethodNote.astro';
+import ReviewQuote from '../ReviewQuote.astro';
+import Testimonials from '../Testimonials.astro';
 import { ALTERNATIVES_CHECKED, alternativesTo, type AltKey } from '../../data/alternatives';
 
 interface Item { title: string; body: string }
@@ -110,6 +112,8 @@ const schemaMarkup = {
           <a href="#comparison" class="btn-secondary text-lg px-8 py-4">See the feature table</a>
         </div>
         <p class="text-sm text-gray-400 mt-4">Last checked against {competitor.name}'s public website: {checkedOn}.</p>
+        <!-- A review of DriveSchoolPro itself; it makes no claim about the competitor. -->
+        <ReviewQuote id="james" tone="dark" class="mt-8 max-w-xl" />
       </div>
     </div>
   </section>
@@ -237,6 +241,8 @@ const schemaMarkup = {
       <p class="text-sm text-gray-500 mt-3">Checked {checkedOn}. Compare more platforms on our <a href="/compare/" class="text-brand-red hover:underline">comparison hub</a>.</p>
     </div>
   </section>
+
+  <Testimonials bg="bg-gray-50" only={['spencer', 'alex', 'richard']} />
 
   <section class="section bg-brand-navy text-white text-center">
     <div class="container-custom">
