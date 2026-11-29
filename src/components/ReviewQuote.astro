@@ -1,0 +1,24 @@
+---
+// One real Trustpilot quote, shown inline next to the thing it praises (hero, feature sections).
+// The quote data and the rules for using it live in src/data/trustpilot.ts.
+import Stars from './Stars.astro';
+import { TRUSTPILOT_QUOTES, TRUSTPILOT_PROFILE, type TrustpilotQuoteId } from '../data/trustpilot';
+
+interface Props {
+  id: TrustpilotQuoteId;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { id, tone = 'light', class: className = '' } = Astro.props;
+const q = TRUSTPILOT_QUOTES[id];
+const dark = tone === 'dark';
+---
+<figure class:list={['border-l-4 border-brand-red pl-4', className]}>
+  <Stars size="w-4 h-4" />
+  <blockquote class:list={['mt-2 leading-relaxed', dark ? 'text-gray-100' : 'text-gray-700']}>&ldquo;{q.quote}&rdquo;</blockquote>
+  <figcaption class:list={['mt-2 text-sm', dark ? 'text-gray-400' : 'text-gray-500']}>
+    <span class:list={['font-semibold', dark ? 'text-white' : 'text-gray-900']}>{q.name}</span>
+    <span> &middot; </span>
+    <a href={TRUSTPILOT_PROFILE} target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-red">Trustpilot review</a><span>, {q.date}</span>
+  </figcaption>
+</figure>
