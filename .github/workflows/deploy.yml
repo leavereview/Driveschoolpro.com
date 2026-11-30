@@ -19,6 +19,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # DEPLOY_KEY and SERVER_IP live in the `production` environment, which only runs from main:
+    # a workflow on any other branch gets neither. The key is write-only and locked to
+    # /var/www/driveschoolpro.com on the server (rrsync), so it cannot open a shell or read files.
+    environment: production
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,7 +59,7 @@ jobs:
           SERVER_IP: ${{ secrets.SERVER_IP }}
         run: |
           if [ -z "$DEPLOY_KEY" ] || [ -z "$SERVER_IP" ]; then
-            echo "::error::DEPLOY_KEY and SERVER_IP repo secrets must both be set"
+            echo "::error::DEPLOY_KEY and SERVER_IP must both be set as secrets of the production environment"
             exit 1
           fi
           install -m 700 -d ~/.ssh
@@ -65,7 +69,8 @@ jobs:
 
       # --delete prunes pages removed from the site, but the protect filters keep
       # server-only files: social/ holds the scheduled-post videos (social/video/*.mp4)
-      # that are not in the repo.
+      # that are not in the repo. The destination is "/" because the server confines this key
+      # to /var/www/driveschoolpro.com: paths are relative to that folder.
       - name: Deploy to server
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
@@ -74,7 +79,7 @@ jobs:
             --filter='P /social/**' \
             --filter='P /.DS_Store' \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            dist/ "ubuntu@${SERVER_IP}:/var/www/driveschoolpro.com/"
+            dist/ "ubuntu@${SERVER_IP}:/"
 
       # Tell Bing and the other IndexNow engines which pages changed. Never fails the deploy.
       - name: Notify IndexNow
