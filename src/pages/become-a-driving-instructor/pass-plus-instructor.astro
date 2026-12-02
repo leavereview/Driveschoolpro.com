@@ -1,0 +1,235 @@
+---
+// /become-a-driving-instructor/pass-plus-instructor/ (2 Dec 2026): how an ADI registers to teach Pass Plus.
+// Facts checked on 2 December 2026 against GOV.UK's Pass Plus guide (all six parts), the "Register to teach Pass Plus
+// and order refill packs" service page, the ADI fees page (Pass Plus starter pack £37, refill pack £29) and the
+// "Learn to drive a car: step by step" page. GOV.UK gives no Pass Plus price, so this page quotes none: the pricing
+// table is arithmetic on example rates, labelled as such (the same convention as earnings.astro).
+// Product claims repeat /features/lesson-packages/ (a package limited to one lesson type, each lesson counts as one)
+// and /features/online-booking/ (lesson types with their prices).
+import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import { FEES, GOVUK } from '../../data/instructor-guide';
+
+const CHECKED = '2026-12-02';
+const CHECKED_LABEL = '2 December 2026';
+
+// The six modules, in GOV.UK's order and wording.
+const MODULES = ['In town', 'In all weathers', 'On rural roads', 'At night', 'On dual carriageways', 'On motorways'];
+
+// GOV.UK's list of councils that can offer a Pass Plus discount. Pupils must live in the council's area.
+const COUNCILS: { area: string; council: string }[] = [
+  { area: 'North-west England', council: 'Cumbria (crsp.org.uk)' },
+  { area: 'South-east England', council: 'Hampshire County Council' },
+  { area: 'South-west England', council: 'Wiltshire Council' },
+  { area: 'Scotland', council: 'Argyll and Bute Council, Fife Council, Inverclyde Council and South Lanarkshire Council' },
+  { area: 'Wales', council: 'All local councils in Wales, through Pass Plus Cymru' },
+];
+
+// Pricing arithmetic only: example hourly rates, not market rates or survey data.
+const gbp = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+const rates = [30, 40, 50];
+const courseHours = [6, 7, 8];
+
+const faqs = [
+  {
+    question: 'How do I become a Pass Plus instructor?',
+    answer: `Qualify as an approved driving instructor (ADI) first, then register through GOV.UK's "register to teach Pass Plus and order refill packs" service. You need your DVSA user ID and password and a debit or credit card. Registration costs £${FEES.passPlusStarter} for the starter pack, and refill packs cost £${FEES.passPlusRefill} each.`,
+  },
+  {
+    question: 'How much does it cost to register as a Pass Plus instructor?',
+    answer: `GOV.UK's ADI fees page lists the Pass Plus starter pack at £${FEES.passPlusStarter} and the Pass Plus refill pack at £${FEES.passPlusRefill}. You pay the starter pack fee to register, then pay for any refill packs you need.`,
+  },
+  {
+    question: 'Can a trainee driving instructor teach Pass Plus?',
+    answer: 'No. GOV.UK says pupils need a Pass Plus registered approved driving instructor (ADI), and the registration service is for ADIs. A trainee licence holder is not yet an ADI, so they cannot register or teach the course.',
+  },
+  {
+    question: 'How long is a Pass Plus course?',
+    answer: 'At least 6 hours, covering 6 modules: in town, in all weathers, on rural roads, at night, on dual carriageways and on motorways. GOV.UK says the pupil will normally spend at least 5.5 hours driving.',
+  },
+  {
+    question: 'Is there a test at the end of Pass Plus?',
+    answer: 'No. GOV.UK says the pupil is assessed throughout the course instead, and must reach the required standard in all 6 modules to pass. When they do, you give them a training report form, you both sign it, and they send it to DVSA for their certificate.',
+  },
+  {
+    question: 'Does Pass Plus guarantee a cheaper insurance quote?',
+    answer: 'No. GOV.UK says not all insurers offer a Pass Plus discount and the amount depends on the insurer. Pupils who passed their driving test more than a year ago should check they can still get one. Tell pupils to ask their insurer before they book.',
+  },
+];
+
+const sources = [
+  GOVUK.passPlus,
+  { label: 'Pass Plus: booking Pass Plus (GOV.UK)', href: 'https://www.gov.uk/pass-plus/booking-pass-plus', note: 'Fees depend on where the pupil lives, the instructor and how long the training takes.' },
+  { ...GOVUK.passPlusHow, note: 'At least 6 hours, 6 modules, normally at least 5.5 hours driving, no test.' },
+  GOVUK.passPlusCert,
+  GOVUK.passPlusInsurance,
+  GOVUK.passPlusCouncils,
+  { ...GOVUK.passPlusRegister, note: `£${FEES.passPlusStarter} to register, £${FEES.passPlusRefill} a refill pack, online from 6am to 11:30pm.` },
+  { ...GOVUK.fees, note: 'Lists the Pass Plus starter pack and refill pack fees.' },
+  { label: 'Learn to drive a car: step by step (GOV.UK)', href: 'https://www.gov.uk/learn-to-drive-a-car', note: 'Points new drivers to Pass Plus in its "when you pass" step.' },
+];
+---
+<InstructorGuideLayout
+  title="How to Become a Pass Plus Instructor: Fees and Steps"
+  description={`Become a Pass Plus instructor: register online as an ADI for £${FEES.passPlusStarter}, order £${FEES.passPlusRefill} refill packs, teach the 6 modules and get pupils their certificate. See each step.`}
+  h1="How to become a Pass Plus instructor"
+  lead={`Pass Plus is a course of at least 6 hours for drivers who have passed their test, and only an approved driving instructor (ADI) registered with DVSA can teach it. Registration is online and costs £${FEES.passPlusStarter}. This guide covers who can teach it, how to register, how the course and certificate work, and how to price it.`}
+  crumb="Pass Plus instructor"
+  path="/become-a-driving-instructor/pass-plus-instructor/"
+  faqs={faqs}
+  sources={sources}
+  checked={CHECKED}
+  checkedLabel={CHECKED_LABEL}
+>
+  <h2 class="!mt-0">What Pass Plus is</h2>
+  <p>
+    GOV.UK describes Pass Plus as "a practical training course that takes at least 6 hours and is for drivers to improve their skills and drive more safely". A driver can take it at any time, but GOV.UK says it should be most useful in the year after they pass their test. GOV.UK's own learn to drive step-by-step guide points newly qualified drivers to it in its "when you pass" step, so many of your pupils will have heard of it.
+  </p>
+  <p>The course has 6 modules, covering driving:</p>
+  <ul>
+    {MODULES.map((m) => <li>{m.toLowerCase()}</li>)}
+  </ul>
+  <p>
+    All the modules should be practical sessions, although GOV.UK says local conditions may mean some are theory based. The pupil normally spends at least 5.5 hours driving. There is no test at the end. Instead you assess the pupil throughout, and to pass they must reach the required standard in all 6 modules.
+  </p>
+  <p>
+    For a pupil, the attraction GOV.UK names is a possible car insurance discount once they have a certificate. For you, it is a course you can offer to pupils who have just passed, at the point where they would otherwise stop booking lessons.
+  </p>
+
+  <h2>Who can teach Pass Plus</h2>
+  <p>
+    GOV.UK tells pupils they need "a Pass Plus registered approved driving instructor (ADI)" to teach them. That means two things:
+  </p>
+  <ul>
+    <li><strong>You must be an ADI.</strong> A trainee licence holder cannot register, because the registration service is for ADIs. If you are still training, the route is in <a href="/become-a-driving-instructor/">how to become a driving instructor</a>, and what a trainee can and cannot do is in our guide to the <a href="/become-a-driving-instructor/trainee-licence/">trainee driving instructor licence</a>.</li>
+    <li><strong>You must register with DVSA for Pass Plus.</strong> Being an ADI is not enough on its own. GOV.UK's pages do not list any further qualification for registering.</li>
+  </ul>
+  <p>
+    Pupils can check whether an instructor is registered. GOV.UK tells them to contact DVSA's Pass Plus team with the instructor's name and ADI number. So register before you advertise the course, not after the first enquiry.
+  </p>
+
+  <h2 id="register">How to register for Pass Plus</h2>
+  <p>
+    You register through GOV.UK's <a href={GOVUK.passPlusRegister.href} target="_blank" rel="noopener noreferrer">register to teach Pass Plus and order refill packs</a> service. The same service lets you order training refill packs and see whether a pupil's certificate has been posted.
+  </p>
+  <ol>
+    <li><strong>Find your DVSA user ID and password.</strong> Your user ID is on every letter DVSA sends you. It is not the same as your ADI personal reference number. If you do not know it, you can request it from DVSA with your driving licence number.</li>
+    <li><strong>Have a debit or credit card ready.</strong></li>
+    <li><strong>Register and pay £{FEES.passPlusStarter}.</strong> GOV.UK's ADI fees page calls this the Pass Plus starter pack.</li>
+    <li><strong>Order refill packs when you need them,</strong> at £{FEES.passPlusRefill} each, through the same service.</li>
+  </ol>
+  <p>
+    The online service is open from 6am to 11:30pm. If you have a problem applying or ordering, GOV.UK says to email DVSA customer services at customerservices@dvsa.gov.uk. Questions about the course itself go to DVSA's Pass Plus team at passplus@dvsa.gov.uk.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fee</th><th>Cost</th><th>When you pay it</th></tr></thead>
+      <tbody>
+        <tr><td>Pass Plus starter pack</td><td>£{FEES.passPlusStarter}</td><td>When you register to teach Pass Plus</td></tr>
+        <tr><td>Pass Plus refill pack</td><td>£{FEES.passPlusRefill}</td><td>Each time you order more</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    GOV.UK's pages do not say what each pack contains or how many courses a refill pack covers, so ask the Pass Plus team before you order in bulk.
+  </p>
+
+  <h2>Running the course</h2>
+  <p>
+    GOV.UK sets the minimum (6 hours, 6 modules, normally 5.5 hours of driving) and leaves the plan to you. Some practical points to settle before your first course:
+  </p>
+  <ul>
+    <li><strong>Session length.</strong> Motorway, rural and dual carriageway modules can take time just to reach the right roads. Longer sessions waste less of the course on getting there and back.</li>
+    <li><strong>The night module.</strong> Driving in the dark is easy to arrange in winter and needs a late slot in summer, so plan it when you book the course.</li>
+    <li><strong>Weather and local roads.</strong> You cannot book the weather, and not every area has a motorway close by. GOV.UK allows that local conditions may mean some modules are theory based, so decide in advance how you will cover a module you cannot drive.</li>
+    <li><strong>The standard.</strong> There is no test, so you are the judge of whether the pupil has reached the required standard in every module. Keep a note of each module and how the pupil did, because you sign the form that confirms it.</li>
+    <li><strong>Extra time.</strong> Some pupils will need longer than 6 hours to reach the standard in every module. Tell them up front how extra time is charged.</li>
+  </ul>
+
+  <h2 id="certificate">How your pupil gets the certificate</h2>
+  <p>
+    GOV.UK says pupils must apply for their own certificate, and they need one to ask for an insurance discount. The steps are:
+  </p>
+  <ol>
+    <li>When the pupil has reached the required standard in all modules, you give them a training report form.</li>
+    <li>You and the pupil both sign it.</li>
+    <li>The pupil posts the signed form to Pass Plus, DVSA, 1 Unity Square, Nottingham NG2 1AY.</li>
+    <li>DVSA posts the certificate. GOV.UK says it should arrive within 2 weeks.</li>
+  </ol>
+  <p>
+    If it does not arrive, GOV.UK tells the pupil to contact the Pass Plus team and include your name. You can also check in the online service whether the certificate has been posted, which saves a back-and-forth.
+  </p>
+
+  <h2 id="insurance">Insurance discounts: what to tell pupils</h2>
+  <p>
+    Insurance is why most pupils ask about Pass Plus, so be accurate about it. GOV.UK says:
+  </p>
+  <ul>
+    <li>once a pupil has completed Pass Plus they "may" be able to get a car insurance discount, and they need the certificate to ask for it;</li>
+    <li>not all insurers offer Pass Plus discounts, and the amount depends on the insurer;</li>
+    <li>a pupil who passed their practical test more than a year ago should check they can still get a discount; and</li>
+    <li>a pupil who does not have a car yet might be able to put the discount on hold for up to 2 years, but should check with the insurer first.</li>
+  </ul>
+  <p>
+    So do not promise a discount in your adverts or on your booking page. Tell pupils to ask their insurer, or the insurer they plan to use, before they book.
+  </p>
+
+  <h2 id="council-discounts">Council discounts</h2>
+  <p>
+    Some local councils can pay part of the cost of Pass Plus training. GOV.UK lists them, and a pupil must live in the council's area to qualify:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Council</th></tr></thead>
+      <tbody>
+        {COUNCILS.map((c) => <tr><td>{c.area}</td><td>{c.council}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Contact details for each council are on GOV.UK's <a href={GOVUK.passPlusCouncils.href} target="_blank" rel="noopener noreferrer">local councils offering discounts</a> page. If you teach in one of these areas, find out how the council's scheme works before you set your price, because it changes what a local pupil pays. Schemes can change, so check with the council before you mention a discount to a pupil.
+  </p>
+
+  <h2 id="pricing">How to price a Pass Plus course</h2>
+  <p>
+    There is no official price. GOV.UK says Pass Plus fees depend on where the pupil lives, the instructor or driving school, and how long the training takes. We have not found an official figure for what instructors charge, so we do not quote one. Work from your own costs instead.
+  </p>
+  <ol>
+    <li><strong>Start with your hours.</strong> Multiply the hours you plan for the course by your normal hourly rate.</li>
+    <li><strong>Add the extra running costs.</strong> Motorway, dual carriageway and rural driving can mean more miles per hour than a town lesson, so more fuel.</li>
+    <li><strong>Add the pack costs.</strong> Spread the £{FEES.passPlusStarter} starter pack and the £{FEES.passPlusRefill} refill packs across the courses you expect to run.</li>
+    <li><strong>Decide how you charge for extra time,</strong> either by the hour or as part of a fixed price.</li>
+    <li><strong>Check local council schemes</strong> if you teach in one of the areas above.</li>
+  </ol>
+  <p>
+    The table below is only the arithmetic of step 1, using example rates. They are not market rates or survey data, so swap in your own.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Course length</th>
+          {rates.map((r) => <th>At £{r} an hour</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {courseHours.map((h) => (
+          <tr>
+            <td>{h} hours</td>
+            {rates.map((r) => <td>{gbp(r * h)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    To see how a course fits into your year as a whole, use the method in <a href="/become-a-driving-instructor/earnings/">how much driving instructors earn</a> or try the <a href="/tools/driving-instructor-earnings-calculator/">driving instructor earnings calculator</a>.
+  </p>
+
+  <h2>Selling and booking Pass Plus in DriveSchoolPro</h2>
+  <p>
+    In DriveSchoolPro you set the lesson types you offer, each with its price, so Pass Plus can sit alongside your normal lessons and mock tests. You can then sell it as a <a href="/features/lesson-packages/">lesson package</a> limited to that one lesson type, so a Pass Plus block can only be spent on Pass Plus sessions. Each lesson counts as one off the balance, whatever its length, so set the number of sessions to match how you split the course. Once you have connected Stripe, pupils can buy a package by card in their app.
+  </p>
+  <p>
+    Next steps: if you are newly qualified, read about the <a href="/become-a-driving-instructor/standards-check/">ADI standards check</a>, which GOV.UK says you usually have every 4 years. For your instructor car and insurance, see <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>, and look up any term in the <a href="/become-a-driving-instructor/glossary/">glossary</a>.
+  </p>
+</InstructorGuideLayout>
