@@ -17,8 +17,12 @@ interface Props {
   faqs?: { question: string; answer: string }[];
   sources: Source[];
   showCta?: boolean;
+  /** ISO date this page's facts were last checked; defaults to the section-wide CHECKED. */
+  checked?: string;
+  /** Human form of `checked`, e.g. "2 December 2026". */
+  checkedLabel?: string;
 }
-const { title, description, h1, lead, crumb, path, faqs = [], sources, showCta = true } = Astro.props;
+const { title, description, h1, lead, crumb, path, faqs = [], sources, showCta = true, checked = CHECKED, checkedLabel = CHECKED_LABEL } = Astro.props;
 
 const isHub = path === '/become-a-driving-instructor/';
 const crumbs = isHub
@@ -41,7 +45,7 @@ const faqSchema = faqs.length
     }
   : null;
 ---
-<BaseLayout title={title} description={description} modifiedDate={CHECKED} schemaType="Article" type="article">
+<BaseLayout title={title} description={description} modifiedDate={checked} schemaType="Article" type="article">
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   <div class="bg-gray-100 py-3">
     <div class="container-custom">
@@ -55,7 +59,7 @@ const faqSchema = faqs.length
         <h1 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">{h1}</h1>
         <p class="text-lg text-gray-600 mb-3">{lead}</p>
         <p class="text-sm text-gray-500">
-          Last checked <time datetime={CHECKED}>{CHECKED_LABEL}</time> against GOV.UK. Applies to England, Scotland and Wales:
+          Last checked <time datetime={checked}>{checkedLabel}</time> against GOV.UK. Applies to England, Scotland and Wales:
           Northern Ireland has its own rules.
         </p>
       </div>
@@ -109,7 +113,7 @@ const faqSchema = faqs.length
 
           <section class="mt-12" id="sources">
             <h2 class="text-2xl font-bold text-brand-navy mb-4">Official sources</h2>
-            <p class="text-sm text-gray-500 mb-3">Checked on {CHECKED_LABEL}. Rules and fees can change, so confirm on the live page before you book or pay.</p>
+            <p class="text-sm text-gray-500 mb-3">Checked on {checkedLabel}. Rules and fees can change, so confirm on the live page before you book or pay.</p>
             <ul class="space-y-2 text-sm">
               {sources.map((s) => (
                 <li>
@@ -138,7 +142,7 @@ const faqSchema = faqs.length
       </div>
     </div>
   </section>
-  <UpdatedLine date={CHECKED} />
+  <UpdatedLine date={checked} />
 </BaseLayout>
 
 <style is:global>
