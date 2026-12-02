@@ -50,7 +50,19 @@ export type TriggerOutcome =
 const isCount = (n: number) => Number.isInteger(n) && n >= 0;
 
 /** Rounds to 2 decimal places and drops trailing zeros: 4.5, 0.43, 6.67. */
-const fmt = (n: number) => String(Math.round(n * 100) / 100);
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * The value shown to the reader. Plain rounding can carry a value just short of a trigger onto it
+ * (6 serious faults in 11 tests is 0.545, which rounds to 0.55), which would sit next to "Not reached".
+ * So a value that misses the trigger is held at the nearest 2-decimal value on the safe side.
+ */
+function shown(value: number, triggerAt: number, higherIsWorse: boolean, hit: boolean): string {
+  let r = round2(value);
+  if (!hit && higherIsWorse && r >= triggerAt) r = (Math.round(triggerAt * 100) - 1) / 100;
+  if (!hit && !higherIsWorse && r <= triggerAt) r = (Math.round(triggerAt * 100) + 1) / 100;
+  return String(r);
+}
 
 export function assessTriggers(d: PupilTestData): TriggerOutcome {
   const fields: (keyof PupilTestData)[] = ['tests', 'drivingFaults', 'seriousFaults', 'interventions', 'passes'];
@@ -64,38 +76,44 @@ export function assessTriggers(d: PupilTestData): TriggerOutcome {
   if (d.tests < MIN_TESTS) return { kind: 'too-few', tests: d.tests };
 
   const t = d.tests;
+  const hit = {
+    driving: d.drivingFaults >= 6 * t,
+    serious: d.seriousFaults * 100 >= 55 * t,
+    intervention: d.interventions * 10 >= t,
+    passRate: d.passes * 100 <= 55 * t,
+  };
   const indicators: Indicator[] = [
     {
       id: 'driving',
       label: 'Average driving faults per test',
       value: d.drivingFaults / t,
-      display: fmt(d.drivingFaults / t),
+      display: shown(d.drivingFaults / t, TRIGGERS.drivingFaultsPerTest, true, hit.driving),
       trigger: '6 or more',
-      hit: d.drivingFaults >= 6 * t,
+      hit: hit.driving,
     },
     {
       id: 'serious',
       label: 'Average serious faults per test',
       value: d.seriousFaults / t,
-      display: fmt(d.seriousFaults / t),
+      display: shown(d.seriousFaults / t, TRIGGERS.seriousFaultsPerTest, true, hit.serious),
       trigger: '0.55 or more',
-      hit: d.seriousFaults * 100 >= 55 * t,
+      hit: hit.serious,
     },
     {
       id: 'intervention',
       label: 'Tests where the examiner took physical action',
       value: (d.interventions / t) * 100,
-      display: `${fmt((d.interventions / t) * 100)}%`,
+      display: `${shown((d.interventions / t) * 100, TRIGGERS.interventionPct, true, hit.intervention)}%`,
       trigger: '10% or more',
-      hit: d.interventions * 10 >= t,
+      hit: hit.intervention,
     },
     {
       id: 'passRate',
       label: 'Pass rate',
       value: (d.passes / t) * 100,
-      display: `${fmt((d.passes / t) * 100)}%`,
+      display: `${shown((d.passes / t) * 100, TRIGGERS.passRatePct, false, hit.passRate)}%`,
       trigger: '55% or less',
-      hit: d.passes * 100 <= 55 * t,
+      hit: hit.passRate,
     },
   ];
   const hits = indicators.filter((i) => i.hit).length;

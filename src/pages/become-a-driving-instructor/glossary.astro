@@ -27,7 +27,7 @@ const terms: Term[] = [
   { id: 'national-standard', term: 'National standard', body: 'DVSA\'s <a href="https://www.gov.uk/government/publications/national-standard-for-driver-and-rider-training" target="_blank" rel="noopener noreferrer">national standard for driver and rider training</a>, which sets out the skills and knowledge instructors need. The part 3 and standards check competencies are linked to it.' },
   { id: 'ordit', term: 'ORDIT', body: 'The official register of driving instructor training, run by DVSA. It is voluntary for trainers: it lets them show they meet DVSA\'s training standard and appear in the GOV.UK course finder. GOV.UK tells you to use a registered trainer.' },
   { id: 'pass-plus', term: 'Pass Plus', body: `A course of at least 6 hours, in 6 modules, for drivers who have passed their test, which may help them get a car insurance discount. Only an ADI registered for Pass Plus can teach it: registration costs £${FEES.passPlusStarter} and refill packs £${FEES.passPlusRefill}. See <a href="/become-a-driving-instructor/pass-plus-instructor/">how to become a Pass Plus instructor</a>.` },
-  { id: 'pink-badge', term: 'Pink badge', body: 'Trade name for the trainee driving instructor licence. GOV.UK does not use the term: it calls it the trainee driving instructor licence, which you display on the nearside edge of the front windscreen. See <a href="/become-a-driving-instructor/trainee-licence/">the trainee driving instructor licence</a>.' },
+  { id: 'pink-badge', term: 'Pink badge', body: 'The usual name for the trainee driving instructor licence. GOV.UK\'s licence guide calls it the trainee driving instructor licence, and its pages for learners call it a pink badge (a qualified instructor\'s is green). You display it on the nearside edge of the front windscreen. See <a href="/become-a-driving-instructor/trainee-licence/">the trainee driving instructor licence</a>.' },
   { id: 'pdi', term: 'PDI (potential driving instructor)', body: 'Trade term for a trainee instructor. GOV.UK says that in adverts you must describe yourself as a "trainee driving instructor", and not use "PDI" or "potential driving instructor". See <a href="/become-a-driving-instructor/trainee-licence/#pdi">PDI, trainee and ADI: what the words mean</a>.' },
   { id: 'sc1', term: 'SC1', body: 'The ADI standards check report form, the marking sheet the examiner fills in, and the name instructors often use for the check itself. GOV.UK\'s main standards check pages call it the "ADI standards check report form", but DVSA\'s examiner guidance on GOV.UK calls the form the SC1. See <a href="/become-a-driving-instructor/standards-check/">the ADI standards check</a>.' },
   { id: 'show-me-tell-me', term: 'Show me, tell me', body: 'The 5 vehicle safety questions in ADI part 2: 3 "tell me" questions before you drive and 2 "show me" questions while driving. Each wrong answer is a driving fault, and getting all 5 wrong is a serious fault and a fail. See <a href="/become-a-driving-instructor/adi-part-2/">ADI part 2</a>.' },
@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     question: 'What is the pink badge?',
-    answer: 'The pink badge is the trade name for the trainee driving instructor licence. It costs £140, lasts 6 months and lets you charge for lessons to cover costs such as insurance and vehicle costs while you prepare for ADI part 3. GOV.UK calls it the trainee driving instructor licence.',
+    answer: 'The pink badge is the trade name for the trainee driving instructor licence. It costs £140, lasts 6 months and lets you charge for lessons to cover costs such as insurance and vehicle costs while you prepare for ADI part 3. GOV.UK\'s licence guide calls it the trainee driving instructor licence, and its pages for learners call it the pink badge.',
   },
   {
     question: 'What does ORDIT stand for?',
@@ -56,7 +56,7 @@ const faqs = [
   },
 ];
 
-const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standardsGrade, GOVUK.standardsExaminer, GOVUK.passPlus, GOVUK.ordit, GOVUK.register, GOVUK.dbs];
+const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standardsGrade, GOVUK.standardsExaminer, GOVUK.passPlus, GOVUK.fees, { label: 'Driving lessons and learning to drive (GOV.UK)', href: 'https://www.gov.uk/driving-lessons-learning-to-drive' }, GOVUK.ordit, GOVUK.register, GOVUK.dbs];
 ---
 <InstructorGuideLayout
   title="Driving Instructor Glossary: PDI, ADI, ORDIT, SC1"
@@ -89,6 +89,6 @@ const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standar
 
   <h2>Where to go next</h2>
   <p>
-    The <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide explains the route these terms belong to. A note on wording: where GOV.UK avoids a trade term, such as PDI and pink badge, this glossary says so, because the official pages are what DVSA will hold you to. If you are weighing up where to work, see <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a>.
+    The <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide explains the route these terms belong to. A note on wording: where GOV.UK avoids a trade term, such as PDI, this glossary says so, because the official pages are what DVSA will hold you to. If you are weighing up where to work, see <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a>.
   </p>
 </InstructorGuideLayout>

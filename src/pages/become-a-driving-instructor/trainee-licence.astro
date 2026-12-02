@@ -85,7 +85,11 @@ const sources = [
   { ...GOVUK.codeOfPractice, note: 'Published 23 September 2026, to be introduced between late 2026 and early 2027.' },
   { label: 'The Motor Cars (Driving Instruction) Regulations 2005, regulation 15 (legislation.gov.uk)', href: 'https://www.legislation.gov.uk/uksi/2005/1902/regulation/15', note: 'The licence conditions behind options 1 and 2.' },
   { label: 'DVSA blog: working together to progress and protect the driving instructor profession (2 July 2026)', href: 'https://despatch.blog.gov.uk/2026/07/02/working-together-to-progress-and-protect-the-driving-instructor-profession/' },
-  { label: 'Appeal a driving instructor registration decision (GOV.UK)', href: 'https://www.gov.uk/appeal-driving-instructor-registration-decision' },
+  { label: 'Appeal a driving instructor registration decision (GOV.UK)', href: 'https://www.gov.uk/appeal-driving-instructor-registration-decision', note: '14 days for a trainee instructor.' },
+  { label: 'Driving lessons and learning to drive (GOV.UK)', href: 'https://www.gov.uk/driving-lessons-learning-to-drive', note: 'Trainees display a pink badge, qualified instructors a green one.' },
+  { ...GOVUK.part3What, note: 'The part 3 lesson is with one of your pupils.' },
+  { ...GOVUK.stats, note: 'Table DRT521C: 13,606 part 3 tests and 3,784 passes in 2025/26, a pass rate of 27.8%.' },
+  GOVUK.despatchAdiServices,
 ];
 ---
 <InstructorGuideLayout
@@ -102,7 +106,7 @@ const sources = [
 >
   <h2 class="!mt-0">What the trainee licence is</h2>
   <p>
-    GOV.UK calls it the trainee driving instructor licence. Instructors usually call it the pink badge, a name GOV.UK's pages do not use. It is part of the route to becoming an approved driving instructor (ADI), described in our <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide. A trainee licence:
+    GOV.UK calls it the trainee driving instructor licence. Instructors usually call it the pink badge, and so do GOV.UK's pages for learners, which tell pupils a trainee displays "a pink badge" and a qualified instructor a green one. It is part of the route to becoming an approved driving instructor (ADI), described in our <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide. A trainee licence:
   </p>
   <ul>
     <li>lets you get experience instructing pupils, so you can prepare for <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a>;</li>
@@ -173,7 +177,7 @@ const sources = [
     <li><strong>Choose your supervision option</strong> when you apply (see below). You cannot change it later.</li>
   </ol>
   <p>
-    Once DVSA's new mandatory code of practice comes in, due between late 2026 and early 2027, you will also have to declare that you have read and agreed to it when you apply. If you are refused a licence you can appeal to the General Regulatory Chamber.
+    Once DVSA's new mandatory code of practice comes in, due between late 2026 and early 2027, you will also have to declare that you have read and agreed to it when you apply. If you are refused a licence you can appeal to the General Regulatory Chamber within 14 days of the decision.
   </p>
 
   <h2 id="options">Option 1 or option 2</h2>
@@ -245,7 +249,7 @@ const sources = [
     <li>email a new declaration of manager/owner form to padi@dvsa.gov.uk.</li>
   </ol>
   <p>
-    You are more likely to get another licence if you told DVSA you had stopped using the first, for example because of illness. You are unlikely to get one if you just want more time to pass part 3, or if you did not follow the rules on your previous licence. If you are refused, you can appeal to the General Regulatory Chamber. If you chose option 2 and a new licence follows straight on from the old one, regulation 15 adds a further 5 hours of extra training.
+    You are more likely to get another licence if you told DVSA you had stopped using the first, for example because of illness. You are unlikely to get one if you just want more time to pass part 3, or if you did not follow the rules on your previous licence. If you are refused, you can appeal to the General Regulatory Chamber within 14 days of the decision. If you chose option 2 and a new licence follows straight on from the old one, regulation 15 adds a further 5 hours of extra training.
   </p>
   <h3>When DVSA can take it away</h3>
   <p>The ADI Registrar can take your licence away before it runs out if:</p>

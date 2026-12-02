@@ -45,6 +45,7 @@ const sources = [
   GOVUK.trainee,
   GOVUK.apply1st,
   GOVUK.standardsCheck,
+  { ...GOVUK.fees, note: 'Includes the Pass Plus starter pack and refill pack fees.' },
   GOVUK.selfEmployed,
   GOVUK.ordit,
   { ...GOVUK.careers, note: 'Gives the same age and licence-length requirements as the register guide. The page does not say where its salary figures come from.' },
@@ -204,7 +205,7 @@ const sources = [
     Once registered you can charge for lessons by joining a driving school or setting up your own business. Joining a school (often called a franchise) trades a weekly fee for leads and support; going independent means you find your own pupils and carry your own costs. See <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a> for the questions to ask. If you work for yourself you will need to <a href={GOVUK.selfEmployed.href} target="_blank" rel="noopener noreferrer">register as self-employed</a>, and the <a href="/tools/adi-income-tax-calculator/">ADI income and tax estimator</a> shows what is left after costs and tax. To compare a franchise with going independent, use the <a href="/tools/driving-instructor-earnings-calculator/">driving instructor earnings calculator</a>, and see <a href="/become-a-driving-instructor/earnings/">how much driving instructors earn</a> for the method behind it.
   </p>
   <p>
-    Two things come with being registered. DVSA checks that you still teach to the standard through the <a href="/become-a-driving-instructor/standards-check/">ADI standards check</a>, usually once every 4 years and sooner if your pupils' test results hit its triggers. And you can add courses for pupils who have passed, such as Pass Plus: see <a href="/become-a-driving-instructor/pass-plus-instructor/">how to become a Pass Plus instructor</a> for the £{FEES.passPlusStarter} registration and how the course works.
+    Two things come with being registered. DVSA checks that you still teach to the standard through the <a href="/become-a-driving-instructor/standards-check/">ADI standards check</a>, usually once every 4 years and sooner if your pupils' test results reach 3 of its 4 triggers. And you can add courses for pupils who have passed, such as Pass Plus: see <a href="/become-a-driving-instructor/pass-plus-instructor/">how to become a Pass Plus instructor</a> for the £{FEES.passPlusStarter} registration and how the course works.
   </p>
   <p>
     As an ADI you will also keep a record of pupils, lessons and payments. Our <a href="/blog/starting-driving-school-guide/">guide to starting a driving school</a> covers the business side in full.

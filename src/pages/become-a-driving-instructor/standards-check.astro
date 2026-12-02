@@ -127,7 +127,7 @@ const sources = [
     GOV.UK says you usually have a standards check every 4 years, the same length as your ADI registration. DVSA's examiner guidance says you get a letter or email about 6 months before you are due, so you can book a date and test centre that suit you. If you do not book, DVSA books an appointment for you and writes to confirm it.
   </p>
   <p>
-    In practice the timing has been patchy. In a <a href={GOVUK.despatchAdiServices.href} target="_blank" rel="noopener noreferrer">blog post on 15 September 2026</a>, DVSA said most ADIs did not receive a standards check in 2024/25, that it is increasing the number of checks, and that "there's no fixed time for when you might be called, so it could happen at any point". Plan as if yours could arrive any month.
+    In practice the timing has been patchy. In a <a href={GOVUK.despatchAdiServices.href} target="_blank" rel="noopener noreferrer">blog post on 15 September 2026</a>, DVSA said most ADIs did not receive a standards check in 2024/25, that it is increasing the number of checks, and that "there's no fixed time for when you might be called for a standards check, so it could happen at any point". Plan as if yours could arrive any month.
   </p>
   <p>You can also be called early because of your pupils' driving test results. That is what the four triggers are for.</p>
 
@@ -217,7 +217,7 @@ const sources = [
     <li>If it is your own car: taxed, MOT'd if over 3 years old, and insured for an ADI part 3 test. A taxi or private hire vehicle is also allowed.</li>
     <li>A hire car only if it has dual controls. With an automatic-only licence you must use an automatic.</li>
     <li>A dashcam is fine if it faces outwards and records no audio inside. You can have self-parking or Tesla Autopilot fitted but cannot use them.</li>
-    <li>Some Citroen and DS models are on GOV.UK's airbag recall list (C3, C4, DS3, DS4, DS5 and some DS Automobiles DS3). Check yours and bring proof it is safe, or the check is cancelled.</li>
+    <li>Some Citroen and DS models are on GOV.UK's airbag recall list (Citroen C3 and DS3 built between 2009 and 2016, Citroen C4, DS4 and DS5 built between February 2010 and May 2018, and some DS Automobiles DS3 built between 2016 and 2019). Check yours and bring proof it is safe, or the check is cancelled.</li>
   </ul>
   <p>
     If the car does not meet the rules, the check is cancelled and rebooked, and bringing an unsuitable car repeatedly can get you removed from the register. Tidy it and keep it smoke-free. For the wider car rules see <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>.
@@ -304,7 +304,7 @@ const sources = [
 
   <h2>Why instructors fail: DVSA's top five</h2>
   <p>
-    DVSA analysed over 2,000 standards checks and <a href={GOVUK.despatchTop5.href} target="_blank" rel="noopener noreferrer">published the five competencies</a> instructors most often failed to show. The analysis is from 2017, but the 17 competencies have not changed since. Instructors most often had not:
+    DVSA analysed over 2,000 standards checks and <a href={GOVUK.despatchTop5.href} target="_blank" rel="noopener noreferrer">published the five competencies</a> instructors most often failed to show. The analysis is from 2017, and all five are on the current marking sheet. Instructors most often had not:
   </p>
   <ol>
     <li>adapted the lesson plan, when appropriate, to help the pupil work towards their goals;</li>
@@ -334,7 +334,7 @@ const sources = [
     <li><strong>Get your data.</strong> Request your driving test data report if you have not been asked to book yet, and run it through the checker above.</li>
     <li><strong>Choose the pupil and lesson.</strong> Pick a pupil with a real, current learning need, not a beginner, and plan the lesson you would teach them anyway.</li>
     <li><strong>Rehearse against the competencies.</strong> After a normal lesson, score yourself with the free <a href="/tools/part-3-standards-check-self-assessment/">Part 3 and standards check self-assessment</a>, which shows your weakest areas.</li>
-    <li><strong>Have your pupil's record ready.</strong> The examiner can look at it before the lesson. In DriveSchoolPro you rate each pupil against the 27 DVSA driving skills after every lesson and keep lesson notes, so their progress is on your phone. See <a href="/how-progress-works/">how progress tracking works</a>.</li>
+    <li><strong>Have your pupil's record ready.</strong> The examiner can look at it before the lesson. In DriveSchoolPro you rate the DVSA skills you covered after each lesson, across all 27, and keep lesson notes, so their progress is on your phone. See <a href="/how-progress-works/">how progress tracking works</a>.</li>
     <li><strong>Keep a CPD record.</strong> Examiners are told to look at it if you offer it. DVSA's examiner guidance links an example reflective log you can copy.</li>
     <li><strong>Consider a session with a trainer.</strong> DVSA's guidance suggests support from an ORDIT-registered trainer before your first check.</li>
     <li><strong>Check the car.</strong> Insurance for an ADI part 3 test, the recall list, and the rear seat and mirror rules.</li>
@@ -345,15 +345,14 @@ const sources = [
 </InstructorGuideLayout>
 
 <script>
-  // Browser only. Reads the five boxes and writes the result. Nothing is stored, put in the URL or sent,
-  // except one anonymous GA4 event (how many triggers were reached) when a result is shown.
+  // Browser only. Reads the five boxes and writes the result. Nothing is stored, put in the URL or sent
+  // (the spec's promise, so no analytics event either).
   import { assessTriggers, type PupilTestData } from '../../utils/standards-check-triggers';
 
   const root = document.getElementById('sc-triggers');
   const out = document.getElementById('sc-result');
   if (root && out) {
     const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('input[data-field]'));
-    let lastReported = '';
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
 
     const render = () => {
@@ -379,12 +378,6 @@ const sources = [
         : `<p class="mt-4 font-semibold text-brand-navy">You reach ${r.hits} of 4 triggers. That is below the 3 that make DVSA ask for a check, but you can still be called during your 4-year registration period.</p>`;
       out.innerHTML = `<table class="w-full text-left"><thead><tr class="border-b border-gray-200"><th class="py-2 pr-3">Indicator</th><th class="py-2 pr-3">You</th><th class="py-2 pr-3">Trigger</th><th class="py-2">Result</th></tr></thead><tbody>${rows}</tbody></table>${verdict}`;
 
-      const key = String(r.hits);
-      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-      if (key !== lastReported && typeof w.gtag === 'function') {
-        lastReported = key;
-        w.gtag('event', 'standards_check_trigger_result', { triggers_reached: r.hits });
-      }
     };
     inputs.forEach((i) => i.addEventListener('input', render));
   }

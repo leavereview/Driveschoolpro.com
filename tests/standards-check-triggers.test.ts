@@ -65,6 +65,40 @@ test('display values are rounded for people, comparisons are not', () => {
   assert.deepEqual(byId, { driving: '4.5', serious: '0.43', intervention: '6.67%', passRate: '56.67%' });
 });
 
+test('a value just short of a trigger never displays as the trigger value', () => {
+  // 6/11 = 0.545 serious faults rounds to 0.55 and 1199/200 = 5.995 driving faults rounds to 6,
+  // which would sit next to "0.55 or more" / "6 or more" and "Not reached".
+  const a = Object.fromEntries(result(data(11, 30, 6, 0, 8)).indicators.map((i) => [i.id, i.display]));
+  assert.equal(a.serious, '0.54');
+  const b = Object.fromEntries(result(data(200, 1199, 10, 0, 150)).indicators.map((i) => [i.id, i.display]));
+  assert.equal(b.driving, '5.99');
+});
+
+test('the displayed value always agrees with Reached / Not reached', () => {
+  const trig: Record<IndicatorId, { at: number; higherIsWorse: boolean }> = {
+    driving: { at: TRIGGERS.drivingFaultsPerTest, higherIsWorse: true },
+    serious: { at: TRIGGERS.seriousFaultsPerTest, higherIsWorse: true },
+    intervention: { at: TRIGGERS.interventionPct, higherIsWorse: true },
+    passRate: { at: TRIGGERS.passRatePct, higherIsWorse: false },
+  };
+  const check = (d: PupilTestData) => {
+    for (const i of result(d).indicators) {
+      const shown = Number(i.display.replace('%', ''));
+      const { at, higherIsWorse } = trig[i.id];
+      const onHitSide = higherIsWorse ? shown >= at : shown <= at;
+      assert.equal(onHitSide, i.hit, `${i.id} shows ${i.display} but hit=${i.hit} for ${JSON.stringify(d)}`);
+    }
+  };
+  for (let t = MIN_TESTS; t <= 2000; t++) {
+    // Counts either side of each trigger: the only places a rounded display can cross it.
+    const near = (perTest: number) => [Math.floor(perTest * t) - 1, Math.floor(perTest * t), Math.ceil(perTest * t)].filter((n) => n >= 0);
+    for (const df of near(6)) check(data(t, df, 0, 0, t));
+    for (const sf of near(0.55)) check(data(t, 0, sf, 0, t));
+    for (const iv of near(0.1).filter((n) => n <= t)) check(data(t, 0, 0, iv, t));
+    for (const ps of near(0.55).filter((n) => n <= t)) check(data(t, 0, 0, 0, ps));
+  }
+});
+
 test('fewer than 5 tests: the indicators are not used', () => {
   assert.deepEqual(assessTriggers(data(4, 40, 4, 1, 1)), { kind: 'too-few', tests: 4 });
   assert.deepEqual(assessTriggers(data(0, 0, 0, 0, 0)), { kind: 'too-few', tests: 0 });
