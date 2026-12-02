@@ -15,6 +15,9 @@ export const FEES = {
   renewal: 300,
   dbs: 5.4,
   dbsPostOffice: 12,
+  /** Pass Plus registration (starter pack) and refill pack, from GOV.UK's ADI fees page, checked 2 December 2026. */
+  passPlusStarter: 37,
+  passPlusRefill: 29,
 } as const;
 
 /** Official fees excluding the optional trainee licence and DBS check. */
@@ -80,4 +83,28 @@ export const GOVUK = {
   nationalStandard: { label: 'National standard for driver and rider training (GOV.UK)', href: 'https://www.gov.uk/government/publications/national-standard-for-driver-and-rider-training' },
   stats: { label: 'ADI qualifying test data, tables DRT511A, DRT521A and DRT521C (GOV.UK)', href: 'https://www.gov.uk/government/statistical-data-sets/approved-driving-instructor-adi-qualifying-test-data' },
   careers: { label: 'Driving instructor job profile (National Careers Service)', href: 'https://nationalcareers.service.gov.uk/job-profiles/driving-instructor' },
+  // Added 2 December 2026 for the standards check, trainee licence and Pass Plus pages.
+  standardsBook: { label: 'ADI standards check: book your check (GOV.UK)', href: 'https://www.gov.uk/adi-standards-check/book-adi-standards-check' },
+  standardsTake: { label: 'ADI standards check: what to take (GOV.UK)', href: 'https://www.gov.uk/adi-standards-check/what-to-take-to-your-standards-check' },
+  standardsWhat: { label: 'ADI standards check: what happens at the check (GOV.UK)', href: 'https://www.gov.uk/adi-standards-check/what-happens-at-the-standards-check' },
+  standardsForm: { label: 'ADI standards check: marking sheet (GOV.UK)', href: 'https://www.gov.uk/government/publications/adi-standards-check-form-example' },
+  standardsTriggers: { label: 'ADI standards check: indicators and triggers (GOV.UK)', href: 'https://www.gov.uk/government/publications/approved-driving-instructor-adi-standards-check-indicators-and-triggers/approved-driving-instructor-adi-standards-check-indicators-and-triggers' },
+  standardsExaminer: { label: 'Examiner guidance: the standards check (GOV.UK)', href: 'https://www.gov.uk/guidance/guidance-for-driving-examiners-carrying-out-instructor-tests-and-checks/4-the-test-of-continued-ability-to-instruct-standards-check' },
+  testDataReport: { label: 'Request your ADI driving test data report (GOV.UK)', href: 'https://www.gov.uk/guidance/request-your-approved-driving-instructor-adi-driving-test-data-report' },
+  traineeOptions: { label: 'Trainee licence: options when you apply (GOV.UK)', href: 'https://www.gov.uk/trainee-driving-instructor-licence-the-rules/options-when-you-apply-for-a-trainee-licence' },
+  traineeUse: { label: 'Trainee licence: rules for using it (GOV.UK)', href: 'https://www.gov.uk/trainee-driving-instructor-licence-the-rules/rules-for-using-your-trainee-licence' },
+  traineeExpiry: { label: 'Trainee licence: when it runs out (GOV.UK)', href: 'https://www.gov.uk/trainee-driving-instructor-licence-the-rules/when-your-trainee-licence-runs-out' },
+  traineeApply: { label: 'Apply for a trainee driving instructor licence (GOV.UK)', href: 'https://www.gov.uk/apply-for-a-trainee-driving-instructor-licence' },
+  adi21t: { label: 'Form ADI 21T: instructor training declaration (GOV.UK)', href: 'https://www.gov.uk/government/publications/trainee-driving-instructor-training-declaration' },
+  adi21s: { label: 'Form ADI 21S: trainee supervision record (GOV.UK)', href: 'https://www.gov.uk/government/publications/trainee-driving-instructor-supervision-record' },
+  codeOfPractice: { label: 'Driving instructor code of practice (effective date to be confirmed) (GOV.UK)', href: 'https://www.gov.uk/government/publications/driving-instructor-code-of-practice/driving-instructor-code-of-practice-effective-date-to-be-confirmed' },
+  passPlus: { label: 'Pass Plus (GOV.UK)', href: 'https://www.gov.uk/pass-plus' },
+  passPlusHow: { label: 'Pass Plus: how the training works (GOV.UK)', href: 'https://www.gov.uk/pass-plus/how-pass-plus-training-works' },
+  passPlusCert: { label: 'Pass Plus: apply for a certificate (GOV.UK)', href: 'https://www.gov.uk/pass-plus/apply-for-a-pass-plus-certificate' },
+  passPlusCouncils: { label: 'Pass Plus: local councils offering discounts (GOV.UK)', href: 'https://www.gov.uk/pass-plus/local-councils-offering-discounts' },
+  passPlusInsurance: { label: 'Pass Plus: car insurance discounts (GOV.UK)', href: 'https://www.gov.uk/pass-plus/car-insurance-discounts' },
+  passPlusRegister: { label: 'Register to teach Pass Plus and order refill packs (GOV.UK)', href: 'https://www.gov.uk/pass-plus-approved-driving-instructor-services' },
+  fees: { label: 'Approved driving instructor (ADI) fees (GOV.UK)', href: 'https://www.gov.uk/approved-driving-instructor-adi-fees' },
+  despatchAdiServices: { label: 'DVSA blog: the current performance of our ADI services (15 September 2026)', href: 'https://despatch.blog.gov.uk/2026/09/15/sharing-the-current-performance-of-our-adi-services-and-what-were-doing-about-it/' },
+  despatchTop5: { label: 'DVSA blog: top 5 reasons ADIs fail their standards check (21 August 2017)', href: 'https://despatch.blog.gov.uk/2017/08/21/top-5-reasons-adis-fail-their-standards-check/' },
 } as const satisfies Record<string, Source>;
