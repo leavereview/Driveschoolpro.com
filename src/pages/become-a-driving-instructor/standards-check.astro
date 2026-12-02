@@ -1,0 +1,391 @@
+---
+// /become-a-driving-instructor/standards-check/ (2 Dec 2026): the ADI standards check for qualified instructors.
+// Facts checked on 2 December 2026 against GOV.UK's standards check guide (all parts), the marking sheet PDF
+// (StandardsCheck/v3/092023), the indicators and triggers guidance, DVSA's examiner guidance section 4, the ADI driving
+// test data report guidance, and DVSA's Despatch blog posts of 15 Sep 2026 and 21 Aug 2017.
+// The trigger checker's logic lives in src/utils/standards-check-triggers.ts (tests/standards-check-triggers.test.ts).
+import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import { GOVUK } from '../../data/instructor-guide';
+import { TRIGGERS, MIN_TESTS, TRIGGERS_NEEDED } from '../../utils/standards-check-triggers';
+
+const CHECKED = '2026-12-02';
+const CHECKED_LABEL = '2 December 2026';
+
+// The marking sheet's own wording, in the order it appears on the form.
+const SHEET = [
+  {
+    area: 'Lesson planning', max: 12, items: [
+      "Did the trainer identify the pupil's learning goals and needs?",
+      "Was the agreed lesson structure appropriate for the pupil's experience and ability?",
+      'Were the practice areas suitable?',
+      'Was the lesson plan adapted, when appropriate, to help the pupil work towards their learning goals?',
+    ],
+  },
+  {
+    area: 'Risk management', max: 15, items: [
+      'Did the trainer ensure that the pupil fully understood how the responsibility for risk would be shared?',
+      'Were directions and instructions given to the pupil clear and given in good time?',
+      "Was the trainer aware of the surroundings and the pupil's actions?",
+      'Was any verbal or physical intervention by the trainer timely and appropriate?',
+      'Was sufficient feedback given to help the pupil understand any potential safety critical incidents?',
+    ],
+  },
+  {
+    area: 'Teaching and learning strategies', max: 24, items: [
+      "Was the teaching and learning style suited to the pupil's learning style and current ability?",
+      'Was the pupil encouraged to analyse problems and take responsibility for their learning?',
+      'Were opportunities and examples used to clarify learning outcomes?',
+      'Was the technical information given comprehensive, appropriate and accurate?',
+      'Was the pupil given appropriate and timely feedback during the session?',
+      "Were the pupil's queries followed up and answered?",
+      'Did the trainer maintain an appropriate non-discriminatory manner throughout the session?',
+      'At the end of the session, was the pupil encouraged to reflect on their own performance?',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question: 'How often do driving instructors have a standards check?',
+    answer: 'GOV.UK says you usually have an ADI standards check every 4 years, which matches the 4-year registration period. DVSA can ask you sooner if your pupils\' driving test results reach 3 of its 4 trigger points, and in September 2026 DVSA said there is no fixed time for when you might be called, so it could happen at any point.',
+  },
+  {
+    question: 'Is the ADI standards check free?',
+    answer: 'Yes. Booking a standards check does not cost anything. You need your driving licence number and your ADI personal reference number to book online after DVSA writes to you.',
+  },
+  {
+    question: 'What score do you need to pass the standards check?',
+    answer: 'At least 31 out of 51. A total of 0 to 30 is a fail, 31 to 42 is grade B and 43 to 51 is grade A, and both grades keep you on the ADI register. You fail automatically if you score 7 or less in risk management, or if the examiner stops the lesson because you put someone in danger.',
+  },
+  {
+    question: 'What happens if you fail your standards check?',
+    answer: 'You have up to 2 more attempts. If you fail 3 times you are removed from the ADI register and must retake the ADI qualifying tests to join it again. The examiner will recommend that you get further development from an instructor trainer.',
+  },
+  {
+    question: 'Can I take my standards check with a full licence holder?',
+    answer: 'Yes. Your pupil can be a partly trained learner, a fully trained learner or a full licence holder. They cannot be an ADI or someone preparing for their own ADI part 3 test, and DVSA\'s examiner guidance says beginner, classroom-based and off-road lessons are not allowed.',
+  },
+  {
+    question: 'What is the SC1 form?',
+    answer: 'SC1 is the name instructors and DVSA examiners use for the ADI standards check report form, the marking sheet the examiner fills in during your check. DVSA publishes it on GOV.UK. It lists the 17 competencies, the pupil\'s level, the lesson theme and the two automatic-fail questions.',
+  },
+  {
+    question: 'Do I have to take a standards check if I am not working as an instructor?',
+    answer: 'Yes. GOV.UK says you have to take a standards check even if you do not have a car or are not working as an ADI, and you can be removed from the register if you do not book or go to it.',
+  },
+  {
+    question: 'Can my trainer come on my standards check?',
+    answer: 'Yes. You can take your trainer or mentor with you, but they cannot take part in the lesson. DVSA\'s examiner guidance says they must be at least 16, and they can also sit in on the feedback as an observer.',
+  },
+];
+
+const sources = [
+  GOVUK.standardsCheck,
+  GOVUK.standardsBook,
+  GOVUK.standardsTake,
+  GOVUK.standardsWhat,
+  GOVUK.standardsGrade,
+  { ...GOVUK.standardsForm, note: 'Links to the report form PDF (version StandardsCheck/v3/092023) with the 17 competencies.' },
+  { ...GOVUK.standardsTriggers, note: 'The 4 indicators, their trigger points and worked examples. Updated 17 May 2023.' },
+  GOVUK.testDataReport,
+  { ...GOVUK.standardsExaminer, note: 'What examiners are told about invitations, lesson types, other people present and failing to attend.' },
+  { label: 'Driving instructor grades explained (GOV.UK)', href: 'https://www.gov.uk/government/publications/driving-instructor-grades-explained/driving-instructor-grades-explained' },
+  GOVUK.nationalStandard,
+  { ...GOVUK.despatchAdiServices, note: 'Most ADIs had no standards check in 2024/25; DVSA is increasing the number of checks.' },
+  { ...GOVUK.despatchTop5, note: 'DVSA\'s analysis of over 2,000 standards checks.' },
+  GOVUK.ordit,
+];
+---
+<InstructorGuideLayout
+  title="ADI Standards Check: Marking Sheet, Grades and Triggers"
+  description="How the ADI standards check works: the 17 competencies on the marking sheet, the grade A and B bands, DVSA's 4 triggers, what to take and how to prepare."
+  h1="The ADI standards check: how it works, how it is marked and how to prepare"
+  lead="Every approved driving instructor has to show DVSA they can still teach to the national standard. This guide covers when you will be called, what happens on the day, the marking sheet line by line, the grades and what to do if it goes wrong, with a checker for DVSA's four triggers."
+  crumb="ADI standards check"
+  path="/become-a-driving-instructor/standards-check/"
+  faqs={faqs}
+  sources={sources}
+  checked={CHECKED}
+  checkedLabel={CHECKED_LABEL}
+>
+  <h2 class="!mt-0">What the standards check is</h2>
+  <p>
+    The ADI standards check assesses your ability to teach pupils, measured against DVSA's
+    <a href={GOVUK.nationalStandard.href} target="_blank" rel="noopener noreferrer">national standard for driver and rider training</a>.
+    A DVSA examiner sits in the back and watches you give a normal, client-centred lesson of about 45 minutes to one of your own pupils, then scores it on the same 17 competencies used in
+    <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a>.
+  </p>
+  <ul>
+    <li><strong>It is free.</strong> There is no fee to book.</li>
+    <li><strong>It is compulsory.</strong> You have to take one even if you do not have a car or are not working as an ADI, and you can be removed from the register if you do not book or go.</li>
+    <li><strong>English or Welsh only.</strong> Interpreters are not allowed. For a Welsh-speaking examiner, email standardscheck@dvsa.gov.uk when you get your invitation.</li>
+    <li><strong>It replaced the check test.</strong> The standards check replaced the old ADI check test on 7 April 2014. An old check test grade (1 to 6) applies until your first standards check, and if your last check test grade was 2 or 3 you have 2 attempts at the new check, not 3.</li>
+  </ul>
+
+  <h2>When you will be called</h2>
+  <p>
+    GOV.UK says you usually have a standards check every 4 years, the same length as your ADI registration. DVSA's examiner guidance says you get a letter or email about 6 months before you are due, so you can book a date and test centre that suit you. If you do not book, DVSA books an appointment for you and writes to confirm it.
+  </p>
+  <p>
+    In practice the timing has been patchy. In a <a href={GOVUK.despatchAdiServices.href} target="_blank" rel="noopener noreferrer">blog post on 15 September 2026</a>, DVSA said most ADIs did not receive a standards check in 2024/25, that it is increasing the number of checks, and that "there's no fixed time for when you might be called, so it could happen at any point". Plan as if yours could arrive any month.
+  </p>
+  <p>You can also be called early because of your pupils' driving test results. That is what the four triggers are for.</p>
+
+  <h3 id="triggers">DVSA's four triggers</h3>
+  <p>
+    DVSA monitors the car driving tests of pupils you brought in the last 12 months, on a rolling basis, where your ADI badge was in the windscreen. It looks at four indicators, each with a trigger point:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicator (last 12 months)</th><th>Trigger point</th></tr></thead>
+      <tbody>
+        <tr><td>Average driving faults per test</td><td>{TRIGGERS.drivingFaultsPerTest} or more</td></tr>
+        <tr><td>Average serious faults per test</td><td>{TRIGGERS.seriousFaultsPerTest} or more</td></tr>
+        <tr><td>Tests where the examiner took physical action</td><td>{TRIGGERS.interventionPct}% or more</td></tr>
+        <tr><td>Pass rate</td><td>{TRIGGERS.passRatePct}% or less</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If you reach {TRIGGERS_NEEDED} or more of the trigger points, DVSA will write and ask you to book a standards check. Fewer than {TRIGGERS_NEEDED} makes it less likely, but you can still be asked during each 4-year registration period. DVSA's examiner guidance adds that those who exceed the trigger points by the widest margins are called first, along with ADIs who failed a previous check or did not turn up.
+  </p>
+  <p>
+    The indicators only apply if you bring {MIN_TESTS} or more pupils for driving tests in 12 months. If you bring fewer, or you do not teach learners, you take one standards check in each 4-year period you are registered.
+  </p>
+  <p>
+    To see your own numbers, <a href={GOVUK.testDataReport.href} target="_blank" rel="noopener noreferrer">request your ADI driving test data report</a> with your ADI personal reference number. It shows your pupils' tests, passes, average driving, serious and dangerous faults, and how often the examiner took verbal action (ETA/V) or physical action (ETA/P). DVSA aims to send it within 28 days. If you have already been asked to book a check, do not request one: DVSA sends it automatically when you accept the phone appointment.
+  </p>
+
+  <div class="not-prose my-8 bg-gray-50 border border-gray-200 rounded-xl p-6" id="sc-triggers">
+    <h3 class="text-xl font-bold text-brand-navy mb-2">Check your numbers against the four triggers</h3>
+    <p class="text-sm text-gray-600 mb-4">
+      Enter your pupils' car driving tests from the last 12 months, using the totals on your data report. Nothing you type is stored or sent.
+    </p>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <label class="block text-sm font-medium text-brand-navy">Tests taken
+        <input type="number" inputmode="numeric" min="0" step="1" data-field="tests" class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2" />
+      </label>
+      <label class="block text-sm font-medium text-brand-navy">Tests passed
+        <input type="number" inputmode="numeric" min="0" step="1" data-field="passes" class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2" />
+      </label>
+      <label class="block text-sm font-medium text-brand-navy">Total driving faults (all tests)
+        <input type="number" inputmode="numeric" min="0" step="1" data-field="drivingFaults" class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2" />
+      </label>
+      <label class="block text-sm font-medium text-brand-navy">Total serious faults (all tests)
+        <input type="number" inputmode="numeric" min="0" step="1" data-field="seriousFaults" class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2" />
+      </label>
+      <label class="block text-sm font-medium text-brand-navy sm:col-span-2">Tests where the examiner took physical action (ETA/P)
+        <input type="number" inputmode="numeric" min="0" step="1" data-field="interventions" class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 sm:max-w-xs" />
+      </label>
+    </div>
+    <div id="sc-result" class="mt-6 text-sm text-gray-700" aria-live="polite">
+      <p>Fill in all five boxes to see which triggers you would reach.</p>
+    </div>
+    <noscript><p class="mt-4 text-sm text-gray-700">The checker needs JavaScript. Without it, divide each total by your number of tests and compare the results with the table above.</p></noscript>
+    <p class="text-xs text-gray-500 mt-4">
+      This applies DVSA's published trigger points to your numbers. It is not a prediction: DVSA says the indicators are one part of how it chooses ADIs for a check, and it can call you at any time.
+    </p>
+  </div>
+
+  <h2>Booking your check</h2>
+  <p>
+    When DVSA writes to you, book online. It is free, and you need your driving licence number and ADI personal reference number. If you need help, email customerservices@dvsa.gov.uk. To change a time, the standards check booking team is on 0300 200 1122, Monday to Friday, 8am to 5pm.
+  </p>
+  <p>
+    A DVSA examiner will then call to offer a 30-minute phone call before the check. It covers how your pupils perform in their driving tests, where you can get support, and what will happen on the day. The examiner's guidance says they look at your test data before the call, so it is a useful chance to hear what they have noticed. Accept it.
+  </p>
+
+  <h2>What to take</h2>
+  <p>You must take three things: your ADI registration certificate, a pupil and a car that meets the rules.</p>
+  <h3>Your certificate</h3>
+  <p>
+    Display it in the windscreen if your pupil is paying for the lesson. Whether or not they are paying, the examiner will not go ahead if you cannot show a valid certificate.
+  </p>
+  <h3>Your pupil</h3>
+  <ul>
+    <li>A partly trained learner, a fully trained learner or a full licence holder.</li>
+    <li>A partly trained learner should be able to drive for 40 minutes without frequently stopping.</li>
+    <li>Not an ADI, and not someone preparing for their own ADI part 3 test.</li>
+    <li>If you arrive without a pupil, the check does not go ahead and DVSA will contact you.</li>
+  </ul>
+  <h3>Your car</h3>
+  <ul>
+    <li>No warning lights showing safety issues, no tyre damage, legal tread and no space-saver spare fitted.</li>
+    <li>An extra interior rear-view mirror for you, and L plates front and rear if your pupil is a learner (L or D plates in Wales).</li>
+    <li>A rear passenger seatbelt and head restraint for the examiner (not slip-on), and three full-size rear seats.</li>
+    <li>Able to reach at least 62mph with an mph speedometer, 4 wheels, and within its maximum authorised mass. No soft-top convertibles.</li>
+    <li>If it is your own car: taxed, MOT'd if over 3 years old, and insured for an ADI part 3 test. A taxi or private hire vehicle is also allowed.</li>
+    <li>A hire car only if it has dual controls. With an automatic-only licence you must use an automatic.</li>
+    <li>A dashcam is fine if it faces outwards and records no audio inside. You can have self-parking or Tesla Autopilot fitted but cannot use them.</li>
+    <li>Some Citroen and DS models are on GOV.UK's airbag recall list (C3, C4, DS3, DS4, DS5 and some DS Automobiles DS3). Check yours and bring proof it is safe, or the check is cancelled.</li>
+  </ul>
+  <p>
+    If the car does not meet the rules, the check is cancelled and rebooked, and bringing an unsuitable car repeatedly can get you removed from the register. Tidy it and keep it smoke-free. For the wider car rules see <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>.
+  </p>
+
+  <h2>What happens on the day</h2>
+  <p>The examiner confirms who you are, checks your certificate and then asks about your pupil. Expect questions like these, taken from DVSA's examiner guidance:</p>
+  <ul>
+    <li>Roughly how many hours of lessons has your pupil had, and are they partly trained, trained or a full licence holder?</li>
+    <li>Are they getting other practice, for example with a parent?</li>
+    <li>What are their strengths and the areas they need to develop?</li>
+    <li>What is your plan for today's lesson?</li>
+  </ul>
+  <p>
+    You can show the examiner your pupil's driving record to explain their progress, and your own record of continuing professional development (CPD). The guidance tells examiners to take a moment to look at both.
+  </p>
+  <h3>The lesson</h3>
+  <ul>
+    <li><strong>About 45 minutes</strong>, with your pupil driving for about 40 of them.</li>
+    <li><strong>Start:</strong> agree the goals and how you will share risk, in no more than 3 minutes.</li>
+    <li><strong>Manoeuvres:</strong> you cannot spend the whole lesson teaching one, but a short recap of one taught earlier is fine.</li>
+    <li><strong>Feedback:</strong> you can pull over safely to give it whenever you need to.</li>
+    <li><strong>End:</strong> give your pupil about 3 minutes to reflect on how they did.</li>
+  </ul>
+  <p>
+    The examiner guidance lists four kinds of lesson it expects: a partly trained, inexperienced learner; an experienced pupil who is nearly ready for their test; a new full licence holder; and an experienced full licence holder. <strong>Beginner, classroom-based and off-road lessons are not allowed.</strong> Motorway lessons are possible with a fully trained learner, but the car must be clearly marked as a driver training vehicle and have dual controls.
+  </p>
+  <p>
+    The marking sheet lists lesson themes for the examiner to tick: junctions, town and city driving, eco-safe driving, independent driving, motorways, defensive driving, commentary, effective use of mirrors, dual carriageways and faster roads, rural roads, and interaction with other road users. Your theme does not have to be on that list; the examiner records anything else under "other". Teach the lesson your pupil actually needs next.
+  </p>
+  <p>
+    You can bring your trainer or mentor (aged 16 or over), but they cannot take part. Occasionally a senior examiner comes along to check the examiner's own work. Afterwards the examiner takes about 10 minutes to finish the report, then spends about 15 minutes going through your result. You get your grade and the completed report by email at the end.
+  </p>
+
+  <h2 id="marking-sheet">The marking sheet (SC1)</h2>
+  <p>
+    The examiner fills in a digital version of the <a href={GOVUK.standardsForm.href} target="_blank" rel="noopener noreferrer">ADI standards check report form</a>, which DVSA publishes. Instructors call it the SC1, and DVSA's examiner guidance uses that name too. Besides the scores, it records your pupil's level (partly trained, trained, new or experienced full licence holder), the lesson theme, whether you are accompanied, whether your trainer is ORDIT-registered, and the car's transmission.
+  </p>
+  <p>Each of the 17 competencies is scored from 0 to 3:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Score</th><th>Meaning on the form</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>No evidence</td></tr>
+        <tr><td>1</td><td>Demonstrated in a few elements</td></tr>
+        <tr><td>2</td><td>Demonstrated in most elements</td></tr>
+        <tr><td>3</td><td>Demonstrated in all elements</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These are the questions exactly as the form asks them:</p>
+  {SHEET.map((s) => (
+    <>
+      <h3>{s.area} ({s.items.length} competencies, up to {s.max} points)</h3>
+      <ol>
+        {s.items.map((q) => <li>{q}</li>)}
+      </ol>
+    </>
+  ))}
+  <p>
+    The form ends with a review: did you score 7 or less on risk management, did the examiner have to stop the lesson because of danger (either is an automatic fail), and was advice given to seek further development.
+  </p>
+  <p>
+    "Elements" means the building blocks of each competence. DVSA's examiner guidance gives the first one as an example: to score 3 for identifying learning goals and needs, you would ask suitable questions, encourage the pupil to talk about their goals and concerns, listen and act on what they say, notice body language, and agree realistic goals. The guidance calls this "client-centred, not client-led".
+  </p>
+
+  <h2>Grades</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Total (out of 51)</th><th>Grade</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>0 to 30</td><td>Fail</td><td>Your performance is unsatisfactory.</td></tr>
+        <tr><td>31 to 42</td><td>Grade B</td><td>A satisfactory standard. You stay on the ADI register.</td></tr>
+        <tr><td>43 to 51</td><td>Grade A</td><td>A high standard of instruction. You stay on the register.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Automatic fails:</strong> a score of 7 or less out of 15 in risk management, whatever your total, or the examiner stopping the lesson because you put yourself or someone else in danger.
+  </p>
+  <p>
+    Your grade is yours to share. GOV.UK tells learners they can ask an instructor for their grade, and some instructors publish it on GOV.UK's find a driving school service or their own website. A grade A is worth saying on your website and booking page.
+  </p>
+
+  <h2>Why instructors fail: DVSA's top five</h2>
+  <p>
+    DVSA analysed over 2,000 standards checks and <a href={GOVUK.despatchTop5.href} target="_blank" rel="noopener noreferrer">published the five competencies</a> instructors most often failed to show. The analysis is from 2017, but the 17 competencies have not changed since. Instructors most often had not:
+  </p>
+  <ol>
+    <li>adapted the lesson plan, when appropriate, to help the pupil work towards their goals;</li>
+    <li>taught in a style suited to the pupil's learning style and current ability;</li>
+    <li>encouraged the pupil to analyse problems and take responsibility for their learning;</li>
+    <li>given appropriate and timely feedback during the session; and</li>
+    <li>given enough feedback for the pupil to understand any potentially safety-critical incidents.</li>
+  </ol>
+  <p>
+    DVSA's advice in the same post: do not stick rigidly to the plan if your pupil's needs change; give feedback through the lesson rather than saving it for the end; when your pupil makes a mistake, ask them what went wrong before explaining why it matters; and if they make a serious or dangerous fault, make sure they understand what they did and why it was dangerous.
+  </p>
+
+  <h2>If you fail</h2>
+  <ul>
+    <li>You have up to 2 more attempts. DVSA's booking team contacts you to arrange the next one.</li>
+    <li>If you fail 3 times, you are removed from the ADI register and must retake the ADI qualifying tests to join it again.</li>
+    <li>The examiner will recommend that you get further development from an instructor trainer. DVSA's guidance points ADIs to an <a href={GOVUK.ordit.href} target="_blank" rel="noopener noreferrer">ORDIT-registered trainer</a>.</li>
+    <li><strong>Complaints:</strong> if you can show the examiner did not follow the regulations, you can complain to DVSA for free. Your result cannot be changed, but you may get another check. If DVSA disagrees, you may be able to appeal to a court if you can show the examiner did not follow the law.</li>
+  </ul>
+  <p>
+    <strong>Not turning up is treated seriously.</strong> If you fail to attend, or cancel at the test centre without good evidence, it is recorded as a failure to attend and the ADI Registrar can consider removing you from the register.
+  </p>
+
+  <h2>How to prepare</h2>
+  <ol>
+    <li><strong>Read the marking sheet.</strong> Know the 17 questions above and the <a href={GOVUK.nationalStandard.href} target="_blank" rel="noopener noreferrer">national standard</a> they come from.</li>
+    <li><strong>Get your data.</strong> Request your driving test data report if you have not been asked to book yet, and run it through the checker above.</li>
+    <li><strong>Choose the pupil and lesson.</strong> Pick a pupil with a real, current learning need, not a beginner, and plan the lesson you would teach them anyway.</li>
+    <li><strong>Rehearse against the competencies.</strong> After a normal lesson, score yourself with the free <a href="/tools/part-3-standards-check-self-assessment/">Part 3 and standards check self-assessment</a>, which shows your weakest areas.</li>
+    <li><strong>Have your pupil's record ready.</strong> The examiner can look at it before the lesson. In DriveSchoolPro you rate each pupil against the 27 DVSA driving skills after every lesson and keep lesson notes, so their progress is on your phone. See <a href="/how-progress-works/">how progress tracking works</a>.</li>
+    <li><strong>Keep a CPD record.</strong> Examiners are told to look at it if you offer it. DVSA's examiner guidance links an example reflective log you can copy.</li>
+    <li><strong>Consider a session with a trainer.</strong> DVSA's guidance suggests support from an ORDIT-registered trainer before your first check.</li>
+    <li><strong>Check the car.</strong> Insurance for an ADI part 3 test, the recall list, and the rear seat and mirror rules.</li>
+  </ol>
+  <p>
+    New to the job? The <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide covers registration and renewal, and <a href="/become-a-driving-instructor/pass-plus-instructor/">becoming a Pass Plus instructor</a> is a way to add a course for newly qualified drivers. The <a href="/become-a-driving-instructor/glossary/">glossary</a> explains the terms used here.
+  </p>
+</InstructorGuideLayout>
+
+<script>
+  // Browser only. Reads the five boxes and writes the result. Nothing is stored, put in the URL or sent,
+  // except one anonymous GA4 event (how many triggers were reached) when a result is shown.
+  import { assessTriggers, type PupilTestData } from '../../utils/standards-check-triggers';
+
+  const root = document.getElementById('sc-triggers');
+  const out = document.getElementById('sc-result');
+  if (root && out) {
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('input[data-field]'));
+    let lastReported = '';
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+
+    const render = () => {
+      if (inputs.some((i) => i.value.trim() === '')) {
+        out.innerHTML = '<p>Fill in all five boxes to see which triggers you would reach.</p>';
+        return;
+      }
+      const d = Object.fromEntries(inputs.map((i) => [i.dataset.field, Number(i.value)])) as unknown as PupilTestData;
+      const r = assessTriggers(d);
+      if (r.kind === 'invalid') {
+        out.innerHTML = `<p class="text-brand-red font-medium">${esc(r.message)}</p>`;
+        return;
+      }
+      if (r.kind === 'too-few') {
+        out.innerHTML = `<p><strong>The triggers do not apply to you.</strong> DVSA only uses them if you bring 5 or more pupils for tests in 12 months, and you entered ${r.tests}. You will take one standards check in each 4-year registration period.</p>`;
+        return;
+      }
+      const rows = r.indicators
+        .map((i) => `<tr><td class="py-2 pr-3">${esc(i.label)}</td><td class="py-2 pr-3 font-semibold">${esc(i.display)}</td><td class="py-2 pr-3">${esc(i.trigger)}</td><td class="py-2 font-semibold ${i.hit ? 'text-brand-red' : 'text-green-700'}">${i.hit ? 'Reached' : 'Not reached'}</td></tr>`)
+        .join('');
+      const verdict = r.likelyCalled
+        ? `<p class="mt-4 font-semibold text-brand-red">You reach ${r.hits} of 4 triggers. DVSA will write and ask you to book a standards check.</p>`
+        : `<p class="mt-4 font-semibold text-brand-navy">You reach ${r.hits} of 4 triggers. That is below the 3 that make DVSA ask for a check, but you can still be called during your 4-year registration period.</p>`;
+      out.innerHTML = `<table class="w-full text-left"><thead><tr class="border-b border-gray-200"><th class="py-2 pr-3">Indicator</th><th class="py-2 pr-3">You</th><th class="py-2 pr-3">Trigger</th><th class="py-2">Result</th></tr></thead><tbody>${rows}</tbody></table>${verdict}`;
+
+      const key = String(r.hits);
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      if (key !== lastReported && typeof w.gtag === 'function') {
+        lastReported = key;
+        w.gtag('event', 'standards_check_trigger_result', { triggers_reached: r.hits });
+      }
+    };
+    inputs.forEach((i) => i.addEventListener('input', render));
+  }
+</script>
