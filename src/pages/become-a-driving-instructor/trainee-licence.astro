@@ -1,0 +1,272 @@
+---
+// /become-a-driving-instructor/trainee-licence/ (2 Dec 2026): the trainee driving instructor licence (pink badge).
+// Facts checked on 2 December 2026 against GOV.UK's trainee licence guide (all parts), the apply page, forms ADI 21T
+// (Rev. 5/16) and ADI 21S, the ADI fees page, the become a car driving instructor step-by-step, the new driving instructor
+// code of practice (published 23 Sep 2026, effective date to be confirmed), regulation 15 of the Motor Cars (Driving
+// Instruction) Regulations 2005, and DVSA's Despatch blog of 2 Jul 2026.
+// Replaces the deep trainee-licence section that used to sit on /adi-part-3/, which now summarises and links here.
+import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import { FEES, GOVUK } from '../../data/instructor-guide';
+
+const CHECKED = '2026-12-02';
+const CHECKED_LABEL = '2 December 2026';
+
+// The "record of training" topics printed on form ADI 21T (Rev. 5/16), in order, lightly shortened.
+const ADI21T_TOPICS = [
+  'Explaining the controls of the vehicle, including the use of dual controls',
+  'Moving off',
+  'Making normal stops',
+  'Reversing, including into limited openings to the right or left',
+  'Turning to face the opposite direction, using forward and reverse gears',
+  'Parking close to the kerb, using forward and reverse gears',
+  'Using mirrors and explaining how to make an emergency stop',
+  'Approaching and turning corners',
+  'Judging speed and making normal progress',
+  'Road positioning',
+  'Dealing with road junctions',
+  'Dealing with crossroads',
+  'Dealing with pedestrian crossings',
+  'Meeting, crossing the path of, overtaking and allowing clearance for other road users',
+  'Giving correct signals',
+  'Understanding traffic signs, road markings and traffic control signals',
+  'Method, clarity, adequacy and correctness of instruction',
+  "Observing and correcting pupils' driving errors, and general manner",
+  'Attitude and approach to the pupil',
+  'Ability to inspire confidence in the pupil',
+];
+
+const faqs = [
+  {
+    question: 'What is a trainee driving instructor licence?',
+    answer: `It is a licence from DVSA that lets you give driving lessons and charge for them, to cover costs such as insurance and the car, while you prepare for ADI part 3. It costs £${FEES.traineeLicence}, lasts 6 months and is optional. Instructors often call it the pink badge.`,
+  },
+  {
+    question: 'What does PDI mean?',
+    answer: 'PDI stands for potential driving instructor, the trade name for someone training to become an approved driving instructor (ADI). It is not an official status. GOV.UK says that in adverts a trainee licence holder must describe themselves as a "trainee driving instructor" and not use "PDI", because the public does not widely understand it.',
+  },
+  {
+    question: 'What is the difference between an ADI and a PDI?',
+    answer: 'An ADI has passed all three qualifying tests and is on DVSA\'s register, so they can charge for lessons and work for themselves. A PDI is still training. A PDI who holds a trainee licence has passed parts 1 and 2 and can charge for lessons, but only through the training establishment named on the licence, and only for 6 months at a time.',
+  },
+  {
+    question: 'How long does a trainee driving instructor licence last?',
+    answer: '6 months. When it runs out you must stop being paid for lessons. You can apply for another one and pay the fee again, but GOV.UK says you are unlikely to get one just because you want more time to pass part 3.',
+  },
+  {
+    question: 'Can a trainee driving instructor work for themselves?',
+    answer: 'No. The licence shows the name and address of your training establishment and you can only give instruction from there. GOV.UK says you cannot work independently, such as by setting up your own school, and the new code of practice repeats that trainees must not work independently.',
+  },
+  {
+    question: 'Do I get a car as a trainee driving instructor?',
+    answer: 'GOV.UK does not require anyone to provide you with a car. Some training establishments and franchises include one in a trainee package and some do not, so ask exactly what the fee covers, including insurance for paid lessons, before you sign.',
+  },
+  {
+    question: 'Can a trainee instructor advertise?',
+    answer: 'Yes, within the rules. You must describe yourself as a "trainee driving instructor", say which training establishment you work at and give only its contact details, not your personal ones. You must not make it look as if you are fully qualified, and your training establishment must follow the same rules when it advertises for you.',
+  },
+  {
+    question: 'What is form ADI 21T?',
+    answer: 'ADI 21T is the instructor training declaration. You and the ADI who trained you both sign it to declare that in the last 6 months you have had at least 40 hours of training in giving driving instruction, at least 10 of them in a car. You email it to DVSA with your first trainee licence application.',
+  },
+];
+
+const sources = [
+  GOVUK.trainee,
+  GOVUK.traineeOptions,
+  GOVUK.traineeUse,
+  GOVUK.traineeExpiry,
+  { ...GOVUK.traineeApply, note: `£${FEES.traineeLicence}, about 30 minutes online, then email the declaration forms.` },
+  { ...GOVUK.adi21t, note: 'The 40-hour declaration and the record of training topics.' },
+  GOVUK.adi21s,
+  { label: 'Instructor training declaration for extra training (GOV.UK)', href: 'https://www.gov.uk/government/publications/trainee-driving-instructor-extra-training-declaration' },
+  { label: 'Trainee licence: declaration of manager or owner (GOV.UK)', href: 'https://www.gov.uk/government/publications/trainee-driving-instructor-declaration-of-manager-or-owner' },
+  { label: 'Become a car driving instructor: step by step (GOV.UK)', href: 'https://www.gov.uk/become-car-driving-instructor' },
+  GOVUK.fees,
+  { ...GOVUK.codeOfPractice, note: 'Published 23 September 2026, to be introduced between late 2026 and early 2027.' },
+  { label: 'The Motor Cars (Driving Instruction) Regulations 2005, regulation 15 (legislation.gov.uk)', href: 'https://www.legislation.gov.uk/uksi/2005/1902/regulation/15', note: 'The licence conditions behind options 1 and 2.' },
+  { label: 'DVSA blog: working together to progress and protect the driving instructor profession (2 July 2026)', href: 'https://despatch.blog.gov.uk/2026/07/02/working-together-to-progress-and-protect-the-driving-instructor-profession/' },
+  { label: 'Appeal a driving instructor registration decision (GOV.UK)', href: 'https://www.gov.uk/appeal-driving-instructor-registration-decision' },
+];
+---
+<InstructorGuideLayout
+  title="Trainee Driving Instructor Licence (Pink Badge): Rules"
+  description={`The £${FEES.traineeLicence} trainee driving instructor licence: who can apply, the 40 hours on form ADI 21T, option 1 or 2, the advertising rules and what happens after 6 months.`}
+  h1="The trainee driving instructor licence (pink badge)"
+  lead="The trainee licence lets you teach and charge for lessons after ADI part 2, while you prepare for part 3. This guide covers who can apply, the 40 hours of training, the two supervision options, the rules you must follow and what happens when the 6 months run out."
+  crumb="Trainee licence (pink badge)"
+  path="/become-a-driving-instructor/trainee-licence/"
+  faqs={faqs}
+  sources={sources}
+  checked={CHECKED}
+  checkedLabel={CHECKED_LABEL}
+>
+  <h2 class="!mt-0">What the trainee licence is</h2>
+  <p>
+    GOV.UK calls it the trainee driving instructor licence. Instructors usually call it the pink badge, a name GOV.UK's pages do not use. It is part of the route to becoming an approved driving instructor (ADI), described in our <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide. A trainee licence:
+  </p>
+  <ul>
+    <li>lets you get experience instructing pupils, so you can prepare for <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a>;</li>
+    <li>lets you charge for lessons to cover the cost of things like your insurance and vehicle costs;</li>
+    <li>lasts 6 months and costs £{FEES.traineeLicence}.</li>
+  </ul>
+  <p>
+    DVSA is clear about what it is for. Its new code of practice says the scheme "is not an alternative to full registration" and that you should aim to complete the qualification. In July 2026 DVSA wrote that trainee licences are "for genuine learning, not a shortcut to get instructors working before they're fully qualified".
+  </p>
+
+  <h3 id="pdi">PDI, trainee and ADI: what the words mean</h3>
+  <p>
+    PDI (potential driving instructor) is a trade term for anyone training to become an ADI. It is not a status DVSA grants, and GOV.UK says not to use it in adverts because it is not widely understood by the public. The official stages look like this:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Training, no licence</th><th>Trainee licence holder</th><th>ADI</th></tr></thead>
+      <tbody>
+        <tr><td>Tests passed</td><td>None, part 1, or parts 1 and 2</td><td>Parts 1 and 2</td><td>Parts 1, 2 and 3, then registered</td></tr>
+        <tr><td>Paid lessons</td><td>No</td><td>Yes, to cover costs, through the training establishment</td><td>Yes</td></tr>
+        <tr><td>Work for yourself</td><td>No</td><td>No</td><td>Yes, or join a school</td></tr>
+        <tr><td>In the windscreen</td><td>Nothing</td><td>Trainee licence</td><td>ADI certificate (badge)</td></tr>
+        <tr><td>How long</td><td>2 years from passing part 1 to pass the rest</td><td>6 months per licence</td><td>4-year registration, renewable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Do you need a trainee licence?</h2>
+  <p>
+    No. GOV.UK's step-by-step guide says that once you pass part 2 "you have the option" to apply for one. You can take part 3 without it. Reasons people take one:
+  </p>
+  <ul>
+    <li><strong>Practice.</strong> Part 3 is a real lesson with a real pupil, and only 27.8% of part 3 tests were passed in 2025/26. DVSA said in September 2026 that too many people reach part 3 without the communication and teaching skills the role needs. Regular teaching is the most direct fix.</li>
+    <li><strong>Income.</strong> You can charge for lessons to cover your costs while you train, which matters if part 3 dates are a long way off.</li>
+    <li><strong>A pupil for part 3.</strong> You need one of your own pupils for the test, and teaching on a licence gives you pupils to choose from.</li>
+  </ul>
+  <p>
+    The trade-offs: £{FEES.traineeLicence} each time, 6 months at a time, tied to one training establishment, and conditions you must meet or lose the licence. If a school offers you a trainee licence as part of a package, read our guide to <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a> before you sign.
+  </p>
+
+  <h2>Who can apply</h2>
+  <p>You can apply if you:</p>
+  <ul>
+    <li>passed ADI part 1 in the last 2 years;</li>
+    <li>passed <a href="/become-a-driving-instructor/adi-part-2/">ADI part 2</a>;</li>
+    <li>have had at least 40 hours of training from a qualified ADI in providing driving instruction, at least 10 of them in a car, recorded on form ADI 21T; and</li>
+    <li>are eligible to take ADI part 3.</li>
+  </ul>
+  <p>You must also be, and stay, a "fit and proper" person.</p>
+
+  <h2 id="adi-21t">The 40 hours and form ADI 21T</h2>
+  <p>
+    Form <a href={GOVUK.adi21t.href} target="_blank" rel="noopener noreferrer">ADI 21T</a> is the instructor training declaration. You and the ADI responsible for your training each sign it to declare that, <strong>within the last 6 months</strong>, you have had at least 40 hours of training in giving driving instruction. GOV.UK adds that at least 10 of those hours must be in a car. Hours from longer ago do not count, so time your training and application together.
+  </p>
+  <p>The back of the form is a record of training with a date, hours and both signatures for each topic. The topics it lists are:</p>
+  <ol>
+    {ADI21T_TOPICS.map((t) => <li>{t}</li>)}
+  </ol>
+  <p>
+    GOV.UK does not say how the 40 hours must be split across those topics beyond the 10 in a car, so agree a plan with your trainer. You send ADI 21T with your first trainee licence application.
+  </p>
+
+  <h2>How to apply</h2>
+  <ol>
+    <li><strong>Apply online</strong> on GOV.UK's <a href={GOVUK.traineeApply.href} target="_blank" rel="noopener noreferrer">apply for a trainee driving instructor licence</a> service. It costs £{FEES.traineeLicence} by debit or credit card and takes about 30 minutes.</li>
+    <li><strong>Have your DVSA user ID and password.</strong> Your user ID is on every letter DVSA sends you. It is not your ADI personal reference number. If you do not know it, you can request it from DVSA with your driving licence number.</li>
+    <li><strong>Email the forms to DVSA</strong> at padi@dvsa.gov.uk to finish the application: the "application for trainee licence: declaration of manager/owner" form, completed by your training establishment, and form ADI 21T if this is your first licence.</li>
+    <li><strong>Choose your supervision option</strong> when you apply (see below). You cannot change it later.</li>
+  </ol>
+  <p>
+    Once DVSA's new mandatory code of practice comes in, due between late 2026 and early 2027, you will also have to declare that you have read and agreed to it when you apply. If you are refused a licence you can appeal to the General Regulatory Chamber.
+  </p>
+
+  <h2 id="options">Option 1 or option 2</h2>
+  <p>
+    When you apply you choose one of two options, and you cannot switch afterwards. GOV.UK suggests talking to your sponsoring ADI or training organisation about which suits you.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Option 1: supervision</th><th>Option 2: extra training</th></tr></thead>
+      <tbody>
+        <tr><td>What you do</td><td>Your sponsoring ADI supervises 20% of all the lessons you give</td><td>At least 20 hours of extra training on the topics in the training programme</td></tr>
+        <tr><td>When</td><td>Throughout the licence</td><td>Within 3 months of getting the licence, and before you book part 3</td></tr>
+        <tr><td>In the car</td><td>Your ADI sits in on the supervised lessons</td><td>At least 25% of the training must be practical, in-car training</td></tr>
+        <tr><td>Record</td><td>Form ADI 21S: the hours you teach and the hours you are supervised, signed by you and your ADI</td><td>The instructor training declaration form for extra training</td></tr>
+        <tr><td>Send to DVSA</td><td>When the licence runs out (email padi@dvsa.gov.uk)</td><td>As soon as you finish the training, or DVSA can take the licence away</td></tr>
+        <tr><td>If you fail part 3</td><td>No extra training rule</td><td>5 hours of extra training before your next attempt</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The regulations behind option 1 (regulation 15 of the Motor Cars (Driving Instruction) Regulations 2005) say the record is kept for each working day, signed at the end of each day (by your supervising ADI too on days they supervise) and handed in within 7 days of the licence running out. That is stricter than GOV.UK's summary, so keep the record daily.
+  </p>
+  <p>
+    Option 2 has two more rules. If you have not booked part 3 within 3 months of getting the licence, you must do 5 hours of extra training before you book it. And after a failed part 3 attempt you must do 5 hours before the next one. Each block of 5 hours goes on a new declaration form, and if you do not send it DVSA can take the licence away.
+  </p>
+  <p>
+    Which to choose depends on your situation. Option 1 suits a trainee whose sponsoring ADI can regularly sit in on lessons, and its cost is the supervision time. Option 2 front-loads the work into the first 3 months, which suits someone ready to book part 3 soon.
+  </p>
+
+  <h2 id="trainee-licence-rules">Rules while you hold the licence</h2>
+  <h3>Display it</h3>
+  <p>Display the licence on the nearside edge of the front windscreen whenever you give driving lessons.</p>
+  <h3>Teach only from your training establishment</h3>
+  <p>
+    The licence shows the name and address of your training establishment, and you can only give instruction from there. You cannot work independently, for example by setting up your own school. The new code of practice says the same: as a trainee you must only work from your sponsoring school or ADI, and must apply for a part 3 test.
+  </p>
+  <h3>Advertise as a trainee</h3>
+  <p>When you advertise, you must not make it seem as if you are fully qualified. You must:</p>
+  <ul>
+    <li>describe yourself as a "trainee driving instructor", not a "potential driving instructor" or "PDI";</li>
+    <li>say which training establishment you work at; and</li>
+    <li>give only your training establishment's contact details, not your personal ones.</li>
+  </ul>
+  <p>
+    Your training establishment must follow the same rules when it advertises for you. Treat social media posts, booking pages and car signs as adverts too.
+  </p>
+  <h3>Stay fit and proper, and do the training</h3>
+  <p>
+    You must remain a fit and proper person and complete your supervision or extra training while the licence is valid. The new code of practice spells out what DVSA will expect once it is in force, including honesty, professional behaviour and telling DVSA within 7 days about any allegation, caution or conviction.
+  </p>
+  <h3>Changing driving school</h3>
+  <p>
+    If you leave one school and join another, apply for a new trainee licence. There is no fee. DVSA sends a new licence showing the new school, and you return the old one. You can keep giving lessons while you wait.
+  </p>
+  <h3>Your sponsoring ADI's side</h3>
+  <p>
+    Under the new code, an ADI who sponsors a trainee must make sure the trainee completes the required training and supervision, only support an application once the trainee has reached a safe and suitable standard, and provide adequate support, training and pupils. A sponsor who withdraws must email padi@dvsa.gov.uk.
+  </p>
+
+  <h2>Do you get a car as a trainee?</h2>
+  <p>
+    GOV.UK does not require a training establishment to provide one. Some schools and franchises include a car in a trainee package and some do not. Ask in writing what the fee covers, whether the car is dual-controlled, whether insurance covers paid lessons by a trainee, and what you pay if you leave. For the car rules on test day, see <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>.
+  </p>
+
+  <h2>When the licence runs out</h2>
+  <p>The licence lasts 6 months. When it runs out you must stop being paid for lessons. To get another one:</p>
+  <ol>
+    <li>apply again and pay the fee; and</li>
+    <li>email a new declaration of manager/owner form to padi@dvsa.gov.uk.</li>
+  </ol>
+  <p>
+    You are more likely to get another licence if you told DVSA you had stopped using the first, for example because of illness. You are unlikely to get one if you just want more time to pass part 3, or if you did not follow the rules on your previous licence. If you are refused, you can appeal to the General Regulatory Chamber. If you chose option 2 and a new licence follows straight on from the old one, regulation 15 adds a further 5 hours of extra training.
+  </p>
+  <h3>When DVSA can take it away</h3>
+  <p>The ADI Registrar can take your licence away before it runs out if:</p>
+  <ul>
+    <li>you break any of the rules for having a trainee licence;</li>
+    <li>it was issued by mistake or gained by fraud; or</li>
+    <li>you fail 3 attempts at ADI part 3.</li>
+  </ul>
+  <h3>If you stop using it, or lose it</h3>
+  <p>
+    If you are not using the licence, for example during a long illness, return it to DVSA. There is no refund, but DVSA takes it into account when deciding on another licence. If it is lost or stolen, tell the police and get a crime reference number. A replacement costs £3 if you lost it or cannot give a crime reference number. Email DVSA with the crime reference number and your permission to use your photocard licence photo.
+  </p>
+
+  <h2>Keeping records while you train</h2>
+  <p>
+    The new code of practice expects every instructor to keep accurate records of lessons and hours, give pupils their terms in writing, and account for money paid in advance. As a trainee you also have the option 1 record or the option 2 declarations to keep. A diary that logs every lesson, its length and how it was paid makes both easier.
+  </p>
+  <p>
+    DriveSchoolPro is <a href="/free-for-trainee-instructors/">free for trainee instructors</a> for as long as you are training, with no 12-month limit, and it tracks each pupil's progress against the 27 DVSA driving skills. Check with your training establishment before you use your own system: some require every pupil to be booked through theirs.
+  </p>
+  <p>
+    Next steps: what happens on the day in <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a>, rehearse with the <a href="/tools/part-3-standards-check-self-assessment/">Part 3 self-assessment</a>, and look up terms such as ORDIT in the <a href="/become-a-driving-instructor/glossary/">glossary</a>.
+  </p>
+</InstructorGuideLayout>
