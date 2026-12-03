@@ -3,6 +3,7 @@
 // No invented earnings data: the only market figures are the National Careers Service's, quoted as theirs.
 // The rate x hours table is arithmetic, labelled as such.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import { GOVUK } from '../../data/instructor-guide';
 import { incomeTax, class4, TAX_YEAR } from '../../utils/adi-tax';
 
@@ -52,6 +53,23 @@ const sources = [
   { label: 'Income Tax rates and allowances (GOV.UK)', href: 'https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past' },
   GOVUK.trainee,
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'the-official-range-and-its-limits', label: 'The official range, and its limits' },
+  { id: 'step-1-gross-income-from-your-rate-and-hours', label: 'Step 1: gross income from your rate and hours' },
+  { id: 'step-2-take-off-your-costs-to-get-profit', label: 'Step 2: take off your costs to get profit' },
+  { id: 'step-3-tax-and-national-insurance', label: 'Step 3: tax and National Insurance' },
+  { id: 'what-changes-while-you-are-training', label: 'What changes while you are training' },
+  { id: 'a-simple-method-to-run-with-your-own-numbers', label: 'A simple method to run with your own numbers' },
+  { id: 'things-that-change-what-you-take-home', label: 'Things that change what you take home' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: '£32,000', label: 'starting salary in the National Careers Service profile' },
+  { value: '£45,000', label: 'experienced salary in the same profile' },
+  { value: '20 to 40', label: 'hours a week, by the same source' },
+];
+
 ---
 <InstructorGuideLayout
   title="How Much Do Driving Instructors Earn? UK Guide"
@@ -62,8 +80,12 @@ const sources = [
   path="/become-a-driving-instructor/earnings/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">The official range, and its limits</h2>
+  <h2 id="the-official-range-and-its-limits" class="!mt-0">The official range, and its limits</h2>
   <p>
     The National Careers Service job profile for driving instructors gives a starting salary of <strong>£32,000 a year</strong> and an experienced salary of <strong>£45,000 a year</strong>, with working hours of 20 to 40 a week that vary. It adds that instructors normally charge by the hour, so pay depends on the hours you work and local demand.
   </p>
@@ -74,7 +96,7 @@ const sources = [
     What the profile does tell you is that the job is paid by the hour and that the hours are yours to build. That is why the useful question is not "what do instructors earn?" but "what would I earn at my rate, with the hours I can fill?"
   </p>
 
-  <h2>Step 1: gross income from your rate and hours</h2>
+  <h2 id="step-1-gross-income-from-your-rate-and-hours">Step 1: gross income from your rate and hours</h2>
   <p>
     Gross income is your hourly rate multiplied by paid hours a week and by the weeks you work. The table below is only that arithmetic, using {WEEKS} working weeks a year (52 minus holidays, illness and quiet weeks). The rates and hours are examples to show the shape, not market rates or survey data. Swap in your own.
   </p>
@@ -100,7 +122,7 @@ const sources = [
     Two things move this more than the rate. The first is how many of your hours are actually paid: gaps between lessons, cancellations and travel do not earn anything. The second is weeks worked: school holidays and winter can thin a diary out.
   </p>
 
-  <h2>Step 2: take off your costs to get profit</h2>
+  <h2 id="step-2-take-off-your-costs-to-get-profit">Step 2: take off your costs to get profit</h2>
   <p>
     Gross income is turnover. Profit is what is left once the costs of working are paid, and it is profit that HMRC taxes and that you live on. The costs to list are:
   </p>
@@ -116,7 +138,7 @@ const sources = [
     GOV.UK's guidance on <a href="https://www.gov.uk/expenses-if-youre-self-employed" target="_blank" rel="noopener noreferrer">expenses if you are self-employed</a> explains what counts as an allowable business cost, including how car costs are treated. If a car is also used privately, only the business share counts.
   </p>
 
-  <h2>Step 3: tax and National Insurance</h2>
+  <h2 id="step-3-tax-and-national-insurance">Step 3: tax and National Insurance</h2>
   <p>
     A self-employed ADI pays Income Tax and Class 4 National Insurance on profit. As a worked example, our estimator's maths for {TAX_YEAR} (England, Wales and Northern Ireland, instructing as your only income) gives <strong>{gbp2(exTax)} Income Tax</strong> and <strong>{gbp2(exNi)} Class 4 NI</strong> on {gbp(exampleProfit)} of profit. Scottish Income Tax bands differ and are not modelled.
   </p>
@@ -130,7 +152,7 @@ const sources = [
     Making Tax Digital for Income Tax has applied since 6 April 2026 to self-employed people with qualifying income over £50,000, and will apply over £30,000 from 6 April 2027 and over £20,000 from 6 April 2028, according to GOV.UK (each threshold is judged on income in an earlier tax year, so check the dates for your own case). Qualifying income is turnover before costs, so a full-time instructor can be inside it. See <a href="/blog/making-tax-digital-driving-instructors/">Making Tax Digital for driving instructors</a>.
   </p>
 
-  <h2>What changes while you are training</h2>
+  <h2 id="what-changes-while-you-are-training">What changes while you are training</h2>
   <p>
     Until you pass part 3 your income will usually be lower and your costs higher: test fees, training, and the car. A trainee licence lets you charge for lessons "to cover the cost of things like your insurance and vehicle costs", which is GOV.UK's wording, and you can only teach from the training establishment named on the licence. The first licence lasts 6 months. Working out your budget for the whole route, including a possible retake, is covered in <a href="/become-a-driving-instructor/">how to become a driving instructor</a>.
   </p>
@@ -138,7 +160,7 @@ const sources = [
     A useful habit from the first paid lesson is to record every lesson, payment and cost, because you will need those figures for your tax return and to know your real profit. A diary that stores lessons and payments against each pupil does that as a by-product. DriveSchoolPro does the lesson and payment side; for expenses and tax filing you still want accounting software or an accountant, as described in <a href="/driving-instructor-accounting-software/">driving instructor accounting software</a>.
   </p>
 
-  <h2>A simple method to run with your own numbers</h2>
+  <h2 id="a-simple-method-to-run-with-your-own-numbers">A simple method to run with your own numbers</h2>
   <ol>
     <li>Write down the hourly rate you expect to charge in your area. Look at what local instructors advertise rather than relying on a national figure.</li>
     <li>Write down the paid hours a week you could realistically fill in your first six months, which is usually fewer than you will teach once established.</li>
@@ -151,7 +173,12 @@ const sources = [
     Repeat the exercise for a franchise and for going independent, and for a quiet diary as well as a full one.
   </p>
 
-  <h2>Things that change what you take home</h2>
+  <TraineeCta
+    heading="Your hours are your income"
+    text="The fewer gaps and unpaid lessons in your diary, the more you take home. Keep bookings, reminders and payments in one place, free while you train."
+  />
+
+  <h2 id="things-that-change-what-you-take-home">Things that change what you take home</h2>
   <ul>
     <li><strong>Lesson length and mix:</strong> longer lessons mean fewer gaps and less time travelling per paid hour.</li>
     <li><strong>Cancellations:</strong> a clear cancellation policy, and a way to fill a gap, protects your paid hours.</li>

@@ -1,6 +1,7 @@
 ---
 // /become-a-driving-instructor/adi-part-1/ (issue #85). No question-bank content: DVSA's is licensed.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import Callout from '../../components/guide/Callout.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
 const faqs = [
@@ -44,6 +45,25 @@ const sources = [
   GOVUK.register,
   GOVUK.stats,
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'what-adi-part-1-is', label: 'What ADI part 1 is' },
+  { id: 'booking-cost-and-what-to-bring', label: 'Booking, cost and what to bring' },
+  { id: 'part-one-multiple-choice-questions', label: 'Part one: multiple-choice questions' },
+  { id: 'part-two-hazard-perception', label: 'Part two: hazard perception' },
+  { id: 'how-to-revise-for-adi-part-1', label: 'How to revise for ADI part 1' },
+  { id: 'how-hard-is-it', label: 'How hard is it?' },
+  { id: 'test-day', label: 'Test day' },
+  { id: 'what-happens-next', label: 'What happens next' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: `£${FEES.part1}`, label: 'per attempt' },
+  { value: '85/100', label: 'to pass the multiple-choice part' },
+  { value: '57/75', label: 'to pass hazard perception' },
+  { value: '37.0%', label: 'of part 1 tests passed in 2025/26' },
+];
+
 ---
 <InstructorGuideLayout
   title="ADI Part 1 Theory Test: Format, Pass Mark, Revision"
@@ -54,8 +74,12 @@ const sources = [
   path="/become-a-driving-instructor/adi-part-1/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">What ADI part 1 is</h2>
+  <h2 id="what-adi-part-1-is" class="!mt-0">What ADI part 1 is</h2>
   <p>
     Part 1 is the theory test for people training to be driving instructors. It has two parts, multiple-choice questions and a hazard perception video test, and you book and take them as a single test. GOV.UK is clear that you must pass both parts to pass the test.
   </p>
@@ -63,7 +87,7 @@ const sources = [
     It is the first of the <a href="/become-a-driving-instructor/">three qualifying tests</a>, and it starts a clock: once you pass part 1, you must pass the other parts within 2 years or start the whole process again. The register guide words the rule as having booked part 3 within 2 years of passing part 1. Do not pass part 1 until you are ready to follow through on parts 2 and 3.
   </p>
 
-  <h2>Booking, cost and what to bring</h2>
+  <h2 id="booking-cost-and-what-to-bring">Booking, cost and what to bring</h2>
   <ul>
     <li><strong>Cost:</strong> £{FEES.part1}.</li>
     <li><strong>When you can book:</strong> once your application to start the ADI qualifying process has been accepted, which includes a new DBS check.</li>
@@ -72,7 +96,7 @@ const sources = [
     <li><strong>If you turn up without the right items,</strong> your test is cancelled and you do not get your money back. A replacement licence can take up to 15 days to arrive, so check early.</li>
   </ul>
 
-  <h2>Part one: multiple-choice questions</h2>
+  <h2 id="part-one-multiple-choice-questions">Part one: multiple-choice questions</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Detail</th><th>What GOV.UK says</th></tr></thead>
@@ -96,7 +120,7 @@ const sources = [
     The category rule matters. Reaching 85 overall is not enough if you fall below 20 in any one category. Revise all four categories evenly rather than concentrating on the ones you already know.
   </p>
 
-  <h2>Part two: hazard perception</h2>
+  <h2 id="part-two-hazard-perception">Part two: hazard perception</h2>
   <p>
     You watch 14 video clips. Each contains at least one developing hazard, and one clip has two. You score up to 5 points for each developing hazard by clicking as soon as it starts to develop. You get one attempt per clip and cannot review or change your responses.
   </p>
@@ -109,7 +133,7 @@ const sources = [
     GOV.UK recommends DVSA's official theory test kit e-Learning to "learn hazard perception skills and then test them". It is sold on the Safe Driving for Life website.
   </p>
 
-  <h2>How to revise for ADI part 1</h2>
+  <h2 id="how-to-revise-for-adi-part-1">How to revise for ADI part 1</h2>
   <p>
     GOV.UK lists the sources the multiple-choice questions are based on. Study these to learn the rules and skills you will be tested on, rather than learning answers:
   </p>
@@ -137,12 +161,16 @@ const sources = [
     <li><strong>Book when you are consistently passing practice material,</strong> not before. The test costs £{FEES.part1} each time and starts your 2-year clock.</li>
   </ol>
 
-  <h2>How hard is it?</h2>
+  <Callout type="warning" title="Passing starts a 2-year clock">
+    <p>From the day you pass part 1 you have 2 years to pass part 2 and book part 3. Test dates can take months, so plan backwards with the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a>.</p>
+  </Callout>
+
+  <h2 id="how-hard-is-it">How hard is it?</h2>
   <p>
     DVSA publishes pass rates for the qualifying tests. For 2025/26 (April 2025 to March 2026), 37.0% of ADI part 1 tests conducted in Great Britain were passed, from 31,081 tests. These are counts of tests, so someone who retakes appears more than once, and they cannot tell you your own odds. They do show that part 1 is not a formality. The same data puts part 2 at 55.3% and part 3 at 27.8% for that year.
   </p>
 
-  <h2>Test day</h2>
+  <h2 id="test-day">Test day</h2>
   <ul>
     <li>Bring the right photo ID, as listed above. Without it the test is cancelled and the fee is lost.</li>
     <li>Pace the multiple-choice part. You have 1 hour and 30 minutes for 100 questions, and you can flag questions and revisit them before you finish, so do not stall on one.</li>
@@ -153,7 +181,7 @@ const sources = [
     If you pass, the 2-year clock is running. That is the moment to book your <a href="/become-a-driving-instructor/adi-part-2/">part 2</a> training, not the moment to take a break.
   </p>
 
-  <h2>What happens next</h2>
+  <h2 id="what-happens-next">What happens next</h2>
   <p>
     After part 1 you move on to <a href="/become-a-driving-instructor/adi-part-2/">ADI part 2</a>, the driving ability test. Remember the 2-year clock, and do not leave long gaps. If you want a view of what the whole route costs, the <a href="/become-a-driving-instructor/">hub guide</a> has the full fee table. Once you are qualifying and teaching, you will need a way to run your diary: see the <a href="/free-driving-school-software/">free driving school software</a> page.
   </p>

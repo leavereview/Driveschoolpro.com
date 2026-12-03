@@ -56,6 +56,11 @@ const faqs = [
 ];
 
 const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standardsGrade, GOVUK.ordit, GOVUK.register, GOVUK.dbs];
+
+// Rich guide design (10 Dec 2026).
+const keyFacts: { value: string; label: string }[] = [
+];
+
 ---
 <InstructorGuideLayout
   title="Driving Instructor Glossary: PDI, ADI, ORDIT, SC1"
@@ -66,8 +71,11 @@ const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standar
   path="/become-a-driving-instructor/glossary/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
 >
-  <h2 class="!mt-0">Jump to a term</h2>
+  <h2 id="jump-to-a-term" class="!mt-0">Jump to a term</h2>
   <p>
     {terms.map((t, i) => (
       <>
@@ -76,7 +84,7 @@ const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standar
     ))}
   </p>
 
-  <h2>Terms</h2>
+  <h2 id="terms">Terms</h2>
   <dl>
     {terms.map((t) => (
       <>
@@ -86,7 +94,7 @@ const sources = [GOVUK.route, GOVUK.trainee, GOVUK.standardsCheck, GOVUK.standar
     ))}
   </dl>
 
-  <h2>Where to go next</h2>
+  <h2 id="where-to-go-next">Where to go next</h2>
   <p>
     The <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide explains the route these terms belong to. A note on wording: where GOV.UK avoids a trade term, such as PDI, pink badge and SC1, this glossary says so, because the official pages are what DVSA will hold you to. If you are weighing up where to work, see <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a>.
   </p>

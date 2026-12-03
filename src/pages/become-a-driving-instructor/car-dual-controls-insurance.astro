@@ -2,6 +2,7 @@
 // /become-a-driving-instructor/car-dual-controls-insurance/ (issue #85).
 // No lease or insurance prices: none are published on GOV.UK. Test car rules are from GOV.UK (12 Nov 2026).
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import { GOVUK } from '../../data/instructor-guide';
 
 const faqs = [
@@ -38,6 +39,25 @@ const sources = [
   GOVUK.part3,
   { label: 'Expenses if you are self-employed (GOV.UK)', href: 'https://www.gov.uk/expenses-if-youre-self-employed' },
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'start-with-the-test-not-the-showroom', label: 'Start with the test, not the showroom' },
+  { id: 'gov-uk-s-rules-for-the-part-2-test-car', label: "GOV.UK's rules for the part 2 test car" },
+  { id: 'gov-uk-s-rules-for-the-part-3-test-car', label: "GOV.UK's rules for the part 3 test car" },
+  { id: 'dual-controls-what-the-test-rules-say', label: 'Dual controls: what the test rules say' },
+  { id: 'manual-or-automatic', label: 'Manual or automatic' },
+  { id: 'lease-buy-or-use-a-franchise-car', label: 'Lease, buy or use a franchise car' },
+  { id: 'insurance-what-to-ask', label: 'Insurance: what to ask' },
+  { id: 'running-costs-to-budget-for', label: 'Running costs to budget for' },
+  { id: 'a-checklist-before-you-book-a-test', label: 'A checklist before you book a test' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: '62mph', label: 'minimum top speed for a test car' },
+  { value: 'Duals', label: 'needed in a hire car, not in your own car for part 2' },
+  { value: '3', label: 'full-size rear seats for the part 3 car' },
+];
+
 ---
 <InstructorGuideLayout
   title="Driving Instructor Car, Dual Controls and Insurance"
@@ -48,13 +68,17 @@ const sources = [
   path="/become-a-driving-instructor/car-dual-controls-insurance/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">Start with the test, not the showroom</h2>
+  <h2 id="start-with-the-test-not-the-showroom" class="!mt-0">Start with the test, not the showroom</h2>
   <p>
     You have to take two of the <a href="/become-a-driving-instructor/">qualifying tests</a> in a car, and both have rules. If your car does not meet them, the test is cancelled and you pay again (£111 for each of part 2 and part 3). That is the expensive way to find out, so check the car against the rules before you book.
   </p>
 
-  <h2>GOV.UK's rules for the part 2 test car</h2>
+  <h2 id="gov-uk-s-rules-for-the-part-2-test-car">GOV.UK's rules for the part 2 test car</h2>
   <ul>
     <li>No warning lights showing, and the car must be roadworthy.</li>
     <li>No tyre damage, legal tread depth on each tyre, no space-saver spare.</li>
@@ -70,7 +94,7 @@ const sources = [
     <strong>Cars you cannot use for part 2:</strong> panel vans, left-hand drive cars, convertibles, the Smart Fortwo (2-door) and the Toyota iQ. Coupes should be checked with DVSA before booking.
   </p>
 
-  <h2>GOV.UK's rules for the part 3 test car</h2>
+  <h2 id="gov-uk-s-rules-for-the-part-3-test-car">GOV.UK's rules for the part 3 test car</h2>
   <p>The part 3 rules overlap, with some differences:</p>
   <ul>
     <li>The same safety basics: no warning lights, legal tyres and no space-saver spare, 4 wheels within MAM, 62mph and an mph speedometer, an extra interior rear-view mirror, and a passenger seatbelt and head restraint.</li>
@@ -82,7 +106,7 @@ const sources = [
     <li>A car subject to a safety recall needs proof that it is safe, brought to the test.</li>
   </ul>
 
-  <h2>Dual controls: what the test rules say</h2>
+  <h2 id="dual-controls-what-the-test-rules-say">Dual controls: what the test rules say</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Situation</th><th>Dual controls</th></tr></thead>
@@ -99,12 +123,12 @@ const sources = [
     The test rules are only part of the question, because you will use the car for months of lessons after the test. A second set of pedals lets an instructor step in, so check whether your insurer requires them, and get the answer in writing rather than assuming.
   </p>
 
-  <h2>Manual or automatic</h2>
+  <h2 id="manual-or-automatic">Manual or automatic</h2>
   <p>
     The licence you hold decides it. With a manual licence you can take the part 2 and part 3 tests in a manual or an automatic car. With an automatic licence you must use an automatic. It also decides what you can teach: GOV.UK's part 3 car rules say that if you take part 3 with a manual licence you can train people in both types of car once qualified, but with an automatic licence you can only train people in an automatic.
   </p>
 
-  <h2>Lease, buy or use a franchise car</h2>
+  <h2 id="lease-buy-or-use-a-franchise-car">Lease, buy or use a franchise car</h2>
   <p>
     There are three common routes, and GOV.UK publishes no prices for any of them, so get written quotes:
   </p>
@@ -117,7 +141,7 @@ const sources = [
     Whichever you choose, put the real figure into the <a href="/tools/adi-income-tax-calculator/">ADI income and tax estimator</a> so you can see what the car does to your profit. GOV.UK's <a href="https://www.gov.uk/expenses-if-youre-self-employed" target="_blank" rel="noopener noreferrer">expenses guidance</a> explains how car costs are treated for tax.
   </p>
 
-  <h2>Insurance: what to ask</h2>
+  <h2 id="insurance-what-to-ask">Insurance: what to ask</h2>
   <p>
     We cannot tell you which cover you need, and GOV.UK's trainee and test pages do not set out insurance products. What the official pages do say is that your own car must be insured for the test, and that the trainee licence lets you charge for lessons to cover things like insurance costs. Practical steps:
   </p>
@@ -133,7 +157,7 @@ const sources = [
     Our longer <a href="/blog/driving-school-insurance-guide/">driving school insurance guide</a> covers the types of cover, what to compare and how claims work.
   </p>
 
-  <h2>Running costs to budget for</h2>
+  <h2 id="running-costs-to-budget-for">Running costs to budget for</h2>
   <p>
     Whichever route you choose, list these separately so none are forgotten when you work out your profit. GOV.UK gives no figures for them, so use your own quotes:
   </p>
@@ -156,7 +180,12 @@ const sources = [
     <li>Does the car meet the ADI test car rules above, including the rear-view mirror for the examiner?</li>
   </ol>
 
-  <h2>A checklist before you book a test</h2>
+  <TraineeCta
+    heading="Running costs add up quickly"
+    text="Fuel, insurance and the car come out of every lesson you teach. Take card payments and sell lesson packages, so money comes in before the costs go out, free while you train."
+  />
+
+  <h2 id="a-checklist-before-you-book-a-test">A checklist before you book a test</h2>
   <ul>
     <li>No warning lights, legal tyres, and no space-saver spare.</li>
     <li>Extra interior mirror, and a passenger seatbelt and head restraint (not slip-on).</li>
