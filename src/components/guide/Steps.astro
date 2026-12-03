@@ -1,0 +1,18 @@
+---
+// Numbered step cards for the guide's "rich" design (3 Dec 2026).
+interface Props {
+  steps: { title: string; body: string }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="not-prose my-8 space-y-4">
+  {steps.map((s, i) => (
+    <li class="flex gap-4 bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+      <span class="shrink-0 w-9 h-9 rounded-full bg-brand-navy text-white font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+      <div class="min-w-0">
+        <p class="font-bold text-brand-navy mb-1">{s.title}</p>
+        <p class="text-gray-700 leading-relaxed" set:html={s.body} />
+      </div>
+    </li>
+  ))}
+</ol>
