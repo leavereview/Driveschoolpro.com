@@ -1,0 +1,240 @@
+---
+// /become-a-driving-instructor/failed-adi-part-3/ (3 Dec 2026): what to do after a failed ADI part 3 attempt.
+// Written from the questions trainees ask most in UK instructor Facebook groups (Nov 2026 export, about 44 posts on
+// part 3 fails and last attempts). Facts checked on 3 December 2026 against GOV.UK's part 3 test guide (all parts),
+// the part 3 test report form, DVSA's examiner guidance for part 3, the trainee licence guide and DVSA table DRT521C.
+// Uses the opt-in "rich" guide design.
+import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import Callout from '../../components/guide/Callout.astro';
+import Steps from '../../components/guide/Steps.astro';
+import { FEES, GOVUK } from '../../data/instructor-guide';
+
+const CHECKED = '2026-12-03';
+const CHECKED_LABEL = '3 December 2026';
+
+const toc = [
+  { id: 'first-steps', label: 'The first 48 hours' },
+  { id: 'read-report', label: 'Read your report' },
+  { id: 'why-fail', label: 'Why part 3 attempts fail' },
+  { id: 'pupil', label: 'Choosing your pupil' },
+  { id: 'rebook', label: 'Rebooking and your deadline' },
+  { id: 'last-attempt', label: 'Before a final attempt' },
+  { id: 'third-fail', label: 'After a third fail' },
+  { id: 'appeal', label: 'Appeals and complaints' },
+];
+
+const faqs = [
+  {
+    question: 'What happens if you fail ADI part 3?',
+    answer: 'You get a report showing your score for each of the 17 competencies, and the examiner talks you through it. After a first or second fail you can book again and pay the fee again. If you chose option 2 for your trainee licence you must do 5 hours of extra training before the next attempt. After a third fail you must stop giving paid lessons and start again from part 1.',
+  },
+  {
+    question: 'How many times can you take ADI part 3?',
+    answer: 'Three. After a third fail you must stop giving paid lessons straight away, any trainee licence becomes invalid, and you must retake and pass ADI part 1 and part 2. You cannot retake part 1 until 2 years after you first passed it.',
+  },
+  {
+    question: 'What score do you need to pass ADI part 3?',
+    answer: 'At least 31 out of 51, and more than 7 out of 15 in the risk management category. 31 to 42 is grade B and 43 to 51 is grade A. A total of 30 or less is a fail, and so is 7 or less in risk management whatever your total.',
+  },
+  {
+    question: 'I scored 28 or 29. How close was I?',
+    answer: 'Close on the total, but the total is not the only thing to look at. Check the risk management score first, then look for competencies scored 0 or 1. Those are usually the ones that move the total, and they often cluster around the same skill, such as setting the goal, adapting the plan or getting the pupil to reflect.',
+  },
+  {
+    question: 'Can I appeal an ADI part 3 result?',
+    answer: 'Only if you can show the examiner did not follow the law in carrying out the test. You have 6 months in England and Wales, and 21 days in Scotland. A successful appeal cannot change your result, but may get you a refund or a free retest.',
+  },
+  {
+    question: 'Can I get a second or third trainee licence after failing part 3?',
+    answer: 'You can apply, but GOV.UK says you are unlikely to get another licence just because you want more time to pass part 3. You are more likely to get one if you stopped using the previous licence for a good reason, such as illness, and told DVSA. If you are refused you can appeal within 14 days.',
+  },
+];
+
+const sources = [
+  GOVUK.part3,
+  GOVUK.part3What,
+  GOVUK.part3Result,
+  { label: 'ADI part 3: what to take to your test (GOV.UK)', href: 'https://www.gov.uk/adi-part-3-test/what-to-take', note: 'Who your pupil can be.' },
+  { label: 'ADI part 3 test: marking sheet (DVSA, PDF)', href: 'https://assets.publishing.service.gov.uk/media/6390a78be90e071dfd1e6710/adi-part-3-test-report-form.pdf' },
+  GOVUK.trainee,
+  GOVUK.traineeExpiry,
+  GOVUK.nationalStandard,
+  { label: 'Examiner guidance: the instructional ability test, part 3 (GOV.UK)', href: 'https://www.gov.uk/guidance/guidance-for-driving-examiners-carrying-out-instructor-tests-and-checks/3-the-instructional-ability-test-part-3', note: 'How examiners mark the lesson, including "client centred and not client led".' },
+  { ...GOVUK.despatchTop5, note: 'About the standards check, which marks the same 17 competencies as part 3.' },
+  { label: 'DVSA blog: working together to progress and protect the driving instructor profession (2 July 2026)', href: 'https://despatch.blog.gov.uk/2026/07/02/working-together-to-progress-and-protect-the-driving-instructor-profession/' },
+  { label: 'The Motor Cars (Driving Instruction) Regulations 2005, regulation 3 (legislation.gov.uk)', href: 'https://www.legislation.gov.uk/uksi/2005/1902/regulation/3', note: 'The 2-year limit and the three attempts.' },
+  { label: 'Appeal a driving instructor registration decision (GOV.UK)', href: 'https://www.gov.uk/appeal-driving-instructor-registration-decision', note: '14 days for a trainee instructor refused another licence.' },
+  { ...GOVUK.stats, note: 'Table DRT521C: 13,606 part 3 tests and 3,784 passes in 2025/26, a pass rate of 27.8%. April to September 2026: 27.9%. Updated 3 December 2026.' },
+];
+---
+<InstructorGuideLayout
+  title="Failed ADI Part 3? What to Do Next (2026 Guide)"
+  description="Failed ADI part 3? How to read your 17-competency report, the common reasons attempts fail, rebooking, the 2-year deadline and what happens after a third fail."
+  h1="Failed ADI part 3? What to do next"
+  lead="Most part 3 attempts fail: only 27.8% passed in 2025/26. This guide is for the day after. It covers how to read your report, the reasons attempts most often fail, how to plan the next one, and what happens if you run out of attempts."
+  crumb="Failed ADI part 3"
+  path="/become-a-driving-instructor/failed-adi-part-3/"
+  faqs={faqs}
+  sources={sources}
+  checked={CHECKED}
+  checkedLabel={CHECKED_LABEL}
+  design="rich"
+  eyebrow="Trainee guide"
+  toc={toc}
+  keyFacts={[
+    { value: '27.8%', label: 'of part 3 tests passed in 2025/26' },
+    { value: '31/51', label: 'the lowest passing score' },
+    { value: '8/15', label: 'minimum in risk management' },
+    { value: '3', label: 'attempts before you start again' },
+  ]}
+>
+
+  <h2 id="first-steps" class="!mt-0">The first 48 hours</h2>
+  <p>
+    A failed part 3 hurts more than most tests, because it is your teaching being marked, often with a pupil you have spent months with. In the instructor groups we read, the same feelings come up again and again: "deflated", "drained", "the same score twice". You are in a large group. DVSA's figures show 9,822 part 3 tests ended in a fail in 2025/26, out of 13,606, and in July 2026 DVSA reported that 80% of people it asked said the qualifying process was harder than they expected.
+  </p>
+  <p>Before you book anything, do these four things while the lesson is fresh:</p>
+  <Steps steps={[
+    { title: 'Save the report', body: 'GOV.UK says you get your grade and the completed ADI part 3 test report by email at the end of the test. Download it and keep it with your lesson plan.' },
+    { title: 'Write down what you remember', body: 'The goal you agreed, where you drove, the moments you intervened, and what the examiner said in the debrief. Your memory of the order of events fades within a day or two.' },
+    { title: 'Ask your pupil', body: 'Your pupil was there for all of it. Ask what they understood the goal to be, and when they felt helped or left alone. Their answer often explains a low score better than the report does.' },
+    { title: 'Send both to your trainer', body: 'Book a debrief with your trainer before you book the next test. If you trained with an ORDIT-registered trainer, the report form records that too.' },
+  ]} />
+  <Callout type="ask" title='"Can I book the next one straight away?"'>
+    <p>
+      Yes. GOV.UK sets no waiting period between part 3 attempts. The only conditions are that you book the next attempt within 2 years of passing part 1 and, if you chose option 2 for your trainee licence, that you finish 5 hours of extra training first. Whether you <em>should</em> book straight away is a different question: dates are in high demand, so many trainees book to hold a place and use the wait to fix what the report shows.
+    </p>
+  </Callout>
+
+  <h2 id="read-report">How to read your part 3 report</h2>
+  <p>
+    The report scores each of the <a href="/become-a-driving-instructor/adi-part-3/">17 competencies</a> from 0 to 3: 0 is no evidence, 1 is shown in a few elements, 2 in most and 3 in all. They add up to 51 across three categories.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Competencies</th><th>Maximum</th><th>Look for</th></tr></thead>
+      <tbody>
+        <tr><td>Lesson planning</td><td>4</td><td>12</td><td>Was the goal the pupil's, and did you change the plan when the lesson needed it?</td></tr>
+        <tr><td>Risk management</td><td>5</td><td>15</td><td>7 or less here is an automatic fail, whatever your total.</td></tr>
+        <tr><td>Teaching and learning strategies</td><td>8</td><td>24</td><td>The biggest category. Low marks here usually mean you told rather than helped the pupil work it out.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Read it in this order:</p>
+  <ol>
+    <li><strong>Risk management first.</strong> If you scored 7 or less out of 15, that alone failed you, and it is the first thing to fix. The examiner guidance says that "at all times" you are responsible for your safety, your pupil's and other road users'.</li>
+    <li><strong>Then every 0 and 1.</strong> A total of 28 or 29 is usually two or three competencies away from a pass, not seventeen. Circle them.</li>
+    <li><strong>Then look for a pattern.</strong> Low marks rarely sit alone. A vague goal tends to drag down the plan, the practice area and the feedback together. Find the root, not the symptoms.</li>
+    <li><strong>Compare attempts.</strong> If this is your second report, put them side by side. The same low competencies twice tell you what your trainer needs to work on with you.</li>
+  </ol>
+  <Callout type="info" title="Grades at a glance">
+    <ul>
+      <li><strong>0 to 30:</strong> fail. "Your performance is unsatisfactory, and you will not join the ADI register."</li>
+      <li><strong>31 to 42:</strong> grade B. You can join the register.</li>
+      <li><strong>43 to 51:</strong> grade A. You can join the register.</li>
+    </ul>
+  </Callout>
+
+  <h2 id="why-fail">Why part 3 attempts commonly fail</h2>
+  <p>
+    DVSA has not published a list of the top reasons people fail part 3. It has published one for the <a href="/become-a-driving-instructor/standards-check/">standards check</a>, which is marked on the same 17 competencies. In 2017 it said instructors who failed most often had not:
+  </p>
+  <ul>
+    <li>adapted the lesson plan, when appropriate, to help the pupil work towards their goals;</li>
+    <li>taught in a style suited to the pupil's learning style and current ability;</li>
+    <li>encouraged the pupil to analyse problems and take responsibility for their learning;</li>
+    <li>given appropriate and timely feedback during the session; or</li>
+    <li>given enough feedback to help the pupil understand potentially safety-critical incidents.</li>
+  </ul>
+  <p>Those match what failed trainees describe in instructor groups. The patterns we saw most often:</p>
+  <h3>A goal that is too broad</h3>
+  <p>
+    "General planning and awareness" or "everything for the test" is hard to teach in 40 minutes and hard for the examiner to see progress on. The examiner guidance says the theme "should be based on the needs of the pupil". A narrower goal agreed with the pupil, such as "planning for parked cars and oncoming traffic on narrow streets", gives you something to measure.
+  </p>
+  <h3>A pupil who needs no help</h3>
+  <p>
+    One trainee shared feedback that it was "very difficult to assess part 3 as no teaching demonstrated": the pupil drove well and needed little input. The examiner guidance says that if the pupil is performing well you should consider changing the plan, and that the lesson should be "client centred and not client led". A competent pupil is fine, but the lesson must still stretch them, for example by raising the difficulty of the route, reducing your support or asking them to talk through their planning.
+  </p>
+  <h3>Telling instead of coaching</h3>
+  <p>
+    Over-instruction is the mistake new instructors most often own up to. Talking the pupil through every junction protects the car, but leaves little evidence that the pupil is analysing problems or taking responsibility, which is what the teaching and learning competencies score.
+  </p>
+  <h3>Feedback that comes too late</h3>
+  <p>
+    The guidance asks for input that is "sufficient, timely and appropriate and not continually retrospective". Waiting to discuss a safety-critical moment until the end of the lesson costs marks in both risk management and teaching.
+  </p>
+  <h3>Skipping the risk conversation or the reflection</h3>
+  <p>
+    You have up to 3 minutes at the start to agree goals and how risk will be shared, and the pupil gets up to 3 minutes at the end to reflect. Both are marked. Even if you and your pupil have agreed the risk split many times before, the guidance expects you to cover it again on test.
+  </p>
+  <Callout type="tip" title="Rehearse against the marking sheet">
+    <p>After a practice lesson, score yourself with the free <a href="/tools/part-3-standards-check-self-assessment/">Part 3 and standards check self-assessment</a>. It uses the same 17 competencies, so you can see whether the gaps on your report are closing.</p>
+  </Callout>
+
+  <h2 id="pupil">Choosing your pupil next time</h2>
+  <p>
+    GOV.UK says your pupil can be a partly trained learner, a fully trained learner or a full licence holder. A partly trained learner should be able to drive for about 40 minutes without frequently stopping. Your pupil cannot be an ADI or someone preparing for their own part 3.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Pupil</th><th>Why trainees choose them</th><th>The risk</th></tr></thead>
+      <tbody>
+        <tr><td>Partly trained learner</td><td>Plenty of genuine learning needs to work on</td><td>More interventions, so risk management is under more pressure</td></tr>
+        <tr><td>Fully trained learner</td><td>Safe, predictable and used to your lessons</td><td>Can leave too little to teach unless you stretch them</td></tr>
+        <tr><td>New full licence holder</td><td>The guidance calls them likely to be "enthusiastic" and "open to learning"</td><td>You need a real goal they care about, such as motorways or rural roads</td></tr>
+        <tr><td>Experienced driver</td><td>Easy to find</td><td>The guidance warns they "will not engage" if the lesson does not give them what they are looking for</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    There is no right answer, and trainees in the groups argue both ways. What matters is that the pupil has a real need you can work on for 40 minutes, and that you know the roads where you will work on it.
+  </p>
+
+  <h2 id="rebook">Rebooking and your deadline</h2>
+  <ul>
+    <li><strong>The fee:</strong> you pay £{FEES.part3} again for each attempt.</li>
+    <li><strong>The deadline:</strong> GOV.UK says you must book each attempt within 2 years of passing ADI part 1. The 2005 regulations make the application the deadline, so a test you booked in time can take place after the 2 years end. Work out your own dates with the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a>.</li>
+    <li><strong>Option 2 trainees:</strong> 5 hours of extra training before the next attempt, recorded on a new instructor training declaration form.</li>
+    <li><strong>Getting a date:</strong> when no suitable date is available, DVSA's book to hold service lets you nominate a preferred date and test centre. Our guide to <a href="/become-a-driving-instructor/adi-test-dates/">getting an ADI part 2 or part 3 test date</a> covers changing centres and the notice you must give.</li>
+    <li><strong>Your trainee licence:</strong> it still runs out 6 months after it started, whatever your test date. GOV.UK says you are unlikely to get another one just because you want more time to pass part 3.</li>
+  </ul>
+
+  <h2 id="last-attempt">Before a final attempt</h2>
+  <p>
+    A third attempt carries the most pressure, and trainees often describe going into it with the same lesson that failed twice. Use the reports to change what you do, not just how hard you try:
+  </p>
+  <ul>
+    <li><strong>Get a second opinion.</strong> A mock test with a different trainer, marked on the real report form, shows whether the gaps have closed.</li>
+    <li><strong>Teach more real lessons.</strong> Lessons with your own pupils, on the roads you will use, are the closest practice to the test.</li>
+    <li><strong>Plan for the pupil, not the examiner.</strong> The examiner guidance warns against "a pre-planned, standard lesson that doesn't take into account the pupil's expressed needs or concerns".</li>
+    <li><strong>Check your dates.</strong> Know when your 2 years end and when your trainee licence runs out, so neither surprises you a week before the test.</li>
+  </ul>
+  <Callout type="warning" title="If you have been unwell or had a difficult time">
+    <p>If illness or a family emergency has stopped you teaching, tell DVSA and return your trainee licence. There is no refund, but GOV.UK says you are more likely to get another licence if you told DVSA you had stopped using the first.</p>
+  </Callout>
+
+  <h2 id="third-fail">If you fail a third time</h2>
+  <p>GOV.UK is direct about what happens:</p>
+  <ul>
+    <li>you must stop giving paid lessons immediately;</li>
+    <li>any trainee licence becomes invalid; and</li>
+    <li>you must retake and pass ADI part 1 and part 2, and you cannot retake part 1 until 2 years after you first passed it.</li>
+  </ul>
+  <p>
+    The 2 years are counted from your first part 1 pass, not from the third fail. If you passed part 1 18 months ago, you could start again in about 6 months. Use that time well: keep your knowledge current, sit in on lessons with an ADI if one will have you, and choose your next trainer carefully. Some trainees in the groups came back and qualified on their second run through the process.
+  </p>
+  <p>
+    If you have pupils part-way through their lessons, you will need to stop teaching them for money straight away. Help them move to another instructor and give them a record of what they have covered.
+  </p>
+
+  <h2 id="appeal">Appeals and complaints</h2>
+  <p>
+    You can appeal only if you can prove the examiner did not follow the law when they carried out your test. Disagreeing with the marks is not enough. You have 6 months from the test in England and Wales and 21 days in Scotland. You can complain to DVSA first. If DVSA agrees, your result cannot be changed, but you might get a refund or a free retest. GOV.UK warns that you might have to pay significant legal costs if a court appeal fails.
+  </p>
+  <p>
+    A refused second trainee licence is a separate decision with its own appeal: to the General Regulatory Chamber, within 14 days of the Registrar's decision.
+  </p>
+  <p>
+    Related guides: the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a>, <a href="/become-a-driving-instructor/adi-test-dates/">getting an ADI test date</a>, the <a href="/become-a-driving-instructor/trainee-licence/">trainee licence</a> rules and the full <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a> guide.
+  </p>
+</InstructorGuideLayout>

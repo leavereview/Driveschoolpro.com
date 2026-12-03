@@ -1,0 +1,220 @@
+---
+// /become-a-driving-instructor/2-year-rule/ (3 Dec 2026): the ADI 2-year rule, with a deadline calculator.
+// Written from the questions trainees ask in UK instructor Facebook groups (Nov 2026 export): part 1 expiring while
+// "on hold", DVSA cancellations eating the 2 years, third trainee licences. Facts checked on 3 December 2026 against
+// GOV.UK's ADI part 1, 2 and 3 guides, the trainee licence guide, DVSA's Despatch blog of 15 Sep 2026 and regulation 3
+// of the Motor Cars (Driving Instruction) Regulations 2005. Calculator logic: src/utils/adi-deadlines.ts (tests in
+// tests/adi-deadlines.test.ts). Uses the opt-in "rich" guide design.
+import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import Callout from '../../components/guide/Callout.astro';
+import Timeline from '../../components/guide/Timeline.astro';
+import { FEES, GOVUK } from '../../data/instructor-guide';
+
+const CHECKED = '2026-12-03';
+const CHECKED_LABEL = '3 December 2026';
+
+const toc = [
+  { id: 'calculator', label: 'Deadline calculator' },
+  { id: 'the-rule', label: 'What the rule says' },
+  { id: 'booked-in-time', label: 'Tests booked before the deadline' },
+  { id: 'timeline', label: 'The clocks, in order' },
+  { id: 'running-short', label: 'If you are running short' },
+  { id: 'start-again', label: 'Starting again' },
+];
+
+const faqs = [
+  {
+    question: 'How long do you have to qualify as a driving instructor after passing part 1?',
+    answer: 'Two years. GOV.UK says your part 1 pass certificate number lasts for 2 years and you must qualify in that time. DVSA words it more precisely: within 2 years of passing part 1 you must pass part 2 and book part 3, or start the whole process again.',
+  },
+  {
+    question: 'What happens if my part 1 expires while my part 3 is booked?',
+    answer: 'The test still goes ahead. GOV.UK says you must book each part 3 attempt within 2 years of passing part 1, and the regulations make the application the deadline, so a part 3 booked in time can be taken after the 2 years end. Nothing official says the same for part 2, which DVSA says must be passed within the 2 years.',
+  },
+  {
+    question: 'Can DVSA extend the 2 years if my test was cancelled?',
+    answer: 'GOV.UK does not describe any extension, for DVSA cancellations, illness or anything else. If a cancellation puts your deadline at risk, contact DVSA in writing straight away and keep the emails. If DVSA cancels at short notice you can claim out-of-pocket expenses.',
+  },
+  {
+    question: 'Does the trainee licence extend the 2-year limit?',
+    answer: 'No. The trainee licence lasts 6 months and is a separate clock. GOV.UK says you are unlikely to get another licence just because you want more time to pass part 3.',
+  },
+  {
+    question: 'What happens when the 2 years run out?',
+    answer: `You start the application process again from part 1. GOV.UK says you cannot retake part 1 until 2 years after you first passed it, so in practice you can restart as soon as the 2 years end. You pay the fees again, starting with £${FEES.part1} for part 1.`,
+  },
+];
+
+const sources = [
+  { label: 'ADI part 1 test (GOV.UK)', href: 'https://www.gov.uk/adi-part-1-test/pass-mark-and-result', note: '"Your pass certificate number lasts for 2 years. You must qualify as an ADI in that time."' },
+  { ...GOVUK.part2, note: 'Three attempts, and what happens after a third fail.' },
+  { ...GOVUK.part3Result, note: '"You must book the next attempt within 2 years of passing your ADI part 1 test."' },
+  { label: 'The Motor Cars (Driving Instruction) Regulations 2005, regulation 3 (legislation.gov.uk)', href: 'https://www.legislation.gov.uk/uksi/2005/1902/regulation/3', note: 'Regulation 3(4)(c): an application to take part 3 made within 2 years of passing part 1.' },
+  { ...GOVUK.despatchAdiServices, note: '"You must pass your Part 2 and book your Part 3 within 2 years."' },
+  GOVUK.traineeExpiry,
+  GOVUK.apply1st,
+  { label: 'Change your driving test appointment (GOV.UK)', href: 'https://www.gov.uk/change-driving-test' },
+];
+
+const timeline = [
+  { when: 'Day 1', title: 'You pass ADI part 1', body: 'The 2-year clock starts. Your pass certificate number lasts for 2 years.' },
+  { when: 'Within 2 years', title: 'Pass ADI part 2', body: 'Up to 3 attempts. A failed eyesight check counts as one. After a third fail you go back to part 1.' },
+  { when: 'Optional, 6 months each', title: 'Trainee licence', body: `£${FEES.traineeLicence}. A separate clock: it runs out after 6 months whatever your test dates.` },
+  { when: 'Within 2 years', title: 'Book ADI part 3', body: 'Each attempt must be booked within 2 years of passing part 1. A test booked in time can take place later.', tone: 'deadline' as const },
+  { when: 'Within 12 months of passing part 3', title: 'Apply for your first ADI certificate', body: `£${FEES.firstCertificate}. Miss this and you have to pass all three tests again.`, tone: 'deadline' as const },
+];
+---
+<InstructorGuideLayout
+  title="ADI 2-Year Rule: Deadline Calculator for Trainees"
+  description="Work out your ADI qualifying deadline: the 2-year rule from part 1, what happens if part 3 is booked when it runs out, trainee licence dates and starting again."
+  h1="The ADI 2-year rule, with a deadline calculator"
+  lead="Once you pass ADI part 1 a 2-year clock starts. With long waits for part 2 and part 3 dates, it is the deadline trainees worry about most. Enter your dates to see yours, then read what the rule really requires."
+  crumb="The 2-year rule"
+  path="/become-a-driving-instructor/2-year-rule/"
+  faqs={faqs}
+  sources={sources}
+  checked={CHECKED}
+  checkedLabel={CHECKED_LABEL}
+  design="rich"
+  eyebrow="Trainee guide · Free tool"
+  toc={toc}
+  keyFacts={[
+    { value: '2 years', label: 'from part 1 to pass part 2 and book part 3' },
+    { value: '6 months', label: 'per trainee licence' },
+    { value: '12 months', label: 'to register after passing part 3' },
+  ]}
+>
+  <h2 id="calculator" class="!mt-0">Work out your deadline</h2>
+  <div class="not-prose my-6 bg-gray-50 border border-gray-200 rounded-2xl p-6 md:p-8" id="adi-deadlines">
+    <div class="grid sm:grid-cols-2 gap-5">
+      <label class="block text-sm font-medium text-brand-navy">Date you passed ADI part 1
+        <input type="date" data-field="part1Passed" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 bg-white" />
+      </label>
+      <label class="block text-sm font-medium text-brand-navy">Where you are now
+        <select data-field="stage" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 bg-white">
+          <option value="part2">Working towards part 2</option>
+          <option value="part3" selected>Passed part 2, working towards part 3</option>
+          <option value="passed">Passed part 3</option>
+        </select>
+      </label>
+      <label class="block text-sm font-medium text-brand-navy">Trainee licence start date <span class="font-normal text-gray-500">(optional)</span>
+        <input type="date" data-field="licenceStart" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 bg-white" />
+      </label>
+      <label class="hidden text-sm font-medium text-brand-navy" data-only="passed">Date you passed ADI part 3
+        <input type="date" data-field="part3Passed" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 bg-white" />
+      </label>
+    </div>
+    <div id="adi-deadlines-result" class="mt-6" aria-live="polite">
+      <p class="text-sm text-gray-600">Enter the date you passed part 1 to see your deadlines.</p>
+    </div>
+    <noscript><p class="mt-4 text-sm text-gray-700">The calculator needs JavaScript. Without it: add 2 years to your part 1 pass date. That is the date by which you must pass part 2 and book part 3.</p></noscript>
+    <p class="text-xs text-gray-500 mt-5">Nothing you enter is stored or sent anywhere. This is a guide to GOV.UK's rules, not a decision by DVSA: check anything close to a deadline with DVSA.</p>
+  </div>
+
+  <h2 id="the-rule">What the rule says</h2>
+  <p>
+    There are four official versions of the rule, and they are worded differently. That is why trainees in the instructor groups give each other conflicting answers.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>What it says</th></tr></thead>
+      <tbody>
+        <tr><td>GOV.UK, ADI part 1</td><td>"Your pass certificate number lasts for 2 years. You must qualify as an ADI in that time, otherwise you'll have to start the application process again."</td></tr>
+        <tr><td>DVSA blog, Sept 2026</td><td>"Once you've passed the theory test (Part 1), you must pass your Part 2 and book your Part 3 within 2 years, or you'll need to start the whole process again."</td></tr>
+        <tr><td>GOV.UK, ADI part 3</td><td>"You must book the next attempt within 2 years of passing your ADI part 1 test."</td></tr>
+        <tr><td>The 2005 regulations</td><td>Part 3 counts if, within 2 years of passing part 1 and having passed part 2, you "made an application to take" it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Read together, they say: within 2 years of passing part 1 you must <strong>pass part 2</strong> and <strong>book part 3</strong>. "Qualify within 2 years" on the part 1 page is the simple version, and the one to plan around if you can.
+  </p>
+
+  <h2 id="booked-in-time">Tests booked before the deadline</h2>
+  <p>
+    This is the question trainees ask most, usually because they are "on hold" waiting for a date. The answer is different for each test:
+  </p>
+  <ul>
+    <li><strong>Part 3 booked in time:</strong> honoured. The part 3 page and the regulations make the booking the deadline, not the test date. If you fail an attempt after the 2 years have ended, you cannot book another.</li>
+    <li><strong>Part 2 booked in time:</strong> no official source says it is honoured, and DVSA's blog says part 2 must be <em>passed</em> within the 2 years. Do not rely on a part 2 date that falls after your deadline. Ask DVSA in writing if you are in that position.</li>
+  </ul>
+  <Callout type="ask" title='"My part 1 runs out next month but my part 3 is booked. Do I start again?"'>
+    <p>No, as long as that part 3 was booked before the 2 years ended. Keep the booking confirmation email. The risk is a fail on that attempt: you could not then book another, because the 2 years would have passed.</p>
+  </Callout>
+  <Callout type="warning" title="DVSA cancellations">
+    <p>GOV.UK describes no extension to the 2 years for cancellations or illness. If DVSA cancels your test, it sends you a new date, and you can claim out-of-pocket expenses if it cancels at short notice. If the new date puts your deadline at risk, write to DVSA straight away and keep a copy.</p>
+  </Callout>
+
+  <h2 id="timeline">The clocks, in order</h2>
+  <p>Trainees run up to three clocks at once. They do not pause for each other.</p>
+  <Timeline items={timeline} />
+
+  <h2 id="running-short">If you are running short of time</h2>
+  <ul>
+    <li><strong>Book part 3 the day you pass part 2</strong>, even if you then book to hold a later date. The booking protects you; the date can change.</li>
+    <li><strong>Be flexible on test centre.</strong> GOV.UK lets you change your test centre when you change the appointment. See <a href="/become-a-driving-instructor/adi-test-dates/">getting an ADI test date</a> for the notice rules.</li>
+    <li><strong>Plan for a retake.</strong> Only 27.8% of part 3 tests were passed in 2025/26. Work out whether you could book another attempt before the 2 years end if the first one fails.</li>
+    <li><strong>Do not let the trainee licence run your plan.</strong> It is 6 months, separate from the 2 years, and GOV.UK says a further licence is unlikely if you just want more time.</li>
+  </ul>
+
+  <h2 id="start-again">Starting again</h2>
+  <p>
+    If the 2 years end before you pass part 2, or before you book part 3, or if you fail part 2 or part 3 three times, you go back to part 1. GOV.UK says you cannot retake part 1 until 2 years after you first passed it, so you can start again as soon as the 2 years end. You pay every fee again: £{FEES.part1} for part 1, £{FEES.part2} for part 2 and £{FEES.part3} for each part 3 attempt.
+  </p>
+  <p>
+    Starting again is common enough that it has its own threads in every instructor group. Those who came back successfully usually changed something: a different trainer, more teaching before part 3, or a plan built backwards from the deadline. If your last attempt was a part 3 fail, read <a href="/become-a-driving-instructor/failed-adi-part-3/">failed ADI part 3: what to do next</a>.
+  </p>
+  <p>
+    Related: <a href="/become-a-driving-instructor/trainee-licence/">trainee licence rules</a>, <a href="/become-a-driving-instructor/adi-part-2/">ADI part 2</a> and the full <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide.
+  </p>
+</InstructorGuideLayout>
+
+<script>
+  // Browser only. Reads the inputs and writes the result. Nothing is stored, put in the URL or sent.
+  import { calculateDeadlines, toIso, type Stage } from '../../utils/adi-deadlines';
+
+  const root = document.getElementById('adi-deadlines');
+  const out = document.getElementById('adi-deadlines-result');
+  if (root && out) {
+    const field = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-field="${name}"]`) as T;
+    const passedOnly = root.querySelector<HTMLElement>('[data-only="passed"]');
+    const fmt = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+    const left = (d: number) => (d < 0 ? `${Math.abs(d)} days ago` : d === 0 ? 'today' : d < 70 ? `${d} days left` : `${Math.floor(d / 7)} weeks left`);
+
+    const render = () => {
+      const stage = field<HTMLSelectElement>('stage').value as Stage;
+      if (passedOnly) { passedOnly.classList.toggle("hidden", stage !== "passed"); passedOnly.classList.toggle("block", stage === "passed"); }
+      const part1Passed = field<HTMLInputElement>('part1Passed').value;
+      if (!part1Passed) {
+        out.innerHTML = '<p class="text-sm text-gray-600">Enter the date you passed part 1 to see your deadlines.</p>';
+        return;
+      }
+      const now = new Date();
+      const today = toIso(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      const r = calculateDeadlines({
+        part1Passed,
+        stage,
+        licenceStart: field<HTMLInputElement>('licenceStart').value || undefined,
+        part3Passed: field<HTMLInputElement>('part3Passed').value || undefined,
+        today,
+      });
+      if (r.kind === 'invalid') {
+        out.innerHTML = `<p class="text-brand-red font-medium">${esc(r.message)}</p>`;
+        return;
+      }
+      const cards = r.items
+        .map((i) => `<div class="bg-white border ${i.daysLeft < 0 ? 'border-brand-red' : 'border-gray-200'} rounded-xl p-4"><p class="text-sm text-gray-600">${esc(i.label)}</p><p class="text-xl font-bold text-brand-navy mt-1">${fmt(i.date)}</p><p class="text-sm mt-1 ${i.daysLeft < 0 ? 'text-brand-red font-semibold' : 'text-gray-500'}">${left(i.daysLeft)}</p></div>`)
+        .join('');
+      const notes: Record<string, string> = {
+        ok: '',
+        tight: '<p class="mt-4 text-sm text-amber-800 bg-amber-50 rounded-lg p-3">Less than a year left. Part 2 and part 3 dates can take months to get, so book as early as you can and plan for a possible retake.</p>',
+        urgent: '<p class="mt-4 text-sm text-amber-900 bg-amber-100 rounded-lg p-3"><strong>Less than 6 months left.</strong> Make sure your next test is booked before this date. A part 3 booked in time can take place later; nothing official says the same for part 2.</p>',
+        expired: '<p class="mt-4 text-sm text-white bg-brand-red rounded-lg p-3"><strong>The 2 years have ended.</strong> A part 3 test you booked before this date still goes ahead, but you cannot book a new attempt. Otherwise you start again from part 1, which you can now retake.</p>',
+      };
+      out.innerHTML = `<div class="grid sm:grid-cols-2 gap-3">${cards}</div>${notes[r.status]}`;
+    };
+    root.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', render));
+    root.querySelectorAll('select').forEach((el) => el.addEventListener('change', render));
+  }
+</script>
