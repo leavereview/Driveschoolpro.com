@@ -4,7 +4,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import UpdatedLine from '../UpdatedLine.astro';
-import { OFFER, PRICING } from '../../config/offer';
+import { OFFER, PRICING, TRAINEE_SIGNUP_URL } from '../../config/offer';
 import { CHECKED, CHECKED_LABEL, GUIDE_PAGES, GUIDE_TOOLS, type Source } from '../../data/instructor-guide';
 
 interface Props {
@@ -126,6 +126,13 @@ const faqSchema = faqs.length
                 </ul>
               </div>
             )}
+            {rich && (
+              <div class="hidden lg:block mb-8 rounded-xl bg-brand-red-light border border-brand-red/20 p-4">
+                <p class="font-semibold text-brand-navy mb-1">Training to be an instructor?</p>
+                <p class="text-gray-700 mb-3">Diary, pupil progress and payments, free while you train.</p>
+                <a href={TRAINEE_SIGNUP_URL} class="inline-block font-semibold text-brand-red hover:underline">Sign up free &rarr;</a>
+              </div>
+            )}
             <p class="font-semibold text-brand-navy mb-3">In this guide</p>
             <ul class="space-y-2">
               {GUIDE_PAGES.map((p) => (
@@ -191,14 +198,15 @@ const faqSchema = faqs.length
             <section class="mt-12 bg-brand-navy text-white rounded-xl p-6 md:p-8">
               <h2 class="text-xl md:text-2xl font-bold mb-3">Qualifying? Sort your diary before you need it</h2>
               <p class="text-gray-200 mb-4">
-                {OFFER.short}: every feature while we are in early access. From {PRICING.startDate} the Free plan covers {PRICING.free.instructors} instructor and up to
-                {' '}{PRICING.free.lessonsPerMonth} lessons a month, which is enough to start with as a trainee. There is no
-                trainee-only plan today, and nothing to pay or enter a card for.
+                DriveSchoolPro is free for trainee instructors for as long as you are training, with no 12-month limit and no card: a diary,
+                DVSA progress tracking, a pupil app and card payments. When you pass part 3 your pupils and records stay put, and you choose
+                between the Free plan ({PRICING.free.instructors} instructor, up to {PRICING.free.lessonsPerMonth} lessons a month) and a paid plan.
               </p>
               <div class="flex flex-wrap gap-3">
-                <a href={OFFER.ctaPrimary.href} class="btn-primary">{OFFER.ctaPrimary.label}</a>
-                <a href="/free-driving-school-software/" class="btn-secondary !text-white !border-white">See what the free plan includes</a>
+                <a href={TRAINEE_SIGNUP_URL} class="btn-primary">Sign up free as a trainee</a>
+                <a href="/free-for-trainee-instructors/" class="btn-secondary !bg-transparent !text-white !border-white hover:!bg-white/10">What trainees get</a>
               </div>
+              <p class="mt-4 text-sm text-gray-300">Already qualified? <a href={OFFER.ctaPrimary.href} class="underline hover:text-white">{OFFER.ctaPrimary.label}</a> ({OFFER.short}).</p>
             </section>
           )}
         </div>
@@ -238,6 +246,9 @@ const faqSchema = faqs.length
   .guide-rich .prose ol.not-prose, .guide-rich .prose ul.not-prose { list-style: none; padding-left: 0; }
   .guide-rich .prose .not-prose li { margin-bottom: 0; }
   .guide-rich .prose .not-prose li > div > p, .guide-rich .prose .not-prose li > p { margin-bottom: 0; }
+  .guide-rich .prose .trainee-cta a.btn-primary { color: #fff; text-decoration: none; }
+  .guide-rich .prose .trainee-cta a:not(.btn-primary) { color: #d1d5db; }
+  .guide-rich .prose .trainee-cta a:not(.btn-primary):hover { color: #fff; }
   .guide-rich .callout-body p { margin-bottom: 0.5rem; }
   .guide-rich .callout-body p:last-child { margin-bottom: 0; }
   .guide-rich .callout-body a { color: #e94560; text-decoration: underline; }

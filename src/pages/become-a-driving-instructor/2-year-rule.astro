@@ -7,6 +7,7 @@
 // tests/adi-deadlines.test.ts). Uses the opt-in "rich" guide design.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
 import Callout from '../../components/guide/Callout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import Timeline from '../../components/guide/Timeline.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
@@ -110,6 +111,11 @@ const timeline = [
     <noscript><p class="mt-4 text-sm text-gray-700">The calculator needs JavaScript. Without it: add 2 years to your part 1 pass date. That is the date by which you must pass part 2 and book part 3.</p></noscript>
     <p class="text-xs text-gray-500 mt-5">Nothing you enter is stored or sent anywhere. This is a guide to GOV.UK's rules, not a decision by DVSA: check anything close to a deadline with DVSA.</p>
   </div>
+
+  <TraineeCta
+    heading="Make the months you have count"
+    text="Every lesson you teach before part 3 is practice for it. Keep your diary, pupils and payments in one place, free for as long as you are training. Check with your training establishment first, as some require every pupil to be booked through their own system."
+  />
 
   <h2 id="the-rule">What the rule says</h2>
   <p>

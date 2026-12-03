@@ -1,0 +1,41 @@
+---
+// Mid-page sign-up card for trainee guide pages (3 Dec 2026). Every claim here matches
+// /free-for-trainee-instructors/: free while you train, no card, no 12-month limit, Solo features.
+// Pass a heading and one sentence that ties the offer to the page's problem.
+import { TRAINEE_SIGNUP_URL } from '../../config/offer';
+
+interface Props {
+  heading: string;
+  text: string;
+  /** Up to 3 short benefit bullets; defaults to the three most useful to a trainee. */
+  points?: string[];
+}
+const {
+  heading,
+  text,
+  points = [
+    'A diary that checks every booking for clashes',
+    "Progress tracking against the DVSA's 27 driving skills, shared with each pupil",
+    'Email reminders and card payments, so you stop chasing',
+  ],
+} = Astro.props;
+---
+<aside class="trainee-cta not-prose my-10 rounded-2xl bg-brand-navy text-white p-6 md:p-8 relative overflow-hidden" aria-label="DriveSchoolPro for trainee instructors">
+  <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-brand-red/20" aria-hidden="true"></div>
+  <p class="relative text-xs font-semibold uppercase tracking-wider text-brand-red mb-2">Free for trainee instructors</p>
+  <p class="relative text-xl md:text-2xl font-bold mb-3">{heading}</p>
+  <p class="relative text-gray-300 mb-4 leading-relaxed">{text}</p>
+  <ul class="relative space-y-2 mb-6 text-gray-200">
+    {points.map((pt) => (
+      <li class="flex gap-2">
+        <svg class="w-5 h-5 shrink-0 text-brand-red mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        <span>{pt}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="relative flex flex-wrap items-center gap-x-5 gap-y-3">
+    <a href={TRAINEE_SIGNUP_URL} class="btn-primary">Sign up free as a trainee</a>
+    <a href="/free-for-trainee-instructors/" class="text-sm text-gray-300 underline hover:text-white">What trainees get</a>
+  </div>
+  <p class="relative mt-4 text-xs text-gray-400">No card, no 12-month limit, and your pupils and records stay put when you pass part 3.</p>
+</aside>

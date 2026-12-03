@@ -7,6 +7,7 @@
 // Uses the opt-in "rich" guide design.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
 import Callout from '../../components/guide/Callout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import Steps from '../../components/guide/Steps.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
@@ -159,7 +160,8 @@ const sources = [
     <li>Score practice lessons with the <a href="/tools/part-3-standards-check-self-assessment/">Part 3 self-assessment</a>, and read the <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3 guide</a> for what the examiner marks.</li>
     <li>Choose your test pupil early, and keep their lessons going so they are ready whenever the date arrives.</li>
   </ul>
-  <p>
-    If you are teaching pupils while you wait, DriveSchoolPro is <a href="/free-for-trainee-instructors/">free for trainee instructors</a> while you train. Check with your training establishment first, as some require every pupil to be booked through their own system.
-  </p>
+  <TraineeCta
+    heading="Teaching on a trainee licence while you wait?"
+    text="Once you charge pupils you have a diary to keep, reminders to send and payments to track. DriveSchoolPro does all three, free while you train. Check with your training establishment first, as some require every pupil to be booked through their own system."
+  />
 </InstructorGuideLayout>

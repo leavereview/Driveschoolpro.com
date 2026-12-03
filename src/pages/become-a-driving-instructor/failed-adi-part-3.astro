@@ -6,6 +6,7 @@
 // Uses the opt-in "rich" guide design.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
 import Callout from '../../components/guide/Callout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import Steps from '../../components/guide/Steps.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
@@ -170,6 +171,16 @@ const sources = [
   <Callout type="tip" title="Rehearse against the marking sheet">
     <p>After a practice lesson, score yourself with the free <a href="/tools/part-3-standards-check-self-assessment/">Part 3 and standards check self-assessment</a>. It uses the same 17 competencies, so you can see whether the gaps on your report are closing.</p>
   </Callout>
+
+  <TraineeCta
+    heading="See your teaching gaps lesson by lesson"
+    text="The competencies that cost you marks show up in everyday lessons too. Rate each pupil against the DVSA's 27 skills after every lesson and get a short briefing before the next one, so each plan starts from what the pupil actually needs."
+    points={[
+      'AI lesson briefings written from your last notes and the pupil\'s ratings',
+      "Progress tracking against the DVSA's 27 driving skills, shared with each pupil",
+      'A diary that checks every booking for clashes',
+    ]}
+  />
 
   <h2 id="pupil">Choosing your pupil next time</h2>
   <p>
