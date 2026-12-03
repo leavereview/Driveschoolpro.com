@@ -6,6 +6,7 @@
 // Instruction) Regulations 2005, and DVSA's Despatch blog of 2 Jul 2026.
 // Replaces the deep trainee-licence section that used to sit on /adi-part-3/, which now summarises and links here.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
 const CHECKED = '2026-12-02';
@@ -91,6 +92,27 @@ const sources = [
   { ...GOVUK.stats, note: 'Table DRT521C: 13,606 part 3 tests and 3,784 passes in 2025/26, a pass rate of 27.8%.' },
   GOVUK.despatchAdiServices,
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'what-the-trainee-licence-is', label: 'What the trainee licence is' },
+  { id: 'do-you-need-a-trainee-licence', label: 'Do you need a trainee licence?' },
+  { id: 'who-can-apply', label: 'Who can apply' },
+  { id: 'adi-21t', label: 'The 40 hours and form ADI 21T' },
+  { id: 'how-to-apply', label: 'How to apply' },
+  { id: 'options', label: 'Option 1 or option 2' },
+  { id: 'trainee-licence-rules', label: 'Rules while you hold the licence' },
+  { id: 'do-you-get-a-car-as-a-trainee', label: 'Do you get a car as a trainee?' },
+  { id: 'when-the-licence-runs-out', label: 'When the licence runs out' },
+  { id: 'keeping-records-while-you-train', label: 'Keeping records while you train' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: `£${FEES.traineeLicence}`, label: 'per licence' },
+  { value: '6 months', label: 'each licence lasts' },
+  { value: '40 hours', label: 'of training before you apply, 10 in a car' },
+  { value: '20%', label: 'of lessons supervised on option 1' },
+];
+
 ---
 <InstructorGuideLayout
   title="Trainee Driving Instructor Licence (Pink Badge): Rules"
@@ -103,8 +125,12 @@ const sources = [
   sources={sources}
   checked={CHECKED}
   checkedLabel={CHECKED_LABEL}
+  design="rich"
+  eyebrow="Trainee guide"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">What the trainee licence is</h2>
+  <h2 id="what-the-trainee-licence-is" class="!mt-0">What the trainee licence is</h2>
   <p>
     GOV.UK calls it the trainee driving instructor licence. Instructors usually call it the pink badge, and so do GOV.UK's pages for learners, which tell pupils a trainee displays "a pink badge" and a qualified instructor a green one. It is part of the route to becoming an approved driving instructor (ADI), described in our <a href="/become-a-driving-instructor/">how to become a driving instructor</a> guide. A trainee licence:
   </p>
@@ -134,7 +160,7 @@ const sources = [
     </table>
   </div>
 
-  <h2>Do you need a trainee licence?</h2>
+  <h2 id="do-you-need-a-trainee-licence">Do you need a trainee licence?</h2>
   <p>
     No. GOV.UK's step-by-step guide says that once you pass part 2 "you have the option" to apply for one. You can take part 3 without it. Reasons people take one:
   </p>
@@ -147,7 +173,7 @@ const sources = [
     The trade-offs: £{FEES.traineeLicence} each time, 6 months at a time, tied to one training establishment, and conditions you must meet or lose the licence. If a school offers you a trainee licence as part of a package, read our guide to <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a> before you sign.
   </p>
 
-  <h2>Who can apply</h2>
+  <h2 id="who-can-apply">Who can apply</h2>
   <p>You can apply if you:</p>
   <ul>
     <li>passed ADI part 1 in the last 2 years;</li>
@@ -169,7 +195,7 @@ const sources = [
     GOV.UK does not say how the 40 hours must be split across those topics beyond the 10 in a car, so agree a plan with your trainer. You send ADI 21T with your first trainee licence application.
   </p>
 
-  <h2>How to apply</h2>
+  <h2 id="how-to-apply">How to apply</h2>
   <ol>
     <li><strong>Apply online</strong> on GOV.UK's <a href={GOVUK.traineeApply.href} target="_blank" rel="noopener noreferrer">apply for a trainee driving instructor licence</a> service. It costs £{FEES.traineeLicence} by debit or credit card and takes about 30 minutes.</li>
     <li><strong>Have your DVSA user ID and password.</strong> Your user ID is on every letter DVSA sends you. It is not your ADI personal reference number. If you do not know it, you can request it from DVSA with your driving licence number.</li>
@@ -237,19 +263,19 @@ const sources = [
     Under the new code, an ADI who sponsors a trainee must make sure the trainee completes the required training and supervision, only support an application once the trainee has reached a safe and suitable standard, and provide adequate support, training and pupils. A sponsor who withdraws must email padi@dvsa.gov.uk.
   </p>
 
-  <h2>Do you get a car as a trainee?</h2>
+  <h2 id="do-you-get-a-car-as-a-trainee">Do you get a car as a trainee?</h2>
   <p>
     GOV.UK does not require a training establishment to provide one. Some schools and franchises include a car in a trainee package and some do not. Ask in writing what the fee covers, whether the car is dual-controlled, whether insurance covers paid lessons by a trainee, and what you pay if you leave. For the car rules on test day, see <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>.
   </p>
 
-  <h2>When the licence runs out</h2>
+  <h2 id="when-the-licence-runs-out">When the licence runs out</h2>
   <p>The licence lasts 6 months. When it runs out you must stop being paid for lessons. To get another one:</p>
   <ol>
     <li>apply again and pay the fee; and</li>
     <li>email a new declaration of manager/owner form to padi@dvsa.gov.uk.</li>
   </ol>
   <p>
-    You are more likely to get another licence if you told DVSA you had stopped using the first, for example because of illness. You are unlikely to get one if you just want more time to pass part 3, or if you did not follow the rules on your previous licence. If you are refused, you can appeal to the General Regulatory Chamber within 14 days of the decision. If you chose option 2 and a new licence follows straight on from the old one, regulation 15 adds a further 5 hours of extra training.
+    You are more likely to get another licence if you told DVSA you had stopped using the first, for example because of illness. You are unlikely to get one if you just want more time to pass part 3, or if you did not follow the rules on your previous licence. If you are refused, you can appeal to the General Regulatory Chamber within 14 days of the decision. If you chose option 2 and a new licence follows straight on from the old one, regulation 15 adds a further 5 hours of extra training. Check how the licence fits your overall deadline with the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a>.
   </p>
   <h3>When DVSA can take it away</h3>
   <p>The ADI Registrar can take your licence away before it runs out if:</p>
@@ -263,7 +289,12 @@ const sources = [
     If you are not using the licence, for example during a long illness, return it to DVSA. There is no refund, but DVSA takes it into account when deciding on another licence. If it is lost or stolen, tell the police and get a crime reference number. A replacement costs £3 if you lost it or cannot give a crime reference number. Email DVSA with the crime reference number and your permission to use your photocard licence photo.
   </p>
 
-  <h2>Keeping records while you train</h2>
+  <TraineeCta
+    heading="Your diary, pupils and payments, free while you train"
+    text="On a trainee licence you are charging pupils, keeping a record for DVSA and preparing for part 3 at the same time. Keep it all in one place, free for as long as you are training."
+  />
+
+  <h2 id="keeping-records-while-you-train">Keeping records while you train</h2>
   <p>
     The new code of practice expects every instructor to keep accurate records of lessons and hours, give pupils their terms in writing, and account for money paid in advance. As a trainee you also have the option 1 record or the option 2 declarations to keep. A diary that logs every lesson, its length and how it was paid makes both easier.
   </p>

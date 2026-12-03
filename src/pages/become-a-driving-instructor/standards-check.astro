@@ -95,6 +95,27 @@ const sources = [
   { ...GOVUK.despatchTop5, note: 'DVSA\'s analysis of over 2,000 standards checks.' },
   GOVUK.ordit,
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'what-the-standards-check-is', label: 'What the standards check is' },
+  { id: 'when-you-will-be-called', label: 'When you will be called' },
+  { id: 'booking-your-check', label: 'Booking your check' },
+  { id: 'what-to-take', label: 'What to take' },
+  { id: 'what-happens-on-the-day', label: 'What happens on the day' },
+  { id: 'marking-sheet', label: 'The marking sheet (SC1)' },
+  { id: 'grades', label: 'Grades' },
+  { id: 'why-instructors-fail-dvsa-s-top-five', label: "Why instructors fail: DVSA's top five" },
+  { id: 'if-you-fail', label: 'If you fail' },
+  { id: 'how-to-prepare', label: 'How to prepare' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: '4 years', label: 'usual gap between checks' },
+  { value: '31/51', label: 'the lowest passing score' },
+  { value: '3 of 4', label: 'triggers that bring an early check' },
+  { value: 'Free', label: 'to book' },
+];
+
 ---
 <InstructorGuideLayout
   title="ADI Standards Check: Marking Sheet, Grades and Triggers"
@@ -107,13 +128,16 @@ const sources = [
   sources={sources}
   checked={CHECKED}
   checkedLabel={CHECKED_LABEL}
+  design="rich"
+  audience="adi"
+  eyebrow="For qualified instructors"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">What the standards check is</h2>
+  <h2 id="what-the-standards-check-is" class="!mt-0">What the standards check is</h2>
   <p>
-    The ADI standards check assesses your ability to teach pupils, measured against DVSA's
-    <a href={GOVUK.nationalStandard.href} target="_blank" rel="noopener noreferrer">national standard for driver and rider training</a>.
-    A DVSA examiner sits in the back and watches you give a normal, client-centred lesson of about 45 minutes to one of your own pupils, then scores it on the same 17 competencies used in
-    <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a>.
+    The ADI standards check assesses your ability to teach pupils, measured against DVSA's <a href={GOVUK.nationalStandard.href} target="_blank" rel="noopener noreferrer">national standard for driver and rider training</a>.
+    A DVSA examiner sits in the back and watches you give a normal, client-centred lesson of about 45 minutes to one of your own pupils, then scores it on the same 17 competencies used in <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3</a>.
   </p>
   <ul>
     <li><strong>It is free.</strong> There is no fee to book.</li>
@@ -122,7 +146,7 @@ const sources = [
     <li><strong>It replaced the check test.</strong> The standards check replaced the old ADI check test on 7 April 2014. An old check test grade (1 to 6) applies until your first standards check, and if your last check test grade was 2 or 3 you have 2 attempts at the new check, not 3.</li>
   </ul>
 
-  <h2>When you will be called</h2>
+  <h2 id="when-you-will-be-called">When you will be called</h2>
   <p>
     GOV.UK says you usually have a standards check every 4 years, the same length as your ADI registration. DVSA's examiner guidance says you get a letter or email about 6 months before you are due, so you can book a date and test centre that suit you. If you do not book, DVSA books an appointment for you and writes to confirm it.
   </p>
@@ -187,7 +211,7 @@ const sources = [
     </p>
   </div>
 
-  <h2>Booking your check</h2>
+  <h2 id="booking-your-check">Booking your check</h2>
   <p>
     When DVSA writes to you, book online. It is free, and you need your driving licence number and ADI personal reference number. If you need help, email customerservices@dvsa.gov.uk. To change a time, the standards check booking team is on 0300 200 1122, Monday to Friday, 8am to 5pm.
   </p>
@@ -195,7 +219,7 @@ const sources = [
     A DVSA examiner will then call to offer a 30-minute phone call before the check. It covers how your pupils perform in their driving tests, where you can get support, and what will happen on the day. The examiner's guidance says they look at your test data before the call, so it is a useful chance to hear what they have noticed. Accept it.
   </p>
 
-  <h2>What to take</h2>
+  <h2 id="what-to-take">What to take</h2>
   <p>You must take three things: your ADI registration certificate, a pupil and a car that meets the rules.</p>
   <h3>Your certificate</h3>
   <p>
@@ -223,7 +247,7 @@ const sources = [
     If the car does not meet the rules, the check is cancelled and rebooked, and bringing an unsuitable car repeatedly can get you removed from the register. Tidy it and keep it smoke-free. For the wider car rules see <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>.
   </p>
 
-  <h2>What happens on the day</h2>
+  <h2 id="what-happens-on-the-day">What happens on the day</h2>
   <p>The examiner confirms who you are, checks your certificate and then asks about your pupil. Expect questions like these, taken from DVSA's examiner guidance:</p>
   <ul>
     <li>Roughly how many hours of lessons has your pupil had, and are they partly trained, trained or a full licence holder?</li>
@@ -284,7 +308,7 @@ const sources = [
     "Elements" means the building blocks of each competence. DVSA's examiner guidance gives the first one as an example: to score 3 for identifying learning goals and needs, you would ask suitable questions, encourage the pupil to talk about their goals and concerns, listen and act on what they say, notice body language, and agree realistic goals. The guidance calls this "client-centred, not client-led".
   </p>
 
-  <h2>Grades</h2>
+  <h2 id="grades">Grades</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Total (out of 51)</th><th>Grade</th><th>What it means</th></tr></thead>
@@ -302,7 +326,7 @@ const sources = [
     Your grade is yours to share. GOV.UK tells learners they can ask an instructor for their grade, and some instructors publish it on GOV.UK's find a driving school service or their own website. A grade A is worth saying on your website and booking page.
   </p>
 
-  <h2>Why instructors fail: DVSA's top five</h2>
+  <h2 id="why-instructors-fail-dvsa-s-top-five">Why instructors fail: DVSA's top five</h2>
   <p>
     DVSA analysed over 2,000 standards checks and <a href={GOVUK.despatchTop5.href} target="_blank" rel="noopener noreferrer">published the five competencies</a> instructors most often failed to show. The analysis is from 2017, and all five are on the current marking sheet. Instructors most often had not:
   </p>
@@ -317,7 +341,7 @@ const sources = [
     DVSA's advice in the same post: do not stick rigidly to the plan if your pupil's needs change; give feedback through the lesson rather than saving it for the end; when your pupil makes a mistake, ask them what went wrong before explaining why it matters; and if they make a serious or dangerous fault, make sure they understand what they did and why it was dangerous.
   </p>
 
-  <h2>If you fail</h2>
+  <h2 id="if-you-fail">If you fail</h2>
   <ul>
     <li>You have up to 2 more attempts. DVSA's booking team contacts you to arrange the next one.</li>
     <li>If you fail 3 times, you are removed from the ADI register and must retake the ADI qualifying tests to join it again.</li>
@@ -328,7 +352,7 @@ const sources = [
     <strong>Not turning up is treated seriously.</strong> If you fail to attend, or cancel at the test centre without good evidence, it is recorded as a failure to attend and the ADI Registrar can consider removing you from the register.
   </p>
 
-  <h2>How to prepare</h2>
+  <h2 id="how-to-prepare">How to prepare</h2>
   <ol>
     <li><strong>Read the marking sheet.</strong> Know the 17 questions above and the <a href={GOVUK.nationalStandard.href} target="_blank" rel="noopener noreferrer">national standard</a> they come from.</li>
     <li><strong>Get your data.</strong> Request your driving test data report if you have not been asked to book yet, and run it through the checker above.</li>

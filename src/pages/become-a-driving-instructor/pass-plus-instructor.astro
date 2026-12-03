@@ -67,6 +67,25 @@ const sources = [
   { ...GOVUK.fees, note: 'Lists the Pass Plus starter pack and refill pack fees.' },
   { label: 'Learn to drive a car: step by step (GOV.UK)', href: 'https://www.gov.uk/learn-to-drive-a-car', note: 'Points new drivers to Pass Plus in its "when you pass" step.' },
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'what-pass-plus-is', label: 'What Pass Plus is' },
+  { id: 'who-can-teach-pass-plus', label: 'Who can teach Pass Plus' },
+  { id: 'register', label: 'How to register for Pass Plus' },
+  { id: 'running-the-course', label: 'Running the course' },
+  { id: 'certificate', label: 'How your pupil gets the certificate' },
+  { id: 'insurance', label: 'Insurance discounts: what to tell pupils' },
+  { id: 'council-discounts', label: 'Council discounts' },
+  { id: 'pricing', label: 'How to price a Pass Plus course' },
+  { id: 'selling-and-booking-pass-plus-in-driveschoolpro', label: 'Selling and booking Pass Plus in DriveSchoolPro' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: `£${FEES.passPlusStarter}`, label: 'to register, with a starter pack' },
+  { value: '6', label: 'modules in the course' },
+  { value: `£${FEES.passPlusRefill}`, label: 'for each refill pack' },
+];
+
 ---
 <InstructorGuideLayout
   title="How to Become a Pass Plus Instructor: Fees and Steps"
@@ -79,8 +98,13 @@ const sources = [
   sources={sources}
   checked={CHECKED}
   checkedLabel={CHECKED_LABEL}
+  design="rich"
+  audience="adi"
+  eyebrow="For qualified instructors"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">What Pass Plus is</h2>
+  <h2 id="what-pass-plus-is" class="!mt-0">What Pass Plus is</h2>
   <p>
     GOV.UK describes Pass Plus as "a practical training course that takes at least 6 hours and is for drivers to improve their skills and drive more safely". A driver can take it at any time, but GOV.UK says it should be most useful in the year after they pass their test. GOV.UK's own learn to drive step-by-step guide points newly qualified drivers to it in its "when you pass" step, so many of your pupils will have heard of it.
   </p>
@@ -95,7 +119,7 @@ const sources = [
     For a pupil, the attraction GOV.UK names is a possible car insurance discount once they have a certificate. For you, it is a course you can offer to pupils who have just passed, at the point where they would otherwise stop booking lessons.
   </p>
 
-  <h2>Who can teach Pass Plus</h2>
+  <h2 id="who-can-teach-pass-plus">Who can teach Pass Plus</h2>
   <p>
     GOV.UK tells pupils they need "a Pass Plus registered approved driving instructor (ADI)" to teach them. That means two things:
   </p>
@@ -133,7 +157,7 @@ const sources = [
     GOV.UK's pages do not say what each pack contains or how many courses a refill pack covers, so ask the Pass Plus team before you order in bulk.
   </p>
 
-  <h2>Running the course</h2>
+  <h2 id="running-the-course">Running the course</h2>
   <p>
     GOV.UK sets the minimum (6 hours, 6 modules, normally 5.5 hours of driving) and leaves the plan to you. Some practical points to settle before your first course:
   </p>
@@ -225,7 +249,7 @@ const sources = [
     To see how a course fits into your year as a whole, use the method in <a href="/become-a-driving-instructor/earnings/">how much driving instructors earn</a> or try the <a href="/tools/driving-instructor-earnings-calculator/">driving instructor earnings calculator</a>.
   </p>
 
-  <h2>Selling and booking Pass Plus in DriveSchoolPro</h2>
+  <h2 id="selling-and-booking-pass-plus-in-driveschoolpro">Selling and booking Pass Plus in DriveSchoolPro</h2>
   <p>
     In DriveSchoolPro you set the lesson types you offer, each with its price, so Pass Plus can sit alongside your normal lessons and mock tests. You can then sell it as a <a href="/features/lesson-packages/">lesson package</a> limited to that one lesson type, so a Pass Plus block can only be spent on Pass Plus sessions. Each lesson counts as one off the balance, whatever its length, so set the number of sessions to match how you split the course. Once you have connected Stripe, pupils can buy a package by card in their app.
   </p>

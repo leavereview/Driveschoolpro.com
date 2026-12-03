@@ -35,9 +35,15 @@ export const GUIDE_PAGES: GuidePage[] = [
   { href: '/become-a-driving-instructor/earnings/', label: 'How much driving instructors earn', blurb: 'Income, costs and tax, with a worked method.' },
   { href: '/become-a-driving-instructor/adi-part-1/', label: 'ADI part 1 (theory and hazard perception)', blurb: 'What is in it and how to revise.' },
   { href: '/become-a-driving-instructor/adi-part-2/', label: 'ADI part 2 (driving ability)', blurb: 'What the test involves and how it is marked.' },
+  { href: '/become-a-driving-instructor/adi-test-dates/', label: 'Getting an ADI test date', blurb: 'Book to hold, changing centre and rebooking.' },
+  { href: '/become-a-driving-instructor/2-year-rule/', label: 'The 2-year rule (calculator)', blurb: 'Work out your qualifying deadline.' },
+  { href: '/become-a-driving-instructor/trainee-licence/', label: 'Trainee licence (pink badge)', blurb: 'The 40 hours, option 1 or 2, and the rules.' },
   { href: '/become-a-driving-instructor/adi-part-3/', label: 'ADI part 3 and the trainee licence', blurb: 'The 17 competencies, 40 hours and the pass rate.' },
+  { href: '/become-a-driving-instructor/failed-adi-part-3/', label: 'Failed ADI part 3', blurb: 'Reading your report and planning the next attempt.' },
   { href: '/become-a-driving-instructor/franchise-or-independent/', label: 'Franchise or independent', blurb: 'What to ask before you sign.' },
   { href: '/become-a-driving-instructor/car-dual-controls-insurance/', label: 'Car, dual controls and insurance', blurb: 'Test car rules and what to ask your insurer.' },
+  { href: '/become-a-driving-instructor/standards-check/', label: 'ADI standards check', blurb: 'The triggers, the marking sheet and the grades.' },
+  { href: '/become-a-driving-instructor/pass-plus-instructor/', label: 'Becoming a Pass Plus instructor', blurb: 'Registering, running the course and pricing it.' },
   { href: '/become-a-driving-instructor/glossary/', label: 'Glossary', blurb: 'PDI, ADI, ORDIT, pink badge, SC1 and more.' },
 ];
 

@@ -32,8 +32,10 @@ interface Props {
   toc?: { id: string; label: string }[];
   /** Rich design only: short tag above the H1, e.g. "Trainee guide". */
   eyebrow?: string;
+  /** Who the sign-up boxes speak to: trainees (default) or qualified instructors. */
+  audience?: 'trainee' | 'adi';
 }
-const { title, description, h1, lead, crumb, path, faqs = [], sources, showCta = true, checked = CHECKED, checkedLabel = CHECKED_LABEL, design = 'classic', keyFacts = [], toc = [], eyebrow = 'Become a driving instructor' } = Astro.props;
+const { title, description, h1, lead, crumb, path, faqs = [], sources, showCta = true, checked = CHECKED, checkedLabel = CHECKED_LABEL, design = 'classic', keyFacts = [], toc = [], eyebrow = 'Become a driving instructor', audience = 'trainee' } = Astro.props;
 const rich = design === 'rich';
 
 const isHub = path === '/become-a-driving-instructor/';
@@ -128,9 +130,19 @@ const faqSchema = faqs.length
             )}
             {rich && (
               <div class="hidden lg:block mb-8 rounded-xl bg-brand-red-light border border-brand-red/20 p-4">
-                <p class="font-semibold text-brand-navy mb-1">Training to be an instructor?</p>
-                <p class="text-gray-700 mb-3">Diary, pupil progress and payments, free while you train.</p>
-                <a href={TRAINEE_SIGNUP_URL} class="inline-block font-semibold text-brand-red hover:underline">Sign up free &rarr;</a>
+                {audience === 'adi' ? (
+                  <>
+                    <p class="font-semibold text-brand-navy mb-1">Run your diary on DriveSchoolPro</p>
+                    <p class="text-gray-700 mb-3">Diary, DVSA progress tracking and payments. {OFFER.short}.</p>
+                    <a href={OFFER.ctaPrimary.href} class="inline-block font-semibold text-brand-red hover:underline">{OFFER.ctaPrimary.label} &rarr;</a>
+                  </>
+                ) : (
+                  <>
+                    <p class="font-semibold text-brand-navy mb-1">Training to be an instructor?</p>
+                    <p class="text-gray-700 mb-3">Diary, pupil progress and payments, free while you train.</p>
+                    <a href={TRAINEE_SIGNUP_URL} class="inline-block font-semibold text-brand-red hover:underline">Sign up free &rarr;</a>
+                  </>
+                )}
               </div>
             )}
             <p class="font-semibold text-brand-navy mb-3">In this guide</p>
@@ -194,7 +206,21 @@ const faqSchema = faqs.length
             </ul>
           </section>
 
-          {showCta && (
+          {showCta && audience === 'adi' && (
+            <section class="mt-12 bg-brand-navy text-white rounded-xl p-6 md:p-8">
+              <h2 class="text-xl md:text-2xl font-bold mb-3">Run your driving school on DriveSchoolPro</h2>
+              <p class="text-gray-200 mb-4">
+                A diary that checks every booking for clashes, progress tracking against the DVSA's 27 driving skills, a pupil app and
+                card payments, in one place. {OFFER.long}. From {PRICING.startDate} the Free plan covers {PRICING.free.instructors} instructor and up to {PRICING.free.lessonsPerMonth} lessons a month.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a href={OFFER.ctaPrimary.href} class="btn-primary">{OFFER.ctaPrimary.label}</a>
+                <a href="/pricing/" class="btn-secondary !bg-transparent !text-white !border-white hover:!bg-white/10">See pricing</a>
+              </div>
+              <p class="mt-4 text-sm text-gray-300">Still training? <a href={TRAINEE_SIGNUP_URL} class="underline hover:text-white">Sign up free as a trainee</a>.</p>
+            </section>
+          )}
+          {showCta && audience === 'trainee' && (
             <section class="mt-12 bg-brand-navy text-white rounded-xl p-6 md:p-8">
               <h2 class="text-xl md:text-2xl font-bold mb-3">Qualifying? Sort your diary before you need it</h2>
               <p class="text-gray-200 mb-4">
