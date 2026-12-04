@@ -76,7 +76,10 @@ test('inbound-link grace applies up to and including its date, then the normal r
   assert.equal(inboundGraceUntil('/bad/', '2026-12-04', { '/bad/': 'soon' }), null);
 });
 
-test('the only page with an inbound-link grace is /switch/, and it ends in January 2027', () => {
-  assert.deepEqual(Object.keys(INBOUND_LINK_GRACE), ['/switch/']);
-  assert.ok(INBOUND_LINK_GRACE['/switch/'] <= '2027-01-31');
+test('an inbound-link grace is short: only /switch/ may have one, and it ends by January 2027', () => {
+  // Delete the /switch/ entry once /pricing/ and the two switch pages link to it (PR "Lined up for later").
+  for (const [path, until] of Object.entries(INBOUND_LINK_GRACE)) {
+    assert.equal(path, '/switch/');
+    assert.ok(until <= '2027-01-31', `${path} grace runs too long (${until})`);
+  }
 });
