@@ -1,5 +1,5 @@
 ---
-// Terms of Service — version 2026-11.
+// Terms of Service — version 2026-12 (4 Dec 2026: clause 5.8 money-back guarantee added; 5.5 refers to it).
 // Source draft: reference/driveschoolpro/legal-review-2026-11-09/terms-v2-and-saas-checklist.md (Part 2).
 // Not yet solicitor-reviewed (JP decision, 11 Nov 2026: publish best attempt until funds allow review).
 // When this text changes: bump TERMS_VERSION below, the date, and the app's CURRENT_TERMS_VERSION
@@ -9,16 +9,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { LEGAL_UPDATED, DPA_EXISTING_ACCOUNTS_FROM } from '../config/legal';
+import { GUARANTEE_MONTHS } from '../config/switch-offer';
 
-const TERMS_VERSION = '2026-11';
+const TERMS_VERSION = '2026-12';
+// UPDATED is the date version 2026-11 replaced the previous Terms; the sentence about older accounts depends on it.
 const UPDATED = '11 November 2026';
+const LAST_CHANGED = '4 December 2026';
 const EXISTING_ACCOUNTS_FROM = '18 December 2026';
 ---
 
 <BaseLayout
   title="Terms of Service"
   description="DriveSchoolPro's Terms of Service for driving instructors and schools: plans and fees, card payments through Stripe, your data, our liability and data processing terms."
-  modifiedDate="2026-11-24"
+  modifiedDate="2026-12-04"
 >
   <div class="bg-gray-100 py-3">
     <div class="container-custom">
@@ -33,12 +36,14 @@ const EXISTING_ACCOUNTS_FROM = '18 December 2026';
     <div class="container-custom">
       <div class="max-w-4xl mx-auto">
         <h1 class="text-4xl md:text-5xl font-bold text-brand-navy mb-4">Terms of Service</h1>
-        <p class="text-sm text-gray-500 mb-8">Version {TERMS_VERSION} · Last updated: {UPDATED} · <a href="#data-processing" class="underline">Schedule updated: {LEGAL_UPDATED}</a></p>
+        <p class="text-sm text-gray-500 mb-8">Version {TERMS_VERSION} · Last updated: {LAST_CHANGED} · <a href="#data-processing" class="underline">Schedule updated: {LEGAL_UPDATED}</a></p>
         <div class="prose max-w-none">
 
 <p>These Terms are a contract between <strong>JOHN POWELL LTD</strong> (company 05408918, registered in England and Wales, registered office 124 City Road, London EC1V 2NX), trading as DriveSchoolPro ("we", "us"), and the driving instructor or driving school that opens a DriveSchoolPro account ("you").</p>
 
 <p>If you opened your account before {UPDATED}, these Terms replace our previous Terms on {EXISTING_ACCOUNTS_FROM}. Until then the previous Terms apply, except that anything in these Terms that only gives you more rights applies straight away.</p>
+
+<p><strong>Change on {LAST_CHANGED}:</strong> we added clause 5.8 (money-back guarantee), and clause 5.5 now refers to it. It only gives you more rights, so it applies to every account straight away.</p>
 
 <p><strong>If you're a pupil or parent, these Terms don't apply to you.</strong> See our <a href="/pupil-terms/">Pupil Terms</a>.</p>
 
@@ -83,9 +88,10 @@ const EXISTING_ACCOUNTS_FROM = '18 December 2026';
 <p>We are not VAT-registered, so no VAT is added. If we register, we'll tell you at least 30 days before VAT is added.</p>
 <p>5.3 We may change or withdraw the Free plan in future. We'll give you at least 90 days' notice by email, and you'll always be able to export your data.</p>
 <p>5.4 <strong>Founding price and card authorisation.</strong> If you add a card by 1 March 2027, you pay £15 a month (School: £15 plus £8 a month for each extra instructor) for 24 months from 1 April 2027. After that you pay our standard price at the time, and we'll tell you at least 30 days before it changes. By saving your card you authorise us to charge it monthly in advance, starting on 1 April 2027, until you cancel. We won't charge it earlier, and we'll email you at least 7 days before the first charge.</p>
-<p>5.5 Paid plans are billed monthly in advance. You can cancel at any time in Settings &gt; Billing, or by emailing <a href="mailto:support@driveschoolpro.com">support@driveschoolpro.com</a>. Your plan then runs to the end of the month you've paid for and is not renewed. Fees already paid are not refunded, except under clauses 2.3, 12.2 and 13, or where the law requires it.</p>
+<p>5.5 Paid plans are billed monthly in advance. You can cancel at any time in Settings &gt; Billing, or by emailing <a href="mailto:support@driveschoolpro.com">support@driveschoolpro.com</a>. Your plan then runs to the end of the month you've paid for and is not renewed. Fees already paid are not refunded, except under clauses 2.3, 5.8, 12.2 and 13, or where the law requires it.</p>
 <p>5.6 If a payment is still unpaid 14 days after we've told you it failed, we may suspend paid features until it's paid. We won't delete your data because of a late payment without giving you at least 30 days' notice.</p>
 <p>5.7 We'll give you at least 30 days' notice by email before we change any fee in clauses 5 or 6.</p>
+<p>5.8 <strong>Money-back guarantee.</strong> If you ask us within {GUARANTEE_MONTHS} months of the date of your first payment for a paid plan, we'll refund every subscription fee you've paid us for that plan, to the card you paid with, and your account will move to the Free plan. To ask, reply to any email from us or use the Help panel in the app; you don't need to give a reason. This applies once per account. It doesn't cover the platform fee in clause 6.2 or Stripe's own fees, and it is in addition to your rights under clauses 2.3, 12.2 and 13 and the law.</p>
 
 <h2>6. Taking payments from your pupils</h2>
 <p>6.1 If you connect a Stripe account, card payments your pupils make to you through DriveSchoolPro (invoice pay-links, online booking, the pupil app and package purchases) are processed on your own Stripe account. Stripe provides that service under its Connected Account Agreement, which you accept when you connect, and Stripe deducts its own processing fee.</p>

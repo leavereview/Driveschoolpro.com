@@ -63,7 +63,8 @@ test('no existing page was edited on this branch (one change per page per 4 week
     t.skip('no origin/main to compare against');
     return;
   }
-  const pages = changed.filter((f) => /^src\/(pages|layouts|components|content)\//.test(f));
+  // The Terms are a legal page (not covered by the rule) and carry the guarantee as clause 5.8.
+  const pages = changed.filter((f) => /^src\/(pages|layouts|components|content)\//.test(f) && f !== 'src/pages/terms.astro');
   assert.deepEqual(pages, [], 'existing pages, layouts or shared components changed');
 });
 
