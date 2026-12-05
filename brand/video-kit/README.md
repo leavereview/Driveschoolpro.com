@@ -32,6 +32,26 @@ were left with nothing to do. These rules apply to every new video, whoever or w
    end.png`) and look at it. It should be the end card.
 7. Unchanged house rules: label acted skits "acted"; no AI-generated people or road scenes; testimonials only from
    real customers who agreed in writing; captions in the style below; no CapCut ending or watermark.
+8. **Hook on the first frame.** Show on-screen text from frame 1 that names the problem or asks the question
+   ("Why I can't pay you today", "How many 'are you free Tuesday?' messages…"). Never open on an empty screen, a
+   logo or a single word with no context.
+9. **Captions stay in the safe box** (y 1300 to 1540, at most 2 lines of about 6 words). Captions above or below
+   it are covered by the platform's buttons and text. Check with `safe-zones-1080x1920.png` on top.
+10. **Loudness: -14 to -16 LUFS integrated, true peak no higher than -1.5 dBTP.** Measure:
+    `ffmpeg -i in.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep -A12 Summary`. Below -18 sounds quiet next to
+    other posts.
+11. **Never post a silent video.** Every social video has its own sound, a voice or licensed music. Silent screen
+    recordings are for the website only.
+12. **One idea per video, short.** Skits 10 to 25 s, talking heads 45 s at most, app demos 40 s at most, all
+    including the end card.
+13. **Say when a voice is AI.** Any video with an AI voice (`aiVoiced: true` in `media-index.json`) gets the
+    platform's AI label when it's posted (TikTok "AI-generated content", YouTube "altered or synthetic content",
+    Meta "AI info"), and its caption says so.
+14. **Website copies**: 720x1280 H.264 with `+faststart`, about 0.6 to 0.8 Mbit/s, a WebP poster, and the
+    `seconds` in the clip's label updated whenever its length changes.
+15. **Check how it did.** On the site, GA4 records `clip_play`, `clip_complete`, `clip_end_cta` and `clip_replay`.
+    On social, check 3-second views and completion in Metricool a week after posting, and change how the next
+    video opens (not its ending) if people drop off early.
 
 ## Files
 | File | Use |
