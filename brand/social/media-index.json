@@ -15,6 +15,21 @@
     "aiVoiced": true
   },
   {
+    "id": "understatement",
+    "type": "video",
+    "path": "assets/comedy-ads/understatement/understatement-v3.mp4",
+    "url": null,
+    "duration": 19.5,
+    "topics": [
+      "cancellations"
+    ],
+    "joke": "cancellations",
+    "voice": "Ryan",
+    "created": "2026-11-11",
+    "firstPublished": null,
+    "aiVoiced": true
+  },
+  {
     "id": "nature-doc",
     "type": "video",
     "path": "assets/comedy-ads/nature-doc/nature-doc-v2.mp4",
