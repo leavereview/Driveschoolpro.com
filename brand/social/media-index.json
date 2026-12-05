@@ -2,9 +2,9 @@
   {
     "id": "excuse-montage",
     "type": "video",
-    "path": "assets/comedy-ads/montage/excuse-montage-draft.mp4",
+    "path": "assets/comedy-ads/montage/excuse-montage-v2.mp4",
     "url": null,
-    "duration": 19.83,
+    "duration": 19.9,
     "topics": [
       "getting-paid"
     ],
@@ -15,26 +15,11 @@
     "aiVoiced": true
   },
   {
-    "id": "understatement",
-    "type": "video",
-    "path": "assets/comedy-ads/understatement/understatement-draft.mp4",
-    "url": null,
-    "duration": 19.44,
-    "topics": [
-      "cancellations"
-    ],
-    "joke": "cancellations",
-    "voice": "Ryan",
-    "created": "2026-11-11",
-    "firstPublished": null,
-    "aiVoiced": true
-  },
-  {
     "id": "nature-doc",
     "type": "video",
-    "path": "assets/comedy-ads/nature-doc/nature-doc-draft.mp4",
+    "path": "assets/comedy-ads/nature-doc/nature-doc-v2.mp4",
     "url": null,
-    "duration": 21.08,
+    "duration": 21.1,
     "topics": [
       "getting-paid"
     ],
