@@ -1,6 +1,6 @@
 ---
-title: "Driving School Insurance: What Cover UK Driving Instructors Need"
-description: "Driving school insurance for UK instructors: tuition cover for learners, public liability, dual controls, courtesy cars and what to ask before you buy."
+title: "How Much Is Driving Instructor Insurance in the UK?"
+description: "Driving instructor insurance UK: typical costs (motor £1,500-£4,000+ a year, public liability £100-£300), the cover you need and what to ask before you buy."
 image: /images/blog/app-vehicles.jpg
 imageAlt: "DriveSchoolPro vehicle settings showing four cars, one with an MOT expiring soon, and MOT, insurance and road tax alert periods"
 date: "2026-02-06"
