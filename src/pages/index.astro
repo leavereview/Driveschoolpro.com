@@ -79,10 +79,11 @@ const skits = [
     src: '/videos/people/skit-cant-pay-today.mp4',
     poster: '/images/people/skit-cant-pay-today-poster.webp',
     title: '“Why I can’t pay you today”',
-    seconds: 17,
+    seconds: 23,
     alt: 'A learner at the wheel of a parked car telling her instructor her mum is paying for this lesson.',
     fix: 'Pupils pay by card before the lesson, so nobody owes you at the kerb.',
     href: '#paid-before-they-turn-up',
+    endLine: 'Paid before they get in the car.',
     linkText: 'See how getting paid works',
   },
   {
@@ -93,6 +94,7 @@ const skits = [
     alt: 'A learner at the wheel of a parked car asking her instructor whether she can have a lesson on Thursday at four.',
     fix: 'It won’t let you double-book. Every booking is checked against the pupil, you and the car.',
     href: '#the-week',
+    endLine: 'It won’t let you double-book.',
     linkText: 'See how scheduling works',
   },
   {
@@ -103,6 +105,7 @@ const skits = [
     alt: 'A learner in a parked car looking at her phone and asking her instructor whether she is ready for her test.',
     fix: 'Show them. Progress against all 27 DVSA skills is on your phone and theirs.',
     href: '#log-the-lesson',
+    endLine: 'Pupils can see their own progress.',
     linkText: 'See how progress tracking works',
   },
 ];
@@ -254,6 +257,7 @@ const homeFaqs = [
               alt={skit.alt}
               label={`Play: ${skit.title} (${skit.seconds} seconds, acted, with sound)`}
               class="mx-auto w-full max-w-[260px]"
+              endLine={skit.endLine}
             />
             <h3 class="mt-5 text-lg font-bold text-brand-navy">{skit.title}</h3>
             <p class="mt-2 text-gray-600 flex-1">{skit.fix}</p>
