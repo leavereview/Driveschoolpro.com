@@ -11,6 +11,10 @@ export const INBOUND_LINK_GRACE = {
   // /switch/ (4 Dec 2026). Links go on /switch/total-drive/ and /switch/mydrivetime/ (free from 26 Dec 2026)
   // and /pricing/ (free from 27 Dec 2026); the exact diffs are in the PR body under "Lined up for later".
   '/switch/': '2027-01-10',
+  // /tools/pass-card/ (9 Dec 2026, #175 trimmed to the new page only). Follow-up links were in the original PR:
+  // the four driving-test blog posts (junctions, parallel parking, bay parking, emergency stop; free now) and
+  // /tools/adi-income-tax-calculator/ (free from 10 Dec 2026). The footer link is site-wide: John decides.
+  '/tools/pass-card/': '2027-01-10',
 };
 
 /**
