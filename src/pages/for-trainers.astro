@@ -1,0 +1,179 @@
+---
+// /for-trainers/ — a small test (9 Dec 2026 growth review, move 3): one self-serve page so a person or company that
+// trains trainee instructors can give their trainees a signup link without a call, a form or approval.
+// Every offer claim comes from /free-for-trainee-instructors/, /pricing/ and /terms/ (via src/config/offer.ts);
+// nothing here adds a limit, a duration or a feature. No trainer incentive, dashboard or counts (not part of this test).
+// Link format: driveschoolpro src/lib/signup/instructor-status.ts (`trainee=1` pre-ticks the box) and
+// src/lib/signup/attribution.ts (utm_source and utm_medium are stored as the signup source).
+// The builder is in the browser only: no request, no storage, no analytics event. Logic: src/utils/trainer-link.ts.
+import { PRICING as P, TRAINEE_LINE } from '../config/offer';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
+import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+
+const faqs = [
+  {
+    question: 'Does it cost me or my trainees anything?',
+    answer: `It costs you nothing, and there is no fee for sharing the link. For your trainees, ${TRAINEE_LINE.charAt(0).toLowerCase()}${TRAINEE_LINE.slice(1)} They don't need a card or a licence number to sign up. Card payments from pupils carry a ${P.cardFeePercent}% DriveSchoolPro fee plus Stripe's standard fee, as on every plan.`,
+    links: [{ text: 'Free for trainee instructors', url: '/free-for-trainee-instructors/' }],
+  },
+  {
+    question: 'What happens when a trainee qualifies?',
+    answer: `Nothing breaks, and nothing is charged automatically. When they pass Part 3 they choose: stay on the Free plan (1 instructor, up to ${P.free.lessonsPerMonth} lessons a month, every feature) or move to Solo at £${P.solo.price} a month. We don't ask for a card until they choose a paid plan. Their pupils, progress and lesson history stay where they are.`,
+    links: [{ text: 'Pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Do I need to sign or agree anything?',
+    answer: "No. There's no form, no approval and no call. Build the link on this page and share it. Each trainee signs up for their own account and ticks (or checks the pre-ticked) \"I'm a trainee instructor\" box.",
+    links: [],
+  },
+  {
+    question: 'Can I change the link later?',
+    answer: 'Yes. Type a different name above and build a new link. Links you have already sent keep working.',
+    links: [],
+  },
+];
+---
+
+<BaseLayout
+  title="For Driving Instructor Trainers: A Free App Link for Your Trainees | DriveSchoolPro"
+  description="Train people for the ADI qualification? Your trainees can use DriveSchoolPro free while they train. Build a signup link to share. No form, approval or call."
+  publishedDate="2026-12-09"
+>
+  <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'For trainers' }]} site="driveschool" />
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <p class="text-sm uppercase tracking-wider text-gray-400 mb-3">For ADI trainers and training businesses</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-brand-navy leading-tight mb-6">
+        A free diary app link for your trainee instructors
+      </h1>
+      <p class="text-xl text-gray-600 leading-relaxed">
+        Your trainees can use DriveSchoolPro free while they train. Build a link below that you can give them, with no form to fill in and no one to wait for.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100">
+    <div class="container-custom max-w-4xl space-y-12">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">What your trainees get</h2>
+        <p class="text-lg text-gray-600 mb-4">Everything in Solo, for one instructor, free while they are a trainee instructor, including after {P.startDate}:</p>
+        <ul class="list-disc pl-6 space-y-2 text-lg text-gray-600">
+          <li>A diary that checks every booking for clashes, on a phone or a computer</li>
+          <li>Progress tracking against the <a href="/dvsa-27-driving-skills/" class="text-brand-red font-semibold hover:underline">DVSA's 27 driving skills</a>, which pupils can see in their own app</li>
+          <li><a href="/features/lesson-briefings/" class="text-brand-red font-semibold hover:underline">AI lesson briefings</a>: a short briefing before each lesson, written from the last notes and the pupil's ratings</li>
+          <li>A <a href="/features/pupil-app/" class="text-brand-red font-semibold hover:underline">pupil app</a> for iPhone, Android or web</li>
+          <li>Card payments through Stripe, and lesson packages</li>
+          <li>Email lesson reminders</li>
+        </ul>
+        <p class="text-lg text-gray-600 mt-4">
+          They don't need a card or a licence number to sign up. When they pass Part 3, they choose whether to stay on the Free plan or move to Solo at £{P.solo.price} a month. Nothing is charged automatically.
+          See <a href="/free-for-trainee-instructors/" class="text-brand-red font-semibold hover:underline">what trainees see</a> and the <a href="/pricing/" class="text-brand-red font-semibold hover:underline">pricing page</a>.
+        </p>
+      </div>
+
+      <div id="link-builder">
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Build your link</h2>
+        <p class="text-lg text-gray-600 mb-4">
+          Type your name or your training business. We turn it into a link that opens the signup page with the trainee box ticked, and it tells us the signup came from you.
+        </p>
+
+        <noscript>
+          <div class="card p-6">
+            <p class="text-lg text-gray-600 mb-3">The link builder needs JavaScript. You can make the link yourself. It looks like this:</p>
+            <p class="font-mono text-sm break-all bg-gray-50 border border-gray-200 rounded p-3 mb-3">https://app.driveschoolpro.com/signup?trainee=1&amp;utm_source=<strong>your-name</strong>&amp;utm_medium=trainer</p>
+            <p class="text-gray-600">Swap <strong>your-name</strong> for your name or business in lower-case letters and numbers only, with hyphens instead of spaces, for example <span class="font-mono">daves-driving-school</span>. Keep the rest exactly as it is.</p>
+          </div>
+        </noscript>
+
+        <div id="builder" class="card p-6 space-y-6" hidden>
+          <div>
+            <label for="trainer-name" class="block text-lg font-semibold text-brand-navy mb-2">Your name or training business</label>
+            <input id="trainer-name" type="text" autocomplete="off" maxlength="80" class="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg" />
+            <p id="trainer-hint" class="mt-2 text-sm text-gray-500">Letters and numbers only. Spaces become hyphens and other characters are dropped.</p>
+          </div>
+
+          <div>
+            <label for="trainer-link" class="block text-lg font-semibold text-brand-navy mb-2">Your signup link</label>
+            <textarea id="trainer-link" readonly rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-3 font-mono text-sm break-all bg-gray-50" placeholder="Type your name above and your link appears here."></textarea>
+            <button type="button" id="copy-link" class="btn-primary mt-3" disabled>Copy link</button>
+          </div>
+
+          <div>
+            <label for="trainer-text" class="block text-lg font-semibold text-brand-navy mb-2">Ready to paste into a joining email</label>
+            <textarea id="trainer-text" readonly rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3 text-base bg-gray-50" placeholder="Your sentence appears here once you have a link."></textarea>
+            <button type="button" id="copy-text" class="btn-secondary mt-3" disabled>Copy text</button>
+          </div>
+
+          <p id="copy-status" class="text-sm font-semibold text-green-700 min-h-[1.25rem]" role="status" aria-live="polite"></p>
+          <p class="text-sm text-gray-500">This runs in your browser. What you type isn't sent anywhere or saved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQEnhanced faqs={faqs} site="driveschool" pageUrl="https://driveschoolpro.com/for-trainers/" title="Questions trainers ask" />
+
+  <section class="section bg-white border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Questions?</h2>
+      <p class="text-lg text-gray-600">
+        Email <a href="mailto:info@driveschoolpro.com" class="text-brand-red font-semibold hover:underline">info@driveschoolpro.com</a>, or see our <a href="/contact/" class="text-brand-red font-semibold hover:underline">contact page</a>. You don't need to contact us to use the link.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trainerSlug, trainerLink, joiningLine } from '../utils/trainer-link';
+
+  const $ = (id: string) => document.getElementById(id);
+  const builder = $('builder') as HTMLElement | null;
+  const nameInput = $('trainer-name') as HTMLInputElement | null;
+  const linkBox = $('trainer-link') as HTMLTextAreaElement | null;
+  const textBox = $('trainer-text') as HTMLTextAreaElement | null;
+  const copyLink = $('copy-link') as HTMLButtonElement | null;
+  const copyText = $('copy-text') as HTMLButtonElement | null;
+  const status = $('copy-status');
+  const hint = $('trainer-hint');
+  const HINT = 'Letters and numbers only. Spaces become hyphens and other characters are dropped.';
+
+  if (builder && nameInput && linkBox && textBox && copyLink && copyText && status && hint) {
+    builder.hidden = false;
+
+    const update = () => {
+      const typed = nameInput.value.trim();
+      const slug = trainerSlug(typed);
+      const link = trainerLink(slug);
+      linkBox.value = link;
+      textBox.value = link ? joiningLine(link) : '';
+      copyLink.disabled = copyText.disabled = !link;
+      status.textContent = '';
+      hint.textContent = typed && !slug
+        ? 'Use at least one letter or number, so we have something to put in the link.'
+        : slug ? `Your link name is "${slug}".` : HINT;
+    };
+
+    const copy = async (el: HTMLTextAreaElement, done: string) => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(el.value);
+        ok = true;
+      } catch {
+        try {
+          el.select();
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+      }
+      status.textContent = ok ? done : 'Copying didn’t work here. Select the text and copy it yourself.';
+    };
+
+    nameInput.addEventListener('input', update);
+    copyLink.addEventListener('click', () => copy(linkBox, 'Link copied.'));
+    copyText.addEventListener('click', () => copy(textBox, 'Text copied.'));
+    update();
+  }
+</script>
