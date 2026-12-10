@@ -90,3 +90,9 @@ AirDrop everything to the Mac and put it in `~/Projects-code/reference/drivescho
 - [ ] Acted skit with your daughter, parked outside the house: she swears she was never told about the lesson, then finds the reminder email on her phone. About 15 seconds, captions burned in like s16.
 - [ ] Phone screen recording on demo data: open the Today view, tap a lesson card and hold on the AI briefing for a few seconds. About 15 seconds, no real pupil names. Nothing for briefings or reminders has been filmed on the phone yet.
 - [ ] On the drive on a frosty morning: scraping the windscreen, demisting and wiping the lights before a lesson, with natural sound. About 20 seconds, for winter Useful posts.
+
+## Filming suggestions 2026-12-10
+
+- [ ] Daughter skit, 15 to 20 s, at home in the evening: she sends a run of 'what time tomorrow?' and 'how many lessons have I got left?' texts from the sofa while John's phone buzzes on the dinner table. Acted, captions burned in like s17, with a pupil-app home screen payoff to add later.
+- [ ] Parked car on a December evening, 20 to 30 s, engine off: John cleans the lights and the screen, switches between dipped and main beam, and does a piece to camera on the first lesson after dark. For winter Useful posts; there is no night footage in the library yet.
+- [ ] Over-the-shoulder phone shot at the kerb, 10 to 15 s, parked: John opens the Today view on the demo account, reads a lesson briefing, then knocks on the door. A real-footage Show clip for briefings, to replace the screen-recording-only demos.
