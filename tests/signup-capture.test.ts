@@ -54,3 +54,50 @@ test('pickReferrerParams ignores our own site and junk referrers', () => {
   assert.deepEqual(pickReferrerParams('not a url', '/start/'), [['dsp_page', '/start/']]);
   assert.deepEqual(pickReferrerParams('', ''), []);
 });
+
+import { parseEntry, resolveEntry, withEntryParams } from '../src/utils/signup-capture.ts';
+
+test('resolveEntry: the landing page from a search engine is the entry, with its referrer', () => {
+  assert.deepEqual(resolveEntry(null, 'https://www.google.com/', '/driving-instructor-app/'), {
+    page: '/driving-instructor-app/',
+    ref: 'www.google.com',
+  });
+});
+
+test('resolveEntry: a direct visit (no referrer) is the entry, without a referrer', () => {
+  assert.deepEqual(resolveEntry(null, '', '/pricing/'), { page: '/pricing/' });
+});
+
+test('resolveEntry: arriving from our own site with nothing stored is unknown, not this page', () => {
+  assert.equal(resolveEntry(null, 'https://driveschoolpro.com/blog/x/', '/pricing/'), null);
+  assert.equal(resolveEntry(null, 'https://app.driveschoolpro.com/today', '/'), null);
+});
+
+test('resolveEntry: a stored entry wins over the current page', () => {
+  const stored = { page: '/compare/goroadie/', ref: 'chatgpt.com' };
+  assert.deepEqual(resolveEntry(stored, 'https://driveschoolpro.com/compare/goroadie/', '/pricing/'), stored);
+});
+
+test('parseEntry rejects malformed values', () => {
+  assert.equal(parseEntry(null), null);
+  assert.equal(parseEntry('not json'), null);
+  assert.equal(parseEntry('{"page":""}'), null);
+  assert.equal(parseEntry('{"page":7}'), null);
+  assert.deepEqual(parseEntry('{"page":"/a/","ref":""}'), { page: '/a/' });
+  assert.deepEqual(parseEntry('{"page":"/a/","ref":"bing.com"}'), { page: '/a/', ref: 'bing.com' });
+});
+
+test('withEntryParams adds dsp_entry, and the entry referrer only when the page has none', () => {
+  const entry = { page: '/become-a-driving-instructor/', ref: 'www.google.com' };
+  assert.deepEqual(withEntryParams([['dsp_page', '/pricing/']], entry), [
+    ['dsp_page', '/pricing/'],
+    ['dsp_entry', '/become-a-driving-instructor/'],
+    ['dsp_ref', 'www.google.com'],
+  ]);
+  assert.deepEqual(withEntryParams([['dsp_ref', 'chatgpt.com'], ['dsp_page', '/']], entry), [
+    ['dsp_ref', 'chatgpt.com'],
+    ['dsp_page', '/'],
+    ['dsp_entry', '/become-a-driving-instructor/'],
+  ]);
+  assert.deepEqual(withEntryParams([['dsp_page', '/']], null), [['dsp_page', '/']]);
+});

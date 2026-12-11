@@ -68,3 +68,59 @@ export function pickReferrerParams(referrer: string, pathname: string): Array<[s
   if (pathname) out.push(['dsp_page', pathname.slice(0, MAX_PARAM_LENGTH)]);
   return out;
 }
+
+/**
+ * The first page of this visit and the site that sent the visitor there (#2113). The app stores
+ * `dsp_entry` as Organization.signupEntryPage; `dsp_page` keeps meaning the page the link was
+ * clicked on.
+ */
+export interface SessionEntry {
+  page: string;
+  ref?: string;
+}
+
+/**
+ * The visit's entry: the stored one if there is one; otherwise this page, when the visitor did not
+ * come from our own site (an external or empty referrer). Arriving from our own site with nothing
+ * stored (storage not allowed, or a new tab) means the entry is unknown: null, never a guess.
+ */
+export function resolveEntry(stored: SessionEntry | null, referrer: string, pathname: string): SessionEntry | null {
+  if (stored && typeof stored.page === 'string' && stored.page) return stored;
+  let host = '';
+  try {
+    if (referrer) host = new URL(referrer).hostname.toLowerCase();
+  } catch {
+    host = '';
+  }
+  if (host && OWN_SITE_HOST.test(host)) return null;
+  if (!pathname) return null;
+  const entry: SessionEntry = { page: pathname.slice(0, MAX_PARAM_LENGTH) };
+  if (host) entry.ref = host.slice(0, MAX_PARAM_LENGTH);
+  return entry;
+}
+
+/** Parses a stored entry; anything malformed is treated as nothing stored. */
+export function parseEntry(raw: string | null): SessionEntry | null {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw) as unknown;
+    if (!v || typeof v !== 'object') return null;
+    const { page, ref } = v as { page?: unknown; ref?: unknown };
+    if (typeof page !== 'string' || !page) return null;
+    return typeof ref === 'string' && ref ? { page, ref } : { page };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Adds `dsp_entry` and, when this page has no external referrer of its own, the entry's referrer as
+ * `dsp_ref`, so a visitor who reads two pages before signing up is still credited to the search
+ * engine or site that sent them rather than to driveschoolpro.com.
+ */
+export function withEntryParams(params: Array<[string, string]>, entry: SessionEntry | null): Array<[string, string]> {
+  if (!entry) return params;
+  const out = [...params, ['dsp_entry', entry.page] as [string, string]];
+  if (entry.ref && !params.some(([k]) => k === 'dsp_ref')) out.push(['dsp_ref', entry.ref]);
+  return out;
+}
