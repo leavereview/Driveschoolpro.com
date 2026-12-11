@@ -3,6 +3,7 @@
 // Pass rate source: DVSA table DRT521C (GOV.UK, updated 3 Sep 2026): 3,784 / 13,606 = 27.8% for 2025/26.
 // Calendar 2025 also rounds to 27.8%. Issue #85's 27.7% matches no current DVSA period, so we quote the primary dataset.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
 const faqs = [
@@ -56,6 +57,27 @@ const sources = [
   { label: 'ADI part 3 test: marking sheet (DVSA, PDF)', href: 'https://assets.publishing.service.gov.uk/media/6390a78be90e071dfd1e6710/adi-part-3-test-report-form.pdf', note: 'The form that lists all 17 competencies.' },
   { ...GOVUK.stats, note: 'Table DRT521C: 13,606 tests and 3,784 passes in 2025/26, a pass rate of 27.8%. Updated 3 September 2026.' },
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'what-adi-part-3-is', label: 'What ADI part 3 is' },
+  { id: 'what-happens-in-the-test', label: 'What happens in the test' },
+  { id: 'choosing-your-pupil', label: 'Choosing your pupil' },
+  { id: 'the-17-competencies', label: 'The 17 competencies' },
+  { id: 'scoring-and-grades', label: 'Scoring and grades' },
+  { id: 'the-pass-rate-honestly', label: 'The pass rate, honestly' },
+  { id: 'if-you-fail-part-3', label: 'If you fail part 3' },
+  { id: 'the-trainee-licence-pink-badge', label: 'The trainee licence' },
+  { id: 'the-car-for-part-3', label: 'The car for part 3' },
+  { id: 'after-part-3', label: 'After part 3' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: '27.8%', label: 'of part 3 tests passed in 2025/26' },
+  { value: '31/51', label: 'the lowest passing score' },
+  { value: '17', label: 'competencies the examiner marks' },
+  { value: `£${FEES.part3}`, label: 'per attempt, with 3 attempts' },
+];
+
 ---
 <InstructorGuideLayout
   title="ADI Part 3: 17 Competencies, Pass Rate, Trainee Licence"
@@ -66,8 +88,12 @@ const sources = [
   path="/become-a-driving-instructor/adi-part-3/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">What ADI part 3 is</h2>
+  <h2 id="what-adi-part-3-is" class="!mt-0">What ADI part 3 is</h2>
   <p>
     ADI part 3 is the instructional ability test, the last of the <a href="/become-a-driving-instructor/">three qualifying tests</a>. You can book it after passing <a href="/become-a-driving-instructor/adi-part-2/">ADI part 2</a>. It costs £{FEES.part3} per attempt and you get 3 attempts. Unlike parts 1 and 2 it assesses teaching, not knowledge or driving.
   </p>
@@ -75,7 +101,7 @@ const sources = [
     A DVSA examiner watches you give a client-centred driving lesson to one of your own pupils. It is a real pupil, not role play. Ask your trainer which of your pupils suits the test.
   </p>
 
-  <h2>What happens in the test</h2>
+  <h2 id="what-happens-in-the-test">What happens in the test</h2>
   <ul>
     <li><strong>Length:</strong> about 45 minutes of lesson.</li>
     <li><strong>Start:</strong> you and your pupil agree the lesson goals and talk through risk management, taking no more than 3 minutes.</li>
@@ -86,7 +112,7 @@ const sources = [
     <li><strong>After:</strong> the examiner discusses your performance, and your grade and report are emailed to you at the end of the test.</li>
   </ul>
 
-  <h2>Choosing your pupil</h2>
+  <h2 id="choosing-your-pupil">Choosing your pupil</h2>
   <p>GOV.UK says your pupil can be a partly trained learner, a fully trained learner or a full licence holder. Two rules:</p>
   <ul>
     <li>A partly trained learner should be able to drive for 40 minutes without frequently stopping.</li>
@@ -96,7 +122,7 @@ const sources = [
     Bring your trainee licence if you have one; otherwise bring your UK driving licence or passport. Without the right documents the test is cancelled and you lose the fee.
   </p>
 
-  <h2>The 17 competencies</h2>
+  <h2 id="the-17-competencies">The 17 competencies</h2>
   <p>
     You are marked on 17 areas of competence in three categories. The examiner scores each from 0 to 3 on the ADI part 3 test report form, which DVSA publishes: 0 means no evidence, 1 demonstrated in a few elements, 2 in most elements and 3 in all elements. The questions below are the form's own wording.
   </p>
@@ -134,7 +160,7 @@ const sources = [
     To rehearse against the competencies, use the <a href="/tools/part-3-standards-check-self-assessment/">Part 3 and standards check self-assessment</a> after a practice lesson.
   </p>
 
-  <h2>Scoring and grades</h2>
+  <h2 id="scoring-and-grades">Scoring and grades</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Total (out of 51)</th><th>Result</th><th>What it means</th></tr></thead>
@@ -147,7 +173,7 @@ const sources = [
   </div>
   <p><strong>Automatic fails:</strong> a score of 7 or less in the risk management category, or the examiner stopping the lesson because you put yourself or someone else in danger.</p>
 
-  <h2>The pass rate, honestly</h2>
+  <h2 id="the-pass-rate-honestly">The pass rate, honestly</h2>
   <p>
     DVSA's published statistics show how many ADI part 3 tests were conducted and passed in Great Britain:
   </p>
@@ -169,15 +195,18 @@ const sources = [
     The figures are DVSA's own, from table DRT521C on GOV.UK, updated 3 September 2026. The first quarter of 2026/27 (April to June 2026) shows a similar picture: 28.2%, from 3,474 tests. The number of part 3 tests has also grown quickly, from 7,887 in 2022/23 to 13,606 in 2025/26, so expect test dates to be in demand.
   </p>
 
-  <h2>If you fail part 3</h2>
+  <h2 id="if-you-fail-part-3">If you fail part 3</h2>
   <ul>
-    <li>You can retake after a first or second fail. Book within 2 years of passing part 1.</li>
+    <li>You can retake after a first or second fail. Book within 2 years of passing part 1: the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a> shows your date, and <a href="/become-a-driving-instructor/adi-test-dates/">getting an ADI test date</a> covers booking.</li>
     <li>If you chose extra training (option 2) for your trainee licence, you must complete 5 hours of extra training before retaking.</li>
     <li>After a third fail you must stop giving paid lessons immediately, and it is illegal to carry on. Any trainee licence becomes invalid, and you must retake and pass parts 1 and 2, waiting 2 years from when you first passed part 1 before retaking it.</li>
     <li>You can appeal only if you can show the examiner did not follow the law: 6 months from the test in England and Wales, or 21 days in Scotland. A successful appeal cannot change your result, but may bring a refund or a free retest.</li>
   </ul>
+  <p>
+    For how to read your report and plan the next attempt, see <a href="/become-a-driving-instructor/failed-adi-part-3/">failed ADI part 3: what to do next</a>.
+  </p>
 
-  <h2>The trainee licence (pink badge)</h2>
+  <h2 id="the-trainee-licence-pink-badge">The trainee licence (pink badge)</h2>
   <p>
     GOV.UK calls it the trainee driving instructor licence. The trade calls it the pink badge, a name GOV.UK's pages do not use. It lets you give lessons and charge to cover the cost of things like insurance and vehicle costs while you work towards part 3.
   </p>
@@ -228,12 +257,17 @@ const sources = [
     Once you are charging pupils you have lessons to book, reminders to send and payments to track. DriveSchoolPro is <a href="/free-for-trainee-instructors/">free for trainee instructors</a> while you train, with no 12-month limit, and you choose a plan only after you pass part 3. Check with your training establishment before you use your own system.
   </p>
 
-  <h2>The car for part 3</h2>
+  <TraineeCta
+    heading="Practise on real lessons, with the records to match"
+    text="The best part 3 preparation is teaching. Rate each pupil against the DVSA's 27 skills after every lesson, and keep your diary and payments in one place, free while you train."
+  />
+
+  <h2 id="the-car-for-part-3">The car for part 3</h2>
   <p>
     The car rules are similar to part 2: no warning lights, legal tyres, an extra interior rear-view mirror, a passenger seatbelt and head restraint, 62mph and an mph speedometer, and no soft-top convertibles. For part 3 the car needs three full-size rear seats, L plates on front and rear if your pupil is a learner, and your own car must be taxed, have a current MOT if over 3 years old and be insured for the test. A hire car is allowed only if it has dual controls. See <a href="/become-a-driving-instructor/car-dual-controls-insurance/">car, dual controls and insurance</a>.
   </p>
 
-  <h2>After part 3</h2>
+  <h2 id="after-part-3">After part 3</h2>
   <p>
     Apply for your first ADI certificate within 12 months of passing, or you will have to pass all three tests again. It costs £{FEES.firstCertificate}. For what comes next, including whether to join a school, see <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a>, and for the terms used here, the <a href="/become-a-driving-instructor/glossary/">glossary</a>. A new instructor can run their diary on the <a href="/free-driving-school-software/">free driving school software</a> plan.
   </p>
