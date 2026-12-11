@@ -24,7 +24,7 @@ const rows = [
   { label: 'Pupil app or portal', values: ['Yes (iOS, Android or web)', 'App for PassMeFast course learners; private learners get emails'] },
   { label: 'Card payments', values: ['Yes (Stripe)', 'Yes (Stripe payment links; small per-payment fee)'] },
   { label: 'Invoices and pupil balances', values: [true, 'Yes (digital invoices, payment chasers, outstanding payments)'] },
-  { label: 'Expense tracking', values: [false, 'Yes (money in and money out)'] },
+  { label: 'Expense tracking', values: ['Yes (expenses log with receipt photos)', 'Yes (money in and money out)'] },
   { label: 'Google / Apple Calendar', values: ['One-way feed (subscribe in Google, Apple or Outlook); no two-way sync', 'Yes (sync with iPhone or Google calendar)'] },
   { label: 'Vehicle MOT, tax and insurance tracking', values: [true, 'Not listed'] },
   { label: 'Multi-instructor schools', values: [true, 'Not listed'] },
@@ -92,7 +92,7 @@ const faqs = [
     },
   ]}
   gapsHeading="What DriveSchoolPro doesn't do"
-  gapsBody="DriveSchoolPro doesn't supply work. There's no jobs board or ready-made courses with test dates, so it won't fill your diary the way ADI Network's course jobs can. Recording test bookings and results is coming soon, where ADI Network lets you log a pass or fail today. Our calendar link is a one-way feed (you subscribe to it in Google, Apple or Outlook) with no two-way sync, and we don't track expenses; ADI Network lists calendar sync and expense tracking. If you mainly want paid course work, ADI Network is built for that."
+  gapsBody="DriveSchoolPro doesn't supply work. There's no jobs board or ready-made courses with test dates, so it won't fill your diary the way ADI Network's course jobs can. Recording test bookings and results is coming soon, where ADI Network lets you log a pass or fail today. Our calendar link is a one-way feed (you subscribe to it in Google, Apple or Outlook) with no two-way sync; ADI Network lists calendar sync. If you mainly want paid course work, ADI Network is built for that."
   sources={[
     { label: 'ADI Network', url: 'https://www.adinetwork.co.uk/' },
     { label: 'ADI Network: why join', url: 'https://www.adinetwork.co.uk/why-join-adi' },
@@ -105,5 +105,5 @@ const faqs = [
   ]}
   faqs={faqs}
   faqTitle="DriveSchoolPro vs ADI Network: common questions"
-  updates={[{ date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the ADI Network column was re-checked.' }, { date: '9 November 2026', text: 'checked again, including ADI Network\'s FAQ. We corrected the reminders cell (learners get an email when a lesson is scheduled or changed) and the pupil-app cell, and added its calendar sync, test results, invoices and expense tracking.' }]}
+  updates={[{ date: '11 December 2026', text: 'updated our own column only: DriveSchoolPro now has an expenses log with receipt photos, a mileage log and tax-quarter totals with a file for your accountant. It still does not link to accounting software or file with HMRC. Nothing in the ADI Network column was re-checked.' }, { date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the ADI Network column was re-checked.' }, { date: '9 November 2026', text: 'checked again, including ADI Network\'s FAQ. We corrected the reminders cell (learners get an email when a lesson is scheduled or changed) and the pupil-app cell, and added its calendar sync, test results, invoices and expense tracking.' }]}
 />
