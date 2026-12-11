@@ -15,6 +15,9 @@ export const INBOUND_LINK_GRACE = {
   // the four driving-test blog posts (junctions, parallel parking, bay parking, emergency stop; free now) and
   // /tools/adi-income-tax-calculator/ (free from 10 Dec 2026). The footer link is site-wide: John decides.
   '/tools/pass-card/': '2027-01-10',
+  // /for-trainers/ (9 Dec 2026). The one planned link, from /free-for-trainee-instructors/, is a separate PR that
+  // can't merge before 11 Dec 2026. Remove this entry once two pages link to it.
+  '/for-trainers/': '2027-01-10',
 };
 
 /**
