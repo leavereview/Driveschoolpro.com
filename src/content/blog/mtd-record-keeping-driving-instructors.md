@@ -99,7 +99,9 @@ Your car is usually your largest cost. You have two ways to claim it.
 
 ### Option 1: flat-rate mileage
 
-You record your business miles and claim a set amount per mile. For the 2026 to 2027 tax year GOV.UK gives these rates for cars:
+**Check this first.** GOV.UK says you can't use flat rates for a car designed for commercial use, and gives "dual control driving instructors' cars" as an example. If you teach in a dual-control car, that points you to Option 2, actual costs. Confirm it with your accountant before you choose.
+
+Where flat rates do apply, you record your business miles and claim a set amount per mile. For the 2026 to 2027 tax year GOV.UK gives these rates for cars:
 
 | Business miles in the year | Rate per mile |
 |---|---|

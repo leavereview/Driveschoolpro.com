@@ -80,7 +80,7 @@ You photograph a receipt on your phone and the software attaches it to the expen
 
 ### 5. Mileage tracking, if you claim mileage
 
-If you use the flat-rate mileage method (55p a mile for the first 10,000 business miles in 2026 to 2027, then 25p), you need a reliable mileage log. Some accounting software includes one. If yours doesn't, you'll need a separate app, and you should check how its figures get into your MTD records.
+If you use the flat-rate mileage method (55p a mile for the first 10,000 business miles in 2026 to 2027, then 25p), you need a reliable mileage log. GOV.UK excludes dual-control driving instructors' cars from flat rates, so check with your accountant which method you can use; either way, a record of business and private miles shows the business share of the car. Some accounting software includes one. If yours doesn't, you'll need a separate app, and you should check how its figures get into your MTD records.
 
 ### 6. A phone app
 
