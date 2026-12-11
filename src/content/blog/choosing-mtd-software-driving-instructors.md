@@ -2,6 +2,7 @@
 title: "Choosing MTD Software as a Driving Instructor: A Practical Checklist"
 description: "Pick Making Tax Digital software as an ADI with this 8-point checklist: bank feeds, receipts, mileage, quarterly updates and your tax return."
 date: "2026-10-16"
+updatedDate: "2026-12-11"
 tags: ["business", "guide", "tax"]
 author: "John Powell"
 image: /images/blog/app-payments.jpg
@@ -18,7 +19,7 @@ faqs:
   - question: "Can my accountant use my MTD software?"
     answer: "Usually, yes. Most MTD software lets you give an accountant access, and HMRC lets you authorise an agent to act for you. If you already have an accountant, ask which software they support before you choose, because they may use one product for all their clients."
   - question: "Is DriveSchoolPro MTD software?"
-    answer: "No. DriveSchoolPro is driving school software. It records lessons, invoices and payments, which is the income side of your books, but it does not keep expense records, send quarterly updates or file anything with HMRC. You still need MTD-compatible software or an accountant."
+    answer: "No. DriveSchoolPro is driving school software. It records lessons, invoices and payments, and you can log expenses, receipt photos and mileage in it, but it does not send quarterly updates or file anything with HMRC. You still need MTD-compatible software or an accountant."
 ---
 
 If you're starting Making Tax Digital for Income Tax in April 2027, you need software that HMRC recognises. There are a lot of products on HMRC's list, and HMRC won't tell you which to pick. This guide sets out what a driving instructor should look for and the questions worth asking before you sign up.
@@ -125,7 +126,7 @@ That's the gap driving school software fills, and it's why most instructors run 
 
 ## Where DriveSchoolPro fits
 
-DriveSchoolPro is not MTD software and does not file anything with HMRC. It records each lesson you book, the invoice you send and the payment you receive, by card, cash or bank transfer. That gives you an accurate income figure for each quarter to check against what your accounting software is about to send. It doesn't record expenses or mileage, so you still need MTD-compatible software or an accountant alongside it.
+DriveSchoolPro is not MTD software and does not file anything with HMRC. It records each lesson you book, the invoice you send and the payment you receive, by card, cash or bank transfer. That gives you an accurate income figure for each quarter to check against what your accounting software is about to send. It also records expenses with receipt photos and has a mileage log, but it can't send your updates, so you still need MTD-compatible software or an accountant alongside it.
 
 DriveSchoolPro is free until 31 March 2027. From 1 April 2027 there's a permanent Free plan for one instructor and up to 60 lessons a month, or Solo at £22 a month with no VAT charged. See [pricing](/pricing/).
 

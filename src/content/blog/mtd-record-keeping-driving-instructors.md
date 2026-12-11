@@ -2,7 +2,7 @@
 title: "Making Tax Digital for Driving Instructors: Records You Must Keep"
 description: "Making Tax Digital for driving instructors: the digital records ADIs must keep from April 2027, what counts as income and expenses, and the 5-year rule."
 date: "2026-10-16"
-updatedDate: "2026-11-19"
+updatedDate: "2026-12-11"
 tags: ["business", "guide", "tax"]
 author: "John Powell"
 image: /images/blog/app-payments.jpg
@@ -21,7 +21,7 @@ faqs:
   - question: "Should I claim mileage or actual car costs as a driving instructor?"
     answer: "It depends on your car and how many miles you drive. The flat rate for cars is 55p a mile for the first 10,000 business miles and 25p after that for 2026 to 2027. Once you use flat rates for a vehicle you must stay with them while you use that vehicle for the business, and you can't use them if you've already claimed capital allowances on it. Ask an accountant to run both figures for your car."
   - question: "Does DriveSchoolPro keep my MTD records for me?"
-    answer: "Only the income side, and not in MTD software. DriveSchoolPro records every lesson, invoice and payment, so you have an accurate income record for each period, and you can export it as a CSV (Settings, then Income Export). It does not record expenses or mileage, and it does not send anything to HMRC. You still need MTD-compatible software or an accountant for that."
+    answer: "It records them, but it is not MTD software. DriveSchoolPro records every lesson, invoice and payment, and you can log expenses with receipt photos and keep a mileage log in it. It totals each tax quarter and gives you a CSV for your accountant or accounting software. It does not send anything to HMRC. You still need MTD-compatible software or an accountant for that."
 ---
 
 **Making Tax Digital for driving instructors means keeping a digital record of every lesson payment and business cost, with the amount, date and a category, in software that works with MTD.** For most full-time ADIs that starts on 6 April 2027. It changes how you keep your books more than it changes your tax bill.
@@ -121,7 +121,7 @@ You record every car cost as it happens: finance or lease, fuel, insurance, serv
 
 Instructors drive a lot of miles, but they also have high running costs. Which option comes out ahead depends on your car, your mileage and how you financed it. Ask your accountant to run both before you commit, because the choice is hard to undo.
 
-If you claim mileage, you need a reliable mileage log. Your accounting software may have one, or you can use a separate app. DriveSchoolPro does not track mileage.
+If you claim mileage, you need a reliable mileage log. Your accounting software may have one, or you can use a separate app. DriveSchoolPro has a mileage log that splits business and private miles.
 
 ## Receipts and supporting documents
 
@@ -172,7 +172,7 @@ The dates for those quarterly checks are set out in our [MTD timeline for 2027 a
 
 ## Where DriveSchoolPro fits
 
-DriveSchoolPro records every lesson you book, the invoice you send and the payment you receive, whether by card, cash or bank transfer. That gives you an accurate income record for each period, which is the half of your books that's hardest to rebuild later. From Settings, then Income Export, you can download your income as a CSV for your accountant: one row per payment or refund, with totals by month, for the tax year or dates you choose. It does not record expenses or mileage, it is not MTD software and it does not file anything with HMRC, so you will still need MTD-compatible software or an accountant. If you want expenses and mileage in your instructor app, our comparison of the [best accounting apps for driving instructors](/driving-instructor-accounting-software/#compare-apps) sets out what GoRoadie Pro, MyDriveTime, Total Drive and DriveSchoolPro each list, as checked on 19 November 2026.
+DriveSchoolPro records every lesson you book, the invoice you send and the payment you receive, whether by card, cash or bank transfer. That gives you an accurate income record for each period, which is the half of your books that's hardest to rebuild later. From Settings, then Income Export, you can download your income as a CSV for your accountant: one row per payment or refund, with totals by month, for the tax year or dates you choose. It also records expenses with receipt photos, has a mileage log and totals each tax quarter. It is not MTD software and it does not file anything with HMRC, so you will still need MTD-compatible software or an accountant to send your updates. Our comparison of the [best accounting apps for driving instructors](/driving-instructor-accounting-software/#compare-apps) sets out what GoRoadie Pro, MyDriveTime, Total Drive and DriveSchoolPro each list; the other three were checked on 19 November 2026.
 
 DriveSchoolPro is free until 31 March 2027. From 1 April 2027 there's a permanent Free plan for one instructor and up to 60 lessons a month, or Solo at £22 a month with no VAT charged. See [pricing](/pricing/).
 
