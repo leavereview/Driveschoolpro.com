@@ -615,5 +615,35 @@
     "created": "2026-12-03",
     "firstPublished": "2026-12-10",
     "aiVoiced": false
+  },
+  {
+    "id": "car-006",
+    "type": "carousel",
+    "path": "renders/2026-12-14/make/2026-12-14-4",
+    "url": "https://driveschoolpro.com/social/video/auto/car-006-01.png",
+    "duration": null,
+    "topics": [
+      "MTD"
+    ],
+    "joke": null,
+    "voice": null,
+    "created": "2026-12-10",
+    "firstPublished": "2026-12-17",
+    "aiVoiced": false
+  },
+  {
+    "id": "car-007",
+    "type": "carousel",
+    "path": "renders/2026-12-14/make/2026-12-14-7",
+    "url": "https://driveschoolpro.com/social/video/auto/car-007-01.png",
+    "duration": null,
+    "topics": [
+      "seasonal winter teaching tips"
+    ],
+    "joke": null,
+    "voice": null,
+    "created": "2026-12-10",
+    "firstPublished": "2026-12-20",
+    "aiVoiced": false
   }
 ]
