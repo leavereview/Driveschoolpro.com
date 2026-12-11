@@ -46,6 +46,7 @@ const sources = [
   GOVUK.trainee,
   GOVUK.apply1st,
   GOVUK.standardsCheck,
+  { ...GOVUK.fees, note: 'Includes the Pass Plus starter pack and refill pack fees.' },
   GOVUK.selfEmployed,
   GOVUK.ordit,
   { ...GOVUK.careers, note: 'Gives the same age and licence-length requirements as the register guide. The page does not say where its salary figures come from.' },
@@ -96,7 +97,7 @@ const keyFacts: { value: string; label: string }[] = [
     <li><strong>Get a trainer.</strong> Use a registered trainer to prepare for the three tests.</li>
     <li><strong>Pass ADI part 1.</strong> The theory test: multiple choice plus hazard perception.</li>
     <li><strong>Pass ADI part 2.</strong> The driving ability test.</li>
-    <li><strong>Practise teaching (optional).</strong> After part 2 you can apply for a 6-month trainee licence.</li>
+    <li><strong>Practise teaching (optional).</strong> After part 2 you can apply for a 6-month <a href="/become-a-driving-instructor/trainee-licence/">trainee licence</a>.</li>
     <li><strong>Pass ADI part 3.</strong> The instructional ability test: a lesson with one of your own pupils.</li>
     <li><strong>Register.</strong> Apply for your first ADI certificate, then charge for lessons by joining a driving school or setting up on your own.</li>
   </ol>
@@ -177,14 +178,14 @@ const keyFacts: { value: string; label: string }[] = [
 
   <h2 id="the-trainee-licence">The trainee licence</h2>
   <p>
-    After you pass part 2 you can apply for a trainee driving instructor licence ({gbp(FEES.traineeLicence)}, 6 months). You need at least 40 hours of training from a qualified ADI, at least 10 of them in a car, recorded on form ADI 21T. With it you can charge for lessons to cover costs such as insurance and vehicle costs, while you prepare for part 3. The trade calls it the pink badge. The full rules, including the supervision options and what you can and cannot do, are in the <a href="/become-a-driving-instructor/adi-part-3/">part 3 and trainee licence guide</a>. If you need a diary and pupil records while you train, DriveSchoolPro is <a href="/free-for-trainee-instructors/">free for trainee instructors</a>.
+    After you pass part 2 you can apply for a trainee driving instructor licence ({gbp(FEES.traineeLicence)}, 6 months). You need at least 40 hours of training from a qualified ADI, at least 10 of them in a car, recorded on form ADI 21T. With it you can charge for lessons to cover costs such as insurance and vehicle costs, while you prepare for part 3. The trade calls it the pink badge. The full rules, including the supervision options, the advertising rules and what you can and cannot do, are in our guide to the <a href="/become-a-driving-instructor/trainee-licence/">trainee driving instructor licence</a>. If you need a diary and pupil records while you train, DriveSchoolPro is <a href="/free-for-trainee-instructors/">free for trainee instructors</a>.
   </p>
 
   <h2 id="the-time-limits-that-catch-people-out">The time limits that catch people out</h2>
   <ul>
     <li><strong>2 years:</strong> after you pass part 1 you must pass the other parts within 2 years, or start the whole process again. The register guide words it as: you must have booked part 3 within 2 years of passing part 1. Work out your own dates with the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a>.</li>
     <li><strong>12 months:</strong> after you pass part 3 you must register within 12 months, or pass all three tests again.</li>
-    <li><strong>4 years:</strong> registration lasts 4 years. You renew it for {gbp(FEES.renewal)} with a new DBS check, and you have at least one standards check in that time.</li>
+    <li><strong>4 years:</strong> registration lasts 4 years. You renew it for {gbp(FEES.renewal)} with a new DBS check, and you have at least one <a href="/become-a-driving-instructor/standards-check/">standards check</a> in that time.</li>
   </ul>
 
   <h2 id="how-long">How long does it take to become a driving instructor?</h2>
@@ -228,6 +229,9 @@ const keyFacts: { value: string; label: string }[] = [
   <h2 id="after-you-qualify">After you qualify</h2>
   <p>
     Once registered you can charge for lessons by joining a driving school or setting up your own business. Joining a school (often called a franchise) trades a weekly fee for leads and support; going independent means you find your own pupils and carry your own costs. See <a href="/become-a-driving-instructor/franchise-or-independent/">franchise or independent</a> for the questions to ask. If you work for yourself you will need to <a href={GOVUK.selfEmployed.href} target="_blank" rel="noopener noreferrer">register as self-employed</a>, and the <a href="/tools/adi-income-tax-calculator/">ADI income and tax estimator</a> shows what is left after costs and tax. To compare a franchise with going independent, use the <a href="/tools/driving-instructor-earnings-calculator/">driving instructor earnings calculator</a>, and see <a href="/become-a-driving-instructor/earnings/">how much driving instructors earn</a> for the method behind it.
+  </p>
+  <p>
+    Two things come with being registered. DVSA checks that you still teach to the standard through the <a href="/become-a-driving-instructor/standards-check/">ADI standards check</a>, usually once every 4 years and sooner if your pupils' test results reach 3 of its 4 triggers. And you can add courses for pupils who have passed, such as Pass Plus: see <a href="/become-a-driving-instructor/pass-plus-instructor/">how to become a Pass Plus instructor</a> for the £{FEES.passPlusStarter} registration and how the course works.
   </p>
   <p>
     As an ADI you will also keep a record of pupils, lessons and payments. Our <a href="/blog/starting-driving-school-guide/">guide to starting a driving school</a> covers the business side in full.
