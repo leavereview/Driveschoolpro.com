@@ -38,7 +38,7 @@ const rows = [
   { label: 'Test bookings and results recording (coming soon)', values: ['Coming soon', 'Driving and mock tests added to the diary; results not stated'] },
   { label: 'Vehicle MOT, tax and insurance tracking', values: [true, 'Not listed (vehicles can be assigned to lessons)'] },
   { label: 'Card payments through Stripe', values: [true, true] },
-  { label: 'Expenses and receipt scanning', values: [false, 'Yes (plus mileage and QuickBooks; "Making Tax Digital ready")'] },
+  { label: 'Expenses and receipt scanning', values: ['Expenses with receipt photos and a mileage log; no receipt scanning or QuickBooks link', 'Yes (plus mileage and QuickBooks; "Making Tax Digital ready")'] },
   { label: 'Multi-instructor schools in the same product', values: [true, 'Separate GoRoadie Schools product (demo on request)'] },
   { label: 'Learner marketplace and leads', values: [false, 'Yes (GoRoadie marketplace, pay per pupil)'] },
   { label: 'Permanent free plan', values: ['Yes, from 1 April 2027 (free until then)', 'Free for trainee instructors (PDIs); free trial for ADIs'] },
@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     question: 'Which handles Making Tax Digital?',
-    answer: "GoRoadie Pro says its expense capture is Making Tax Digital ready, and lists mileage tracking and a QuickBooks integration. DriveSchoolPro records lesson income, invoices and payments but doesn't track expenses or file anything with HMRC, so you'd pair it with accounting software. Our guide explains who needs MTD from April 2027.",
+    answer: "GoRoadie Pro says its expense capture is Making Tax Digital ready, and lists mileage tracking and a QuickBooks integration. DriveSchoolPro records lesson income, expenses with receipt photos and mileage, and totals each tax quarter, but it has no QuickBooks link and doesn't file anything with HMRC, so you'd pair it with accounting software or an accountant. Our guide explains who needs MTD from April 2027.",
     links: [{ text: 'Making Tax Digital for driving instructors', url: '/blog/making-tax-digital-driving-instructors/' }],
   },
   {
@@ -138,7 +138,7 @@ const faqs = [
     },
   ]}
   gapsHeading="What DriveSchoolPro doesn't do"
-  gapsBody="DriveSchoolPro has no learner marketplace, so it won't bring you new pupils the way GoRoadie can. We don't track expenses or scan receipts, so you'll need accounting software for that side of your tax return. We don't show pupils' theory test progress. Our calendar link is one-way (you subscribe to it in Google or Apple Calendar, and nothing syncs back), and we can't offer a cancelled slot to other pupils; GoRoadie Pro lists calendar sync and open-slot offers. Lesson reminders go out by email only for now (WhatsApp is coming soon), where GoRoadie Pro also sends texts. Recording test bookings and results is coming soon, where GoRoadie Pro already puts driving and mock tests in the diary. If any of these decides it for you, that's a fair reason to choose GoRoadie Pro."
+  gapsBody="DriveSchoolPro has no learner marketplace, so it won't bring you new pupils the way GoRoadie can. We don't scan receipts (you attach a photo and type the amount), link to QuickBooks or file with HMRC, so you'll still need accounting software or an accountant for your tax return. We don't show pupils' theory test progress. Our calendar link is one-way (you subscribe to it in Google or Apple Calendar, and nothing syncs back), and we can't offer a cancelled slot to other pupils; GoRoadie Pro lists calendar sync and open-slot offers. Lesson reminders go out by email only for now (WhatsApp is coming soon), where GoRoadie Pro also sends texts. Recording test bookings and results is coming soon, where GoRoadie Pro already puts driving and mock tests in the diary. If any of these decides it for you, that's a fair reason to choose GoRoadie Pro."
   sources={[
     { label: 'GoRoadie Pro', url: 'https://goroadie.com/pro' },
     { label: 'GoRoadie Pro help and tutorials', url: 'https://www.goroadie.com/pro/help' },
@@ -154,5 +154,5 @@ const faqs = [
   alternativesKey="goroadie"
   faqs={faqs}
   faqTitle="DriveSchoolPro vs GoRoadie Pro: common questions"
-  updates={[{ date: '19 November 2026', text: 'checked again against GoRoadie\'s Pro page, help guides, schools and instructor pages and app-store listings. No feature cells changed; we added what GoRoadie is, and answers on its cost, platforms and moving pupils.' }, { date: '9 November 2026', text: 'checked again, including GoRoadie\'s help guides and news. We corrected two cells: GoRoadie Pro flags lesson clashes, including with connected calendars, and it lists a Web Dashboard for finances and mileage. We also added its calendar sync, open-slot offers to nearby pupils and test scheduling.' }]}
+  updates={[{ date: '11 December 2026', text: 'updated our own column only: DriveSchoolPro now has an expenses log with receipt photos, a mileage log and tax-quarter totals. It does not scan receipts, link to QuickBooks or file with HMRC. Nothing in the GoRoadie column was re-checked.' }, { date: '19 November 2026', text: 'checked again against GoRoadie\'s Pro page, help guides, schools and instructor pages and app-store listings. No feature cells changed; we added what GoRoadie is, and answers on its cost, platforms and moving pupils.' }, { date: '9 November 2026', text: 'checked again, including GoRoadie\'s help guides and news. We corrected two cells: GoRoadie Pro flags lesson clashes, including with connected calendars, and it lists a Web Dashboard for finances and mileage. We also added its calendar sync, open-slot offers to nearby pupils and test scheduling.' }]}
 />

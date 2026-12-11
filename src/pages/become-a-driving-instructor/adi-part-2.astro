@@ -1,6 +1,7 @@
 ---
 // /become-a-driving-instructor/adi-part-2/ (issue #85).
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
 const faqs = [
@@ -43,6 +44,25 @@ const sources = [
   GOVUK.register,
   GOVUK.stats,
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'what-adi-part-2-is', label: 'What ADI part 2 is' },
+  { id: 'what-happens-during-the-test', label: 'What happens during the test' },
+  { id: 'how-the-test-is-marked', label: 'How the test is marked' },
+  { id: 'common-faults-and-how-to-avoid-them', label: 'Common faults, and how to avoid them' },
+  { id: 'the-car-you-use', label: 'The car you use' },
+  { id: 'how-to-prepare', label: 'How to prepare' },
+  { id: 'if-you-fail', label: 'If you fail' },
+  { id: 'after-you-pass-part-2', label: 'After you pass part 2' },
+];
+const keyFacts: { value: string; label: string }[] = [
+  { value: `£${FEES.part2}`, label: 'per attempt' },
+  { value: '6', label: 'driving faults at most, and no serious or dangerous ones' },
+  { value: '3', label: 'attempts, and a failed eyesight check counts as one' },
+  { value: '55.3%', label: 'of part 2 tests passed in 2025/26' },
+];
+
 ---
 <InstructorGuideLayout
   title="ADI Part 2 Driving Test: Format, Faults, Car Rules"
@@ -53,8 +73,12 @@ const sources = [
   path="/become-a-driving-instructor/adi-part-2/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">What ADI part 2 is</h2>
+  <h2 id="what-adi-part-2-is" class="!mt-0">What ADI part 2 is</h2>
   <p>
     ADI part 2 is the driving ability test, the second of the <a href="/become-a-driving-instructor/">three qualifying tests</a>. You can book it once you have passed <a href="/become-a-driving-instructor/adi-part-1/">ADI part 1</a>. It costs £{FEES.part2} and you get 3 attempts.
   </p>
@@ -65,7 +89,7 @@ const sources = [
     <strong>What to bring:</strong> your UK driving licence and a suitable car. With a paper licence, bring a valid passport as well; with a Northern Ireland licence, bring the photocard and paper counterpart. If you do not bring the right things the test is cancelled and you lose the fee. A replacement licence can take up to 15 days to arrive.
   </p>
 
-  <h2>What happens during the test</h2>
+  <h2 id="what-happens-during-the-test">What happens during the test</h2>
   <p>GOV.UK says the test takes around one hour. It has five parts:</p>
   <div class="table-wrap">
     <table>
@@ -103,7 +127,7 @@ const sources = [
     <li>pull up on the right-hand side of the road, reverse for around 2 car lengths, and rejoin the traffic.</li>
   </ol>
 
-  <h2>How the test is marked</h2>
+  <h2 id="how-the-test-is-marked">How the test is marked</h2>
   <p>GOV.UK describes three kinds of fault:</p>
   <ul>
     <li><strong>Driving fault:</strong> not potentially dangerous, but if you keep making the same fault it could become a serious fault.</li>
@@ -122,7 +146,7 @@ const sources = [
     <li>the examiner stops the test because your driving is a danger to other road users.</li>
   </ul>
 
-  <h2>Common faults, and how to avoid them</h2>
+  <h2 id="common-faults-and-how-to-avoid-them">Common faults, and how to avoid them</h2>
   <p>
     GOV.UK does not publish a ranked list of the faults most often made on ADI part 2, and we have not found official data on it, so we do not quote one. What the rules above do tell you is where marks go:
   </p>
@@ -137,7 +161,7 @@ const sources = [
     The standard you are being held to is set out in DVSA's <a href="https://www.gov.uk/government/publications/national-standard-for-driver-and-rider-training" target="_blank" rel="noopener noreferrer">national standard for driver and rider training</a>, which is worth reading alongside your lessons.
   </p>
 
-  <h2>The car you use</h2>
+  <h2 id="the-car-you-use">The car you use</h2>
   <p>
     You can use your own car, a hire car, or a taxi or private hire vehicle if it meets the rules. GOV.UK's requirements for part 2 include:
   </p>
@@ -158,7 +182,7 @@ const sources = [
     <strong>Manual or automatic:</strong> with a manual licence you can take the test in either; with an automatic licence you must use an automatic.
   </p>
 
-  <h2>How to prepare</h2>
+  <h2 id="how-to-prepare">How to prepare</h2>
   <ol>
     <li><strong>Work through the five parts in order with your trainer.</strong> Eyesight, safety questions, general driving, manoeuvres and independent driving each have their own rules, so rehearse each one, not just "driving".</li>
     <li><strong>Practise the vehicle safety questions until they are automatic.</strong> There are 5 per test, 3 asked before you drive and 2 while driving, and a wrong answer is a driving fault.</li>
@@ -168,10 +192,10 @@ const sources = [
     <li><strong>Book when your trainer agrees you are ready.</strong> You have 3 attempts, and a failed eyesight test counts as one.</li>
   </ol>
   <p>
-    Pace yourself against the 2-year limit from part 1. If you are running short of time, talk to your trainer before booking rather than rushing an attempt.
+    Pace yourself against the 2-year limit from part 1: the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a> shows your dates. If you are running short of time, talk to your trainer before booking rather than rushing an attempt. Our guide to <a href="/become-a-driving-instructor/adi-test-dates/">getting an ADI test date</a> covers book to hold and changing test centre.
   </p>
 
-  <h2>If you fail</h2>
+  <h2 id="if-you-fail">If you fail</h2>
   <p>
     The examiner tells you your faults. You can retake after a first or second fail, but you pay again. You can appeal only if you can prove the examiner did not follow the law (within 6 months in England and Wales, or 21 days in Scotland), and even then the result stands: the most you can get is a refund or a free retest. After a third fail you must retake and pass ADI part 1, and you must wait until 2 years after you originally passed part 1 before retaking it. Because a failed eyesight test counts as an attempt, do not book while your eyesight is in doubt.
   </p>
@@ -179,7 +203,12 @@ const sources = [
     DVSA's published figures put the part 2 pass rate at 55.3% of tests conducted in 2025/26 (7,529 passes from 13,605 tests). That counts tests rather than people, so it includes retakes.
   </p>
 
-  <h2>After you pass part 2</h2>
+  <TraineeCta
+    heading="Get your diary ready before your first pupil"
+    text="After part 2 you can teach on a trainee licence. Set up your diary, pupil progress and payments now, free while you train, so your first paid lesson is not your first day on the system."
+  />
+
+  <h2 id="after-you-pass-part-2">After you pass part 2</h2>
   <p>
     You can book ADI part 3, or apply for a trainee driving instructor licence (£{FEES.traineeLicence}, 6 months) so you can charge for lessons while you prepare. Part 3 is covered in the <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3 guide</a> and the licence in our guide to the <a href="/become-a-driving-instructor/trainee-licence/">trainee driving instructor licence</a>, and the <a href="/become-a-driving-instructor/glossary/">glossary</a> explains the terms. Once you are teaching paid lessons, the <a href="/free-driving-school-software/">free driving school software</a> page shows what DriveSchoolPro covers for a new instructor.
   </p>

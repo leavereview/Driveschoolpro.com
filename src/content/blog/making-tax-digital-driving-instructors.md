@@ -2,11 +2,25 @@
 title: "Making Tax Digital for Driving Instructors: Do You Need It in 2027?"
 description: "Most full-time ADIs pass the £30,000 Making Tax Digital threshold and start on 6 April 2027. Check if you're in, the quarterly deadlines and a checklist."
 date: "2026-10-16"
-updatedDate: "2026-11-02"
+updatedDate: "2026-12-11"
 tags: ["business", "guide", "tax"]
 author: "John Powell"
 image: /images/blog/app-payments.jpg
 imageAlt: "The DriveSchoolPro Money screen showing revenue this month, outstanding and overdue balances, and payment reminders"
+howTo:
+  name: "How driving instructors comply with Making Tax Digital"
+  description: "Five steps for a self-employed ADI to comply with Making Tax Digital for Income Tax from 6 April 2027."
+  steps:
+    - name: "Check your qualifying income"
+      text: "Total your lesson income before expenses for the 2025 to 2026 tax year. If it is over £30,000 you must start on 6 April 2027 (£20,000 from 6 April 2028)."
+    - name: "Choose MTD-compatible software"
+      text: "Pick software from HMRC's list of Making Tax Digital software, use bridging software if you keep a spreadsheet, or agree with an accountant that they will file for you."
+    - name: "Keep digital records"
+      text: "Record the amount, date and category of every lesson payment and business expense in your software, and keep invoices and bank statements."
+    - name: "Send four quarterly updates"
+      text: "Send an update by 7 August, 7 November, 7 February and 7 May, even for a quarter with no income."
+    - name: "File your tax return"
+      text: "Make final adjustments such as car capital allowances and submit your return through the same software by 31 January after the tax year."
 faqs:
   - question: "How can driving instructors comply with Making Tax Digital?"
     answer: "Five steps. Check whether your lesson income before expenses is over the threshold (£30,000 from 6 April 2027, £20,000 from 6 April 2028). Choose software on HMRC's list of Making Tax Digital software, or bridging software if you keep a spreadsheet. Keep digital records of every lesson payment and business expense. Send a quarterly update by 7 August, 7 November, 7 February and 7 May. Then file your tax return through the software by 31 January after the tax year. Driving school software such as DriveSchoolPro keeps the income side accurate, lesson by lesson, but doesn't file anything with HMRC."
@@ -19,12 +33,14 @@ faqs:
   - question: "When are the Making Tax Digital quarterly deadlines?"
     answer: "Quarterly updates are due on 7 August, 7 November, 7 February and 7 May. Each one covers the tax year so far, from 6 April (or 1 April if you use calendar quarters) to the end of the quarter."
   - question: "Will I get a penalty for a late quarterly update?"
-    answer: "Not during the 2026 to 2027 tax year: HMRC says it will not apply penalty points for late quarterly updates in that year. If you start in April 2027, your first updates fall in 2027 to 2028, when points do apply. From then on, each missed deadline earns a point, and four points means a £200 penalty. Late tax returns attract points from the start."
+    answer: "Not in your first tax year under Making Tax Digital: GOV.UK says there are no penalty points for late quarterly updates in that year. If you start in April 2027, your first year is 2027 to 2028. After that, each missed quarterly deadline earns a point, and four points means a £200 penalty. A late tax return earns a point from the start, and you still have to send the updates before you can file your return."
   - question: "Can I keep using a spreadsheet for my driving school accounts?"
     answer: "Only if it is linked to MTD-compatible bridging software that sends your updates to HMRC. A spreadsheet on its own does not meet the rules. Most ADIs find it simpler to use accounting software that is on HMRC's list of MTD software."
   - question: "Does DriveSchoolPro submit Making Tax Digital returns?"
-    answer: "No. DriveSchoolPro is driving school software, not accounting software. It records every lesson, invoice and payment, which is the income side of your books, but it does not file anything with HMRC. You still need MTD-compatible accounting software or an accountant to send your quarterly updates."
+    answer: "No. DriveSchoolPro is driving school software, not accounting software. It records every lesson, invoice and payment, and you can log expenses, receipt photos and mileage in it, but it does not file anything with HMRC. You still need MTD-compatible accounting software or an accountant to send your quarterly updates."
 ---
+
+**How do driving instructors comply with Making Tax Digital?** Check that your lesson income before expenses is over £30,000 (the threshold from 6 April 2027). Choose software from HMRC's MTD list, keep digital records of every payment and expense, send quarterly updates by 7 August, 7 November, 7 February and 7 May, then file your return through the software. DriveSchoolPro records your lesson income, expenses and mileage, but it doesn't file anything with HMRC.
 
 If you teach more than about 19 paid hours a week, you will probably have to use **Making Tax Digital for Income Tax from 6 April 2027**. That is the date the threshold drops to £30,000, and HMRC measures it on your lesson income before expenses, not your profit. Most full-time ADIs are over it.
 
@@ -107,7 +123,9 @@ After the fourth update you make any adjustments, such as capital allowances on 
 
 ### Penalties
 
-HMRC will not give penalty points for late quarterly updates during the 2026 to 2027 tax year. That relief covers people who started in April 2026, so if you start in April 2027 points apply from your first update. From 2027 to 2028, each missed deadline earns a point, and four points means a £200 penalty. A late tax return attracts points from day one.
+HMRC does not give penalty points for late quarterly updates in your first tax year under Making Tax Digital. If you start in April 2027, that is the 2027 to 2028 tax year. After your first year, each missed quarterly deadline earns a point, and four points means a £200 penalty. A late tax return earns a point from the start, and you still have to send all four updates before you can file your return.
+
+Source: [GOV.UK, penalties for Making Tax Digital for Income Tax](https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax), updated 19 November 2026.
 
 ## A checklist for April 2027
 
@@ -125,7 +143,7 @@ Work through this between now and spring:
 
 Accounting software handles the expenses, the car, the bank feed and the submission to HMRC. What it can't see is which pupil paid for which lesson, who still owes you money and how much you took in each quarter. That is the job of driving school software.
 
-DriveSchoolPro records every booked lesson, the invoice you send and the payment you receive, whether by card, cash or bank transfer. That gives you an accurate income figure for each period without rebuilding it from your diary. It is not MTD software and does not file anything with HMRC, so you will still need accounting software or an accountant for the submission.
+DriveSchoolPro records every booked lesson, the invoice you send and the payment you receive, whether by card, cash or bank transfer. That gives you an accurate income figure for each period without rebuilding it from your diary. You can also log expenses with a receipt photo and keep a mileage log, and it totals each tax quarter for you to check. It is not MTD software and does not file anything with HMRC, so you will still need accounting software or an accountant for the submission.
 
 DriveSchoolPro is free until 31 March 2027. From 1 April 2027 there's a permanent Free plan for one instructor and up to 60 lessons a month, or Solo at £22 a month with no VAT charged. See [pricing](/pricing/) for details.
 

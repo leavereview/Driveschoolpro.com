@@ -1,0 +1,275 @@
+---
+// /tools/pass-card/ — issue #86.
+// Client-side only: names, centre, faults and the logo are drawn on a <canvas> in the browser and never sent,
+// saved or put in the URL. No <form> element on purpose. Only an anonymous "downloaded" event goes to GA4
+// (card size only, never any typed text).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { OFFER } from '../../config/offer';
+
+const updated = '2026-11-30';
+
+const faqs = [
+  {
+    question: 'Is this the official DVSA pass certificate?',
+    answer: 'No. It is a celebration card for sharing on social media. The official pass certificate is issued by the DVSA, and the card says so on the image.',
+  },
+  {
+    question: 'Is my pupil\'s name stored or sent anywhere?',
+    answer: 'No. The card is drawn in your browser. The name, test centre, faults and logo never leave your device and are not saved. We only count how many cards are downloaded.',
+  },
+  {
+    question: 'Which sizes can I download?',
+    answer: 'A square 1080 by 1080 PNG for Facebook and Instagram posts, and a 1080 by 1920 PNG for stories and reels covers.',
+  },
+  {
+    question: 'Do I need pupil permission to post a pass?',
+    answer: 'Ask the pupil (and a parent if they are under 18) before you post their name and test centre. Leave the faults box empty if they would rather not share them.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Driving test pass card maker',
+  url: 'https://driveschoolpro.com/tools/pass-card/',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+  publisher: { '@id': 'https://driveschoolpro.com/#organization' },
+};
+
+const inputCls = 'w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-brand-red focus:ring-1 focus:ring-brand-red';
+const labelCls = 'block text-sm font-medium text-gray-800 mb-1';
+const hintCls = 'block text-xs text-gray-500 mt-1';
+---
+
+<BaseLayout
+  title="Free Driving Test Pass Card Maker for Instructors | DriveSchoolPro"
+  description="Make a shareable driving test pass card in seconds: pupil name, test centre, date and your logo. Free, no login, downloads for Facebook and Instagram."
+  modifiedDate={updated}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+
+  <div class="bg-gray-100 py-3">
+    <div class="container-custom">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pass card maker' }]} />
+    </div>
+  </div>
+
+  <section class="section bg-white">
+    <div class="container-custom">
+      <div class="max-w-3xl mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Driving test pass card maker</h1>
+        <p class="text-lg text-gray-600 mb-3">
+          Make a pass card to post on Facebook or Instagram. Add the pupil's first name, test centre and date, then download a square
+          post or a story-size image. Free, no login, and nothing you type leaves your device.
+        </p>
+        <p class="text-sm text-gray-500">
+          This is a celebration card, not the official DVSA pass certificate.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="space-y-4">
+          <div>
+            <label class={labelCls} for="pc-name">Pupil first name</label>
+            <input id="pc-name" type="text" maxlength="30" value="Sam" autocomplete="off" class={inputCls} />
+          </div>
+          <div>
+            <label class={labelCls} for="pc-centre">Test centre</label>
+            <input id="pc-centre" type="text" maxlength="40" value="Manchester (Cheetham Hill)" autocomplete="off" class={inputCls} />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class={labelCls} for="pc-date">Test date</label>
+              <input id="pc-date" type="date" class={inputCls} />
+            </div>
+            <div>
+              <label class={labelCls} for="pc-faults">Driving faults <span class="text-gray-400">(optional)</span></label>
+              <input id="pc-faults" type="number" min="0" max="15" inputmode="numeric" value="3" class={inputCls} />
+              <span class={hintCls}>Leave empty to hide.</span>
+            </div>
+          </div>
+          <div>
+            <label class={labelCls} for="pc-by">Instructor or school name</label>
+            <input id="pc-by" type="text" maxlength="40" value="Alex Smith Driving School" autocomplete="off" class={inputCls} />
+          </div>
+          <div>
+            <label class={labelCls} for="pc-logo">Your logo <span class="text-gray-400">(optional)</span></label>
+            <input id="pc-logo" type="file" accept="image/png,image/jpeg,image/webp" class="block w-full text-sm text-gray-700" />
+            <span class={hintCls}>Stays in your browser. Not uploaded.</span>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="pc-dl-square" class="btn-primary">Download square (1080×1080)</button>
+            <button type="button" id="pc-dl-story" class="btn-outline">Download story (1080×1920)</button>
+          </div>
+        </div>
+
+        <div>
+          <canvas id="pc-canvas" width="1080" height="1080" role="img"
+            aria-label="Preview of the pass card" class="w-full max-w-md mx-auto rounded-xl border border-gray-200 shadow-sm"></canvas>
+          <div class="flex justify-center gap-2 mt-3 text-sm">
+            <button type="button" id="pc-view-square" class="px-3 py-1 rounded-full bg-brand-navy text-white">Square</button>
+            <button type="button" id="pc-view-story" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700">Story</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Passes, posted properly</h2>
+        <p class="text-gray-700 mb-4">
+          Ask the pupil (and a parent if they are under 18) before you post a name and test centre. Pass posts work best with a short
+          line about what they did well. Want to see how pupils get test-ready? Read the
+          <a href="/dvsa-27-driving-skills/" class="text-brand-red hover:underline">DVSA 27 driving skills guide</a>, or try our
+          <a href="/tools/adi-income-tax-calculator/" class="text-brand-red hover:underline">ADI income and tax estimator</a>.
+        </p>
+        <div class="bg-white rounded-xl border border-gray-100 p-6">
+          <p class="text-gray-700 mb-4">{OFFER.long}. See <a href="/pricing/" class="text-brand-red hover:underline">pricing</a> for the plans that follow.</p>
+          <a href={OFFER.ctaPrimary.href} class="btn-primary">{OFFER.ctaPrimary.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-6">Frequently asked questions</h2>
+        <div class="space-y-4">
+          {faqs.map((f) => (
+            <details class="bg-gray-50 rounded-lg p-4">
+              <summary class="font-semibold text-brand-navy cursor-pointer">{f.question}</summary>
+              <p class="text-gray-700 mt-2">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const canvas = $<HTMLCanvasElement>('pc-canvas');
+  const ctx = canvas.getContext('2d')!;
+  let story = false;
+  let logo: HTMLImageElement | null = null;
+
+  const NAVY = '#1A1A2E';
+  const RED = '#E94560';
+  const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+
+  const dateInput = $<HTMLInputElement>('pc-date');
+  dateInput.value = new Date().toISOString().slice(0, 10);
+
+  function renderTo(g: CanvasRenderingContext2D, W: number, H: number, tall: boolean) {
+    const name = $<HTMLInputElement>('pc-name').value.trim() || 'Your pupil';
+    const centre = $<HTMLInputElement>('pc-centre').value.trim();
+    const by = $<HTMLInputElement>('pc-by').value.trim();
+    const faultsRaw = $<HTMLInputElement>('pc-faults').value.trim();
+    const dv = dateInput.value;
+    const dateText = dv ? new Date(dv + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+    const cx = W / 2;
+    const grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, NAVY); grad.addColorStop(1, '#2b2b4a');
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    g.fillStyle = RED; g.fillRect(0, 0, W, 18); g.fillRect(0, H - 18, W, 18);
+
+    // confetti dots (fixed pattern so the preview does not flicker)
+    const cols = [RED, '#FFE7EC', '#ffffff', '#f5b942'];
+    for (let i = 0; i < 46; i++) {
+      const x = (i * 211 + 97) % W, y = (i * 389 + 53) % (tall ? 560 + 200 : 330) + 40;
+      g.fillStyle = cols[i % 4]; g.globalAlpha = 0.85;
+      g.fillRect(x, y + (tall ? 80 : 0), 14 + (i % 3) * 6, 14);
+    }
+    g.globalAlpha = 1;
+
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const t = (text: string, y: number, size: number, weight: string, color: string, maxW = 920) => {
+      g.fillStyle = color;
+      let s = size; g.font = `${weight} ${s}px ${FONT}`;
+      while (g.measureText(text).width > maxW && s > 28) { s -= 2; g.font = `${weight} ${s}px ${FONT}`; }
+      g.fillText(text, cx, y);
+    };
+
+    // logo
+    let top = 150 + (tall ? 250 : 0);
+    if (logo) {
+      const maxH = 130, maxWl = 360;
+      const r = Math.min(maxWl / logo.width, maxH / logo.height, 1 * 4);
+      const w = logo.width * r, h = logo.height * r;
+      g.fillStyle = '#fff';
+      const pad = 16;
+      g.beginPath(); g.roundRect(cx - w / 2 - pad, top - 20 - pad, w + pad * 2, h + pad * 2, 20); g.fill();
+      g.drawImage(logo, cx - w / 2, top - 20, w, h);
+    }
+
+    t('I PASSED!', 440 + (tall ? 230 : 0), 150, '800', '#ffffff');
+    t(name, 590 + (tall ? 230 : 0), 110, '700', RED, 900);
+    t('passed their driving test', 665 + (tall ? 230 : 0), 48, '500', '#ffffff');
+    let y = 745 + (tall ? 230 : 0);
+    if (centre) { t(centre, y, 48, '600', '#FFE7EC'); y += 64; }
+    if (dateText) { t(dateText, y, 44, '500', '#FFE7EC'); y += 64; }
+    if (faultsRaw !== '' && Number(faultsRaw) >= 0) {
+      const n = Math.floor(Number(faultsRaw));
+      t(`${n} driving fault${n === 1 ? '' : 's'}`, y, 44, '700', '#ffffff');
+    }
+    if (by) t(`Taught by ${by}`, H - (tall ? 330 : 190), 44, '600', '#ffffff');
+    t('Celebration card, not the official DVSA pass certificate', H - (tall ? 240 : 125), 26, '400', '#c9c9d6');
+    t('Made with DriveSchoolPro', H - (tall ? 190 : 80), 30, '600', RED);
+  }
+
+  function preview() {
+    canvas.width = 1080; canvas.height = story ? 1920 : 1080;
+    renderTo(ctx, 1080, canvas.height, story);
+    $('pc-view-square').className = 'px-3 py-1 rounded-full ' + (story ? 'bg-gray-100 text-gray-700' : 'bg-brand-navy text-white');
+    $('pc-view-story').className = 'px-3 py-1 rounded-full ' + (story ? 'bg-brand-navy text-white' : 'bg-gray-100 text-gray-700');
+  }
+
+  function download(tall: boolean) {
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = tall ? 1920 : 1080;
+    renderTo(c.getContext('2d')!, 1080, c.height, tall);
+    c.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `pass-card-${tall ? 'story' : 'square'}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      if (typeof w.gtag === 'function') {
+        w.gtag('event', 'pass_card_downloaded', { card_size: tall ? 'story' : 'square', has_logo: logo !== null });
+      }
+    }, 'image/png');
+  }
+
+  ['pc-name', 'pc-centre', 'pc-date', 'pc-faults', 'pc-by'].forEach((id) => $(id).addEventListener('input', preview));
+  $('pc-logo').addEventListener('change', (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) { logo = null; preview(); return; }
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => { logo = img; preview(); };
+    img.onerror = () => { logo = null; preview(); };
+    img.src = url;
+  });
+  $('pc-view-square').addEventListener('click', () => { story = false; preview(); });
+  $('pc-view-story').addEventListener('click', () => { story = true; preview(); });
+  $('pc-dl-square').addEventListener('click', () => download(false));
+  $('pc-dl-story').addEventListener('click', () => download(true));
+  preview();
+</script>

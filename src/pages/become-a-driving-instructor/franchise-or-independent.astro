@@ -3,6 +3,7 @@
 // No franchise prices are quoted: GOV.UK publishes none and fees differ by company and change. The page gives
 // the questions to ask and the maths to run instead. Trainee-licence rules are from GOV.UK (12 Nov 2026).
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
 import { GOVUK } from '../../data/instructor-guide';
 
 const faqs = [
@@ -39,6 +40,21 @@ const sources = [
   { label: 'Expenses if you are self-employed (GOV.UK)', href: 'https://www.gov.uk/expenses-if-youre-self-employed' },
   GOVUK.register,
 ];
+
+// Rich guide design (10 Dec 2026).
+const toc = [
+  { id: 'the-two-models-in-plain-terms', label: 'The two models in plain terms' },
+  { id: 'the-trainee-licence-changes-the-choice', label: 'The trainee licence changes the choice' },
+  { id: 'how-to-compare-them-properly', label: 'How to compare them properly' },
+  { id: 'side-by-side', label: 'Side by side' },
+  { id: 'what-to-ask-a-franchise-before-you-sign', label: 'What to ask a franchise before you sign' },
+  { id: 'questions-to-ask-yourself-if-you-go-independent', label: 'Questions to ask yourself if you go independent' },
+  { id: 'a-decision-rule', label: 'A decision rule' },
+  { id: 'you-can-change-your-mind', label: 'You can change your mind' },
+];
+const keyFacts: { value: string; label: string }[] = [
+];
+
 ---
 <InstructorGuideLayout
   title="Driving Instructor Franchise or Independent? What to Ask"
@@ -49,8 +65,12 @@ const sources = [
   path="/become-a-driving-instructor/franchise-or-independent/"
   faqs={faqs}
   sources={sources}
+  design="rich"
+  eyebrow="Become a driving instructor"
+  keyFacts={keyFacts}
+  toc={toc}
 >
-  <h2 class="!mt-0">The two models in plain terms</h2>
+  <h2 id="the-two-models-in-plain-terms" class="!mt-0">The two models in plain terms</h2>
   <p>
     <strong>A franchise or driving school</strong> lets you teach under its brand, usually for a regular fee. What you get differs by company: some supply pupils, some a car, some training or admin support, some only a name. <strong>Independent</strong> means you run your own business: you find the pupils, set your prices and cover every cost yourself.
   </p>
@@ -58,7 +78,7 @@ const sources = [
     Neither is a legal requirement. Once you have <a href="/become-a-driving-instructor/adi-part-3/">passed part 3</a> and registered for your first ADI certificate, GOV.UK says you can charge for lessons either by joining a driving school or by setting up your own business.
   </p>
 
-  <h2>The trainee licence changes the choice</h2>
+  <h2 id="the-trainee-licence-changes-the-choice">The trainee licence changes the choice</h2>
   <p>
     If you plan to use a trainee licence, the decision is partly made for you. GOV.UK's rules say:
   </p>
@@ -72,7 +92,7 @@ const sources = [
     So a trainee usually works through a school or a sponsoring ADI, even if the plan is to go independent after qualifying. That is a good moment to ask a school what happens to your pupils when you leave. The licence details are in our guide to the <a href="/become-a-driving-instructor/trainee-licence/">trainee driving instructor licence</a>.
   </p>
 
-  <h2>How to compare them properly</h2>
+  <h2 id="how-to-compare-them-properly">How to compare them properly</h2>
   <p>
     Do not compare the franchise fee with nothing. Compare <strong>profit</strong> under each model. For each option, work out:
   </p>
@@ -86,7 +106,7 @@ const sources = [
     The <a href="/tools/adi-income-tax-calculator/">ADI income and tax estimator</a> has a franchise fee field with a switch for "every week" or "only weeks I work", so you can model a fixed fee against a quieter diary. The <a href="/tools/driving-instructor-earnings-calculator/">driving instructor earnings calculator</a> puts the two models side by side. See also the <a href="/become-a-driving-instructor/earnings/">earnings guide</a>.
   </p>
 
-  <h2>Side by side</h2>
+  <h2 id="side-by-side">Side by side</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Question</th><th>Franchise or school</th><th>Independent</th></tr></thead>
@@ -105,7 +125,7 @@ const sources = [
     The columns say "may" and "check" on purpose: franchises differ a great deal, and we do not generalise about named companies. Read each contract.
   </p>
 
-  <h2>What to ask a franchise before you sign</h2>
+  <h2 id="what-to-ask-a-franchise-before-you-sign">What to ask a franchise before you sign</h2>
   <ul>
     <li>What is the <strong>total cost per week or month</strong>, in writing, and what exactly does it include?</li>
     <li>Is the fee due in weeks I am ill, on holiday, or without a pupil?</li>
@@ -123,7 +143,7 @@ const sources = [
     Be wary of any answer that is not in writing, and of income claims you cannot check. Ask existing instructors in your area what the arrangement is really like, and ask them what they would do differently.
   </p>
 
-  <h2>Questions to ask yourself if you go independent</h2>
+  <h2 id="questions-to-ask-yourself-if-you-go-independent">Questions to ask yourself if you go independent</h2>
   <ul>
     <li>Can I fill enough hours to cover the costs of the car and insurance without a supplier of pupils?</li>
     <li>Do I have the time and appetite for marketing, answering enquiries and chasing payments?</li>
@@ -131,7 +151,7 @@ const sources = [
     <li>How will I keep a diary, take payments and track pupil progress? A simple tool is enough at first: the <a href="/free-driving-school-software/">free plan</a> is designed for a new instructor with a small diary.</li>
   </ul>
 
-  <h2>A decision rule</h2>
+  <h2 id="a-decision-rule">A decision rule</h2>
   <p>
     If you cannot yet fill a diary on your own and a school can credibly bring you pupils, a fee may buy you time. If you have a local network, enough savings to cover a slow start and the confidence to market yourself, independence keeps more of each lesson. Test both against the same inputs, and make sure the fee is still affordable in your quietest realistic month, because a fixed fee does not shrink when your diary does.
   </p>
@@ -139,7 +159,12 @@ const sources = [
     Whichever you pick, get it in writing, keep a copy of the contract, and keep your own records of lessons and payments so your numbers do not depend on the other party.
   </p>
 
-  <h2>You can change your mind</h2>
+  <TraineeCta
+    heading="Keep your own records, whichever you choose"
+    text="Your numbers should not depend on the other party. A diary, pupil progress and payment records of your own, free while you train, and still yours when you qualify."
+  />
+
+  <h2 id="you-can-change-your-mind">You can change your mind</h2>
   <p>
     Instructors can move between the two models. Going independent after a franchise is mostly about whether your pupils come with you, which depends on your contract. Going from independent to a franchise is mostly about the fee being worth the pupils it brings. Our longer <a href="/blog/driving-school-franchise-guide/">driving school franchise guide</a> covers both moves, and the <a href="/blog/starting-driving-school-guide/">starting a driving school guide</a> covers the business setup.
   </p>

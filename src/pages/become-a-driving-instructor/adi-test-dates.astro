@@ -1,0 +1,167 @@
+---
+// /become-a-driving-instructor/adi-test-dates/ (3 Dec 2026): getting an ADI part 2 or part 3 test date.
+// Written from the most common trainee question in UK instructor Facebook groups (Nov 2026 export, about 50 posts on
+// waits, "on hold", cancellations and the Monday 6am queue). Facts checked on 3 December 2026 against GOV.UK's ADI part
+// 2 and part 3 guides, the book, change and cancel driving test pages, the car test release dates guidance (updated
+// 30 Nov 2026), DVSA's Despatch blog of 15 Sep 2026 and DVSA tables DRT521A, DRT521C and INS0101 (updated 3 Dec 2026).
+// Uses the opt-in "rich" guide design.
+import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
+import Callout from '../../components/guide/Callout.astro';
+import TraineeCta from '../../components/guide/TraineeCta.astro';
+import Steps from '../../components/guide/Steps.astro';
+import { FEES, GOVUK } from '../../data/instructor-guide';
+
+const CHECKED = '2026-12-03';
+const CHECKED_LABEL = '3 December 2026';
+
+const toc = [
+  { id: 'why-waits', label: 'Why dates are hard to get' },
+  { id: 'how-to-book', label: 'How booking works' },
+  { id: 'monday-6am', label: 'The Monday 6am myth' },
+  { id: 'earlier-date', label: 'Getting an earlier date' },
+  { id: 'change-cancel', label: 'Changing or cancelling' },
+  { id: 'after-fail', label: 'Rebooking after a fail' },
+  { id: 'use-the-wait', label: 'Using the wait' },
+];
+
+const faqs = [
+  {
+    question: 'How long is the wait for an ADI part 2 test?',
+    answer: 'DVSA does not publish a waiting time for ADI tests. Its September 2026 blog acknowledged that some part 2 and part 3 tests take longer to book than they should. Trainees in instructor groups report waits of several months, varying a lot by area.',
+  },
+  {
+    question: 'Are ADI tests released at 6am on Mondays?',
+    answer: 'GOV.UK\'s page about the 6am Monday release of test dates, 24 weeks ahead, is about car driving tests and does not mention ADI tests. We found no official statement of when ADI part 2 and part 3 dates are released, so do not plan around the Monday queue.',
+  },
+  {
+    question: 'What does "on hold" mean for an ADI test?',
+    answer: 'DVSA\'s book to hold service lets you nominate a preferred test date and test centre when no suitable date is available, if you are waiting to take part 2 or part 3. Trainees call this being "on hold".',
+  },
+  {
+    question: 'Can I take ADI part 2 at a different test centre?',
+    answer: 'Yes. When you change your appointment GOV.UK lets you change which test centre you take it at. Many trainees travel to get an earlier part 2. For part 3, think harder: you need your pupil with you, and it helps to know the roads.',
+  },
+  {
+    question: 'How soon can I rebook after failing ADI part 2 or part 3?',
+    answer: 'GOV.UK sets no minimum wait after a part 2 or part 3 fail. You pay again for each attempt. The 3 working day minimum wait applies to part 1. If you hold a trainee licence on option 2, you must do 5 hours of extra training before another part 3 attempt.',
+  },
+  {
+    question: 'How much notice do I need to give to change an ADI test without losing the fee?',
+    answer: 'GOV.UK\'s change and cancel pages ask for 3 full working days\' notice for tests other than car tests, with Monday to Saturday counting as working days. They do not name ADI tests, so confirm when you change. You may get a refund at shorter notice for illness, injury or bereavement.',
+  },
+];
+
+const sources = [
+  { label: 'Book your driving test (GOV.UK)', href: 'https://www.gov.uk/book-driving-test', note: 'The same service books ADI part 2 and part 3 tests.' },
+  GOVUK.part2,
+  GOVUK.part3,
+  { ...GOVUK.despatchAdiServices, note: 'Book to hold, and the 2-year rule in DVSA\'s words.' },
+  { label: 'Driving test appointments: release dates and finding earlier tests (GOV.UK)', href: 'https://www.gov.uk/guidance/driving-test-appointments-release-dates-and-finding-earlier-tests', note: 'About car tests: the 6am Monday release, 24 weeks ahead. Updated 30 November 2026.' },
+  { label: 'Change your driving test appointment (GOV.UK)', href: 'https://www.gov.uk/change-driving-test' },
+  { label: 'Cancel your driving test (GOV.UK)', href: 'https://www.gov.uk/cancel-driving-test' },
+  { label: 'ADI part 1: pass mark and test result (GOV.UK)', href: 'https://www.gov.uk/adi-part-1-test/pass-mark-and-result', note: 'The 3 working day wait after a part 1 fail.' },
+  { ...GOVUK.stats, note: 'Tables DRT521A and DRT521C: 13,605 part 2 and 13,606 part 3 tests in 2025/26. Updated 3 December 2026.' },
+  { label: 'Driving instructor statistics, table INS0101 (GOV.UK)', href: 'https://www.gov.uk/government/statistical-data-sets/driving-instructor-statistics-ins', note: '20,425 first applications and 13,068 trainee licences issued in 2025/26.' },
+];
+---
+<InstructorGuideLayout
+  title="ADI Part 2 and Part 3 Test Dates: How to Get One"
+  description="How to get an ADI part 2 or part 3 test date: book to hold, why the Monday 6am release is for car tests, changing centre and rebooking after a fail."
+  h1="How to get an ADI part 2 or part 3 test date"
+  lead="Waiting for a test date is the most common complaint in every instructor training group. This guide sets out what DVSA actually says about booking ADI part 2 and part 3, which tips do not apply to ADI tests, and how to protect your 2-year deadline while you wait."
+  crumb="Getting a test date"
+  path="/become-a-driving-instructor/adi-test-dates/"
+  faqs={faqs}
+  sources={sources}
+  checked={CHECKED}
+  checkedLabel={CHECKED_LABEL}
+  design="rich"
+  eyebrow="Trainee guide"
+  toc={toc}
+  keyFacts={[
+    { value: '20,425', label: 'first applications to become an instructor in 2025/26' },
+    { value: '13,605', label: 'ADI part 2 tests taken in 2025/26' },
+    { value: '13,606', label: 'ADI part 3 tests taken in 2025/26' },
+    { value: '+152%', label: 'rise in applications since 2018/19' },
+  ]}
+>
+  <h2 id="why-waits" class="!mt-0">Why ADI test dates are hard to get</h2>
+  <p>
+    Demand has grown faster than the examiners who conduct instructor tests. DVSA says applications to become a driving instructor have risen by 152% since 2018/19. In 2025/26 it received 20,425 first applications and issued 13,068 trainee licences, and ADI part 3 tests rose from 7,887 in 2022/23 to 13,606 in 2025/26.
+  </p>
+  <p>
+    In September 2026 DVSA wrote about "a Part 2 or Part 3 test that's taken longer to book than it should". DVSA does not publish a waiting time for ADI tests, so any figure you see in a group is one trainee's experience in one area. Trainees we read reported waits from a few weeks, for those willing to travel, to many months.
+  </p>
+  <Callout type="warning" title="The wait counts against your 2 years">
+    <p>Within 2 years of passing part 1 you must pass part 2 and book part 3. Time spent waiting for a date is not added back. Check your own dates with the <a href="/become-a-driving-instructor/2-year-rule/">ADI 2-year rule calculator</a>.</p>
+  </Callout>
+
+  <h2 id="how-to-book">How booking works</h2>
+  <Steps steps={[
+    { title: 'Pass the test before', body: 'You can book part 2 once you have passed part 1, and part 3 once you have passed part 2.' },
+    { title: 'Book on GOV.UK', body: `ADI part 2 and part 3 are booked through the same GOV.UK service as car driving tests. Each test costs £${FEES.part2} and you pay for every attempt. Driving schools can also book through DVSA's business booking service.` },
+    { title: 'If there is no suitable date, book to hold', body: 'DVSA\'s book to hold service lets you nominate a preferred test date and test centre location. Trainees call this being "on hold". Keep the confirmation email.' },
+    { title: 'Watch for an offer, then prepare', body: 'When a date comes through, check it against your trainee licence end date and your 2-year deadline before you accept or change it.' },
+  ]} />
+
+  <h2 id="monday-6am">The Monday 6am myth</h2>
+  <p>
+    The most repeated tip in the groups is to join the online queue at 6am on a Monday. One trainee wrote of doing it every week for nearly 5 months, joining a queue of over 22,000 people and finding no dates.
+  </p>
+  <p>
+    GOV.UK's guidance on the 6am Monday release, which puts a new week of appointments online 24 weeks ahead, is about car driving tests. It does not mention ADI tests, and the 10.3-week median wait it quotes is for learner drivers. We found no official statement of when ADI part 2 and part 3 dates are released, or how far ahead. So the Monday queue is mostly learners chasing car tests, and there is no evidence it helps an ADI candidate.
+  </p>
+  <Callout type="ask" title='"Someone at work failed their driving test and rebooked in two weeks. Why is my part 2 so slow?"'>
+    <p>Because they are different queues. Learner car tests are released on a published weekly cycle. DVSA has not published an equivalent cycle for ADI part 2 and part 3, and its own blog accepts that some of those tests take longer to book than they should.</p>
+  </Callout>
+
+  <h2 id="earlier-date">Getting an earlier date</h2>
+  <ul>
+    <li><strong>Widen your test centres.</strong> GOV.UK lets you change which test centre you take your test at when you change the appointment. Trainees who got part 2 quickly usually travelled, some more than 100 miles.</li>
+    <li><strong>For part 3, think before you travel.</strong> You need your own pupil in the car, and knowing the roads helps you choose a practice area that suits the goal. A distant centre can cost you more than the wait.</li>
+    <li><strong>Check for cancellations.</strong> Trainees report finding cancellations by checking several times a day. GOV.UK's own service is free to check, so think twice before paying a third-party app.</li>
+    <li><strong>Ask your trainer or school.</strong> Driving schools can manage tests through DVSA's business booking service, and an experienced trainer will know how dates have been coming through locally.</li>
+    <li><strong>Write to DVSA if your deadline is at risk.</strong> One trainee who raised it with their MP got a long reply but no earlier date. A clear email to DVSA, with your part 1 pass date and booking reference, gives you a record.</li>
+  </ul>
+
+  <h2 id="change-cancel">Changing or cancelling</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Situation</th><th>What GOV.UK says</th></tr></thead>
+      <tbody>
+        <tr><td>Changing the date or centre</td><td>Allowed online. Tests other than car tests can be changed up to 6 times.</td></tr>
+        <tr><td>Notice to keep your fee</td><td>3 full working days for tests other than car tests. Monday to Saturday count; Sundays and public holidays do not.</td></tr>
+        <tr><td>Short-notice refund</td><td>Possible for illness or injury that means you cannot take the test, bereavement and similar reasons.</td></tr>
+        <tr><td>DVSA cancels</td><td>You are sent a new date, and can claim out-of-pocket expenses if DVSA cancels at short notice. Not for bad weather.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-gray-500">GOV.UK's change and cancel pages separate car tests from "other" tests but do not name ADI tests, so confirm the rule on the page when you make a change.</p>
+
+  <h2 id="after-fail">Rebooking after a fail</h2>
+  <ul>
+    <li><strong>No minimum wait.</strong> GOV.UK sets no waiting period after a part 2 or part 3 fail. The 3 working day rule applies to part 1.</li>
+    <li><strong>3 attempts at each.</strong> A failed eyesight check counts as one of your 3 part 2 attempts. After a third part 2 or part 3 fail you start again from part 1.</li>
+    <li><strong>Option 2 trainees:</strong> 5 hours of extra training before the next part 3 attempt.</li>
+    <li><strong>Book the next part 3 within your 2 years.</strong> A part 3 booked in time can take place after the deadline. If your last attempt was part 3, see <a href="/become-a-driving-instructor/failed-adi-part-3/">failed ADI part 3: what to do next</a>.</li>
+  </ul>
+
+  <h2 id="use-the-wait">Using the wait</h2>
+  <p>A long wait is frustrating, but it is also preparation time that many trainees say they wish they had used better.</p>
+  <h3>Waiting for part 2</h3>
+  <ul>
+    <li>Book a few hours with a trainer to check your driving against the part 2 marking, not just to learn a route. The trainers in the groups are consistent on this: drive at your normal, high standard rather than like a learner.</li>
+    <li>Start your 40 hours of instructional training if you plan to apply for a <a href="/become-a-driving-instructor/trainee-licence/">trainee licence</a>. They must be within the 6 months before you apply.</li>
+  </ul>
+  <h3>Waiting for part 3</h3>
+  <ul>
+    <li>Teach as many real lessons as you can. A trainee licence lets you charge for them while you wait.</li>
+    <li>Sit in on an ADI's lessons. Several qualified instructors in the groups offer this to trainees for free.</li>
+    <li>Score practice lessons with the <a href="/tools/part-3-standards-check-self-assessment/">Part 3 self-assessment</a>, and read the <a href="/become-a-driving-instructor/adi-part-3/">ADI part 3 guide</a> for what the examiner marks.</li>
+    <li>Choose your test pupil early, and keep their lessons going so they are ready whenever the date arrives.</li>
+  </ul>
+  <TraineeCta
+    heading="Teaching on a trainee licence while you wait?"
+    text="Once you charge pupils you have a diary to keep, reminders to send and payments to track. DriveSchoolPro does all three, free while you train. Check with your training establishment first, as some require every pupil to be booked through their own system."
+  />
+</InstructorGuideLayout>

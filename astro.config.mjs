@@ -10,6 +10,9 @@ const lastmod = buildLastmodMap(dirname(fileURLToPath(import.meta.url)));
 
 export default defineConfig({
   site: 'https://driveschoolpro.com',
+  // Astro 7 defaults to JSX-style whitespace stripping, which glued words to links
+  // that start on a new line ("and theprivacy policy"). Keep HTML-style collapsing.
+  compressHTML: true,
   integrations: [
     sitemap({
       // Keep noindex pages out of the sitemap: listing a noindex URL sends Google

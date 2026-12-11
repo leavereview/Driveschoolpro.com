@@ -2,6 +2,7 @@
 title: "MTD Timeline 2027–2028 for Driving Instructors: Every Date You Need"
 description: "Making Tax Digital starts for ADIs over £30,000 on 6 April 2027. Every date to your first MTD return, the quarterly deadlines and when penalties start."
 date: "2026-10-16"
+updatedDate: "2026-12-11"
 tags: ["business", "guide", "tax"]
 author: "John Powell"
 image: /images/blog/app-payments.jpg
@@ -14,7 +15,7 @@ faqs:
   - question: "When is my first MTD quarterly update due if I start in April 2027?"
     answer: "7 August 2027. It covers 6 April to 5 July 2027. The next three are due on 7 November 2027, 7 February 2028 and 7 May 2028. Your first tax return through MTD software, for 2027 to 2028, is then due by 31 January 2029."
   - question: "Do I get a penalty-free first year if I start MTD in April 2027?"
-    answer: "Not for quarterly updates. GOV.UK says HMRC will not apply penalty points for late quarterly updates during the 2026 to 2027 tax year. That covers people who started in April 2026. If you start in April 2027, your first updates fall in the 2027 to 2028 tax year, when each late update earns a point and four points means a £200 penalty."
+    answer: "Yes, for quarterly updates. GOV.UK says there are no penalty points for late quarterly updates in your first tax year under Making Tax Digital. If you start in April 2027, that is the 2027 to 2028 tax year. After that, each late update earns a point and four points means a £200 penalty. A late tax return earns a point in any year, including your first."
   - question: "What happens on 31 January 2027 for driving instructors?"
     answer: "It is the deadline for your 2025 to 2026 Self Assessment return, which is the return HMRC uses to decide whether you start MTD in April 2027. Filing it earlier gives you time to choose software and sign up, because you must have submitted a return for the year before you start."
 ---
@@ -111,15 +112,20 @@ If your income was under £30,000 in 2025 to 2026 but is over £20,000 in 2026 t
 
 ## Penalties: when points start
 
-This is the part most summaries get slightly wrong for ADIs.
+GOV.UK changed this guidance on 19 November 2026, so older summaries, including an earlier version of this page, are out of date.
 
-GOV.UK says HMRC **will not apply penalty points for late quarterly updates during the 2026 to 2027 tax year**. That tax year covers the people who started in April 2026, with income over £50,000.
+GOV.UK says there are **no penalty points for late quarterly updates in your first tax year** under Making Tax Digital. That now covers people who start in April 2027 as well as those who started in April 2026.
 
-If you start in **April 2027**, your first quarterly updates fall in the **2027 to 2028 tax year**. The relief doesn't extend to that year. So from your very first update:
+If you start in **April 2027**, your first tax year is **2027 to 2028**, so a late quarterly update in that year does not earn a point. You still have to send all four updates before you can file your tax return.
+
+After your first year, which for April 2027 starters means from the update due on 7 August 2028:
 
 - Each late quarterly update earns **one penalty point**.
-- When you reach **four points**, you get a **£200 penalty**.
-- A late tax return also earns points.
+- When you reach **four points**, you get a **£200 penalty**, and another £200 for each deadline you miss after that.
+
+A late tax return earns a point in any year, including your first.
+
+Source: [GOV.UK, penalties for Making Tax Digital for Income Tax](https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax), updated 19 November 2026.
 
 People who sign up voluntarily before they're required to don't get penalty points for late quarterly updates. That makes a voluntary trial run before April 2027 a sensible way to learn the process.
 
@@ -140,7 +146,7 @@ Set a reminder a week before each update to check your income and expenses befor
 
 ## Where DriveSchoolPro fits
 
-Each quarterly update needs an accurate income figure for the tax year so far. DriveSchoolPro records every lesson, invoice and payment, by card, cash or bank transfer, so you can check that figure against your accounting software before you submit. It is not MTD software and does not file anything with HMRC. It doesn't record expenses or mileage, so you still need MTD-compatible software or an accountant. Our page on [accounting software for driving instructors](/driving-instructor-accounting-software/) explains how the two work together.
+Each quarterly update needs an accurate income figure for the tax year so far. DriveSchoolPro records every lesson, invoice and payment, by card, cash or bank transfer, so you can check that figure against your accounting software before you submit. It is not MTD software and does not file anything with HMRC. It also records expenses and mileage and totals each tax quarter, but you still need MTD-compatible software or an accountant to send your updates. Our page on [accounting software for driving instructors](/driving-instructor-accounting-software/) explains how the two work together.
 
 DriveSchoolPro is free until 31 March 2027. From 1 April 2027 there's a permanent Free plan for one instructor and up to 60 lessons a month, or Solo at £22 a month with no VAT charged. See [pricing](/pricing/).
 

@@ -46,3 +46,8 @@ test('uses privacy@ as the single contact for this notice', () => {
   assert.ok(!/info@driveschoolpro\.com/.test(src));
   assert.match(src, /privacy@driveschoolpro\.com/);
 });
+
+test('says the visit entry page is kept only after Accept All, in session storage (#2113)', () => {
+  const optional = section('<strong>Optional</strong>', 'Without cookies');
+  assert.match(optional, /first page you opened on this visit[^]*session storage until you close the tab/);
+});
