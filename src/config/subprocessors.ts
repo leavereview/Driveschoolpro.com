@@ -148,8 +148,8 @@ export const SUBPROCESSORS: Subprocessor[] = [
   {
     name: 'Twilio',
     entity: 'Twilio Inc. (US)',
-    purpose: 'Text messages and WhatsApp. Text reminders to pupils are not available in DriveSchoolPro, and WhatsApp reminders are not yet offered to schools. Where a school uses its own Twilio account, messages go through that account, not ours. We may also use Twilio to send account owners up to two texts about finishing setup',
-    data: 'Mobile number and message text (for lesson messages: name, lesson date, time, instructor, pickup address)',
+    purpose: 'Text messages and WhatsApp. For a school that has pupil texts switched on, Twilio sends the lesson reminder and the short-notice cancellation text to pupils, and one automatic answer if a pupil texts back. WhatsApp reminders are not yet offered to schools. Where a school uses its own Twilio account, messages go through that account, not ours. We may also use Twilio to send account owners up to two texts about finishing setup',
+    data: 'Mobile number and message text. A text to a pupil from our number can hold the first name, lesson date and time, the instructor\'s first name, the school\'s name and, on a test day, the pick-up and test times and the test centre; never a pickup address. Other lesson messages can hold name, lesson date, time, instructor and pickup address. Twilio also receives any text a pupil sends back',
     where: 'US',
     transfer: 'EU-US Data Privacy Framework with the UK Extension (Twilio is certified), binding corporate rules, and the UK International Data Transfer Agreement',
     terms: { label: 'Twilio data protection addendum', href: 'https://www.twilio.com/en-us/legal/data-protection-addendum' },
@@ -257,10 +257,14 @@ export const SUBPROCESSORS: Subprocessor[] = [
 ];
 
 /** Display date of the current list. Keep in step with the newest CHANGELOG row. */
-export const SUBPROCESSORS_UPDATED = '24 November 2026';
+export const SUBPROCESSORS_UPDATED = '14 December 2026';
 
 /** Newest first. */
 export const SUBPROCESSORS_CHANGELOG: { date: string; change: string }[] = [
+  {
+    date: '14 December 2026',
+    change: 'Twilio: the entry now says it sends lesson reminder and short-notice cancellation texts to pupils, for schools that have pupil texts switched on. Twilio was already on this list. No provider was added or removed.',
+  },
   {
     date: '24 November 2026',
     change: 'Rewritten to show each provider\'s legal entity where confirmed, the data it can receive, where the data is, how transfers are protected and its data processing terms. Added to the list: Amazon Web Services (database backups), Twilio, Freshworks (Freshdesk), Slack and Imagin Studio. Noted that the Vercel AI Gateway can send AI requests to the same Claude model run by Amazon Bedrock or Google Vertex AI if Anthropic is unavailable.',

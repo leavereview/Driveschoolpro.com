@@ -68,3 +68,20 @@ test('the footers link the Data Processing Terms and offer Cookie settings', () 
   assert.match(read('src/layouts/LandingLayout.astro'), /data-cookie-settings/);
   assert.match(read('src/components/CookieConsent.astro'), /\[data-cookie-settings\]/);
 });
+
+test('the privacy notice and the Twilio entry describe pupil texts as the app sends them', () => {
+  const privacy = read('src/pages/privacy-policy.astro');
+  // The app (driveschoolpro src/lib/services/sms/pupil-sms-rules.ts) sends a day-before reminder and a
+  // short-notice cancellation, one part, never a pickup address, always with the opt-out.
+  assert.ok(!privacy.includes('Text reminders to pupils are not available'));
+  assert.match(privacy, /never holds a pickup address or any advertising/);
+  assert.match(privacy, /Reply STOP to opt out/);
+  assert.match(privacy, /can switch the texts off in its settings/);
+  assert.match(privacy, /Last updated: \{PRIVACY_UPDATED\}/);
+  const twilio = SUBPROCESSORS.find((s) => s.name === 'Twilio');
+  assert.ok(twilio && !/not available/.test(twilio.purpose));
+  assert.match(twilio!.purpose, /pupil texts switched on/);
+  assert.match(twilio!.data ?? '', /never a pickup address/);
+  // LEGAL_UPDATED is the account cut-off in the Data Processing Terms: a privacy-only change must not move it.
+  assert.match(read('src/config/legal.ts'), /LEGAL_UPDATED = '24 November 2026'/);
+});
