@@ -72,3 +72,21 @@ AirDrop everything to the Mac and put it in `~/Projects-code/reference/drivescho
 - [ ] Frosty-morning clip, about 20 seconds: John clearing the windscreen and mirrors before a lesson, saying one winter tip to camera.
 - [ ] Phone-on-dashboard shot, about 15 seconds: ticking skills on the DVSA record at the kerb after a lesson, demo data only.
 - [ ] Two quick sound effects, about 10 seconds each: handbrake and an L-plate magnet slap, for the comedy ads.
+
+## Filming suggestions 2026-11-19
+
+- [ ] A 15 s acted skit with John's daughter as the pupil saying 'Sorry, I forgot it was today', for a reminders Laugh post (the index has no reminders skit).
+- [ ] A 20 s real clip at the kerb on a frosty morning: demisting and wiping the windscreen before a lesson, for winter Useful posts.
+- [ ] A 10 s screen recording, demo data only, of a pupil paying from a pay link on their phone, for a getting-paid Show post.
+
+## Filming suggestions 2026-11-19
+
+- [ ] A 15 s acted skit with John's daughter as the pupil saying 'Sorry, I forgot it was today', for a reminders Laugh post (the index has no reminders skit).
+- [ ] A 20 s real clip at the kerb on a frosty morning: demisting and wiping the windscreen before a lesson, for winter Useful posts.
+- [ ] A 10 s screen recording, demo data only, of a pupil paying from a pay link on their phone, for a getting-paid Show post.
+
+## Filming suggestions 2026-12-03
+
+- [ ] Acted skit with your daughter, parked outside the house: she swears she was never told about the lesson, then finds the reminder email on her phone. About 15 seconds, captions burned in like s16.
+- [ ] Phone screen recording on demo data: open the Today view, tap a lesson card and hold on the AI briefing for a few seconds. About 15 seconds, no real pupil names. Nothing for briefings or reminders has been filmed on the phone yet.
+- [ ] On the drive on a frosty morning: scraping the windscreen, demisting and wiping the lights before a lesson, with natural sound. About 20 seconds, for winter Useful posts.
