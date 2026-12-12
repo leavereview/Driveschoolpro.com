@@ -257,12 +257,12 @@ export const SUBPROCESSORS: Subprocessor[] = [
 ];
 
 /** Display date of the current list. Keep in step with the newest CHANGELOG row. */
-export const SUBPROCESSORS_UPDATED = '14 December 2026';
+export const SUBPROCESSORS_UPDATED = '12 December 2026';
 
 /** Newest first. */
 export const SUBPROCESSORS_CHANGELOG: { date: string; change: string }[] = [
   {
-    date: '14 December 2026',
+    date: '12 December 2026',
     change: 'Twilio: the entry now says it sends lesson reminder and short-notice cancellation texts to pupils, for schools that have pupil texts switched on. Twilio was already on this list. No provider was added or removed.',
   },
   {
