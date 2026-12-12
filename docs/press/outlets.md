@@ -46,18 +46,20 @@ Use a place you can honestly call home or where you work. Local desks check.
 
 | # | Outlet | Sent | Reply | Coverage (URL) |
 |---|---|---|---|---|
-| 1 | Intelligent Instructor | | | |
-| 2 | DIA | | | |
-| 3 | MSA GB | | | |
-| 4 | ADINJC | | | |
-| 5 | The Instructor Podcast | | | |
-| 6 | Driving Instructor Forum | | | |
-| 7 | Startups.co.uk | | | |
-| 8 | Business Matters | | | |
-| 9 | UKTN | | | |
-| 10 | TechRound | | | |
-| 11 | BusinessCloud | | | |
-| 12 | Small Business | | | |
-| 13 | Bdaily | | | |
-| 14 | Local paper | | | |
-| 15 | Local business title | | | |
+| 1 | Intelligent Instructor | 12 Dec 2026 | | |
+| 2 | DIA | 12 Dec 2026 (media enquiries form) | | |
+| 3 | MSA GB | 12 Dec 2026 | | |
+| 4 | ADINJC | 12 Dec 2026 | | |
+| 5 | The Instructor Podcast | 12 Dec 2026 | | |
+| 6 | Driving Instructor Forum | Not sent (no address found) | | |
+| 7 | Startups.co.uk | 12 Dec 2026 | | |
+| 8 | Business Matters | 12 Dec 2026 | Automatic acknowledgement, 12 Dec 2026 | |
+| 9 | UKTN | 12 Dec 2026 | | |
+| 10 | TechRound | 12 Dec 2026 | | |
+| 11 | BusinessCloud | 12 Dec 2026 | | |
+| 12 | Small Business | 12 Dec 2026 | | |
+| 13 | Bdaily | 12 Dec 2026 | | |
+| 14 | Local paper | Not sent (no paper chosen yet) | | |
+| 15 | Local business title | Not sent (no title chosen yet) | | |
+
+Sent by John from info@driveschoolpro.com on 12 December 2026 (11 emails, each to one outlet). The DIA has no press address, so its copy went through the media enquiries form the same day, with the pitch addressed to the Driver Trainer editor; the page answered "Thank you for your enquiry". The release in each is dated 14 December 2026. Follow up once, with one line, from 5 January 2027; news desks are thin between 18 December and 4 January.

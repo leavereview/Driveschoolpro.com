@@ -2,11 +2,11 @@
 
 Issue #195. Free distribution only: John emails this himself, using the [pitch emails](pitch-emails.md) and the [outlet list](outlets.md). Nothing is sent automatically, and nothing here goes to a paid wire.
 
-## Before you send: three things only John can settle
+## Settled on 12 December 2026
 
-1. **The quote.** The founder quote below is a draft written for you. A release may only quote words you have approved, so edit it until you would say it out loud, or replace it.
-2. **The launch date.** The release says 4 December 2026, as the issue asks. The offer page itself (`/free-for-trainee-instructors/`) was published on 12 November 2026. If a journalist checks, they will see the earlier date, so confirm 4 December is the date the trainee tick box went live in the app, or change it.
-3. **The phone number.** Journalists expect one under "Contact". Add yours, or delete the line.
+1. **The quote.** John approved the founder quote below as written.
+2. **The launch date.** 4 December 2026 is right: the trainee plan was switched on in the live app that day. The offer page was published earlier, on 12 November 2026, when the tick box at sign-up went live.
+3. **The phone number.** John's number went in the emails. It is not kept here because this repository is public.
 
 Every other fact is taken from `/free-for-trainee-instructors/`, `/pricing/` and `/about/facts/` as they stood on 9 December 2026. No competitor is named or compared.
 
@@ -14,13 +14,13 @@ Every other fact is taken from `/free-for-trainee-instructors/`, `/pricing/` and
 
 ## The release (paste from here)
 
-**FOR IMMEDIATE RELEASE** — [date you send it]
+**FOR IMMEDIATE RELEASE** — 14 December 2026
 
 ### DriveSchoolPro makes its app free for trainee driving instructors, with no time limit
 
 *Trainees get the full instructor app at no cost for as long as they are training, however long the wait for a Part 3 test.*
 
-**[date]** — DriveSchoolPro, the diary and pupil-progress app for UK driving instructors, is now free for trainee driving instructors for as long as they are training. The offer has been live since 4 December 2026.
+**14 December 2026** — DriveSchoolPro, the diary and pupil-progress app for UK driving instructors, is now free for trainee driving instructors for as long as they are training. The offer has been live since 4 December 2026.
 
 Trainee instructors (sometimes called PDIs) teach paying pupils on a trainee licence while they prepare for the ADI Part 3 test. That means they already have a diary to keep, pupils to remind and payments to record, often before they have any income to spare for software.
 
@@ -36,7 +36,7 @@ There is no end date. The app stays free for as long as the instructor is a trai
 
 When a trainee passes Part 3, nothing is charged automatically. They choose between the permanent Free plan (one instructor, up to 60 lessons a month) and the Solo plan at £22 a month. Their pupils, lesson history and progress records stay in place either way.
 
-John Powell, founder of DriveSchoolPro, said: **[DRAFT — John to approve or rewrite]** "Trainees are doing the same job as a qualified instructor, with the same diary and the same pupils to look after, at the point when money is tightest. Waits for a Part 3 date can be long, so we didn't want a free period that runs out before the test does. It's free until you qualify, and then you decide what happens next."
+John Powell, founder of DriveSchoolPro, said: "Trainees are doing the same job as a qualified instructor, with the same diary and the same pupils to look after, at the point when money is tightest. Waits for a Part 3 date can be long, so we didn't want a free period that runs out before the test does. It's free until you qualify, and then you decide what happens next."
 
 Trainee instructors can sign up at https://driveschoolpro.com/free-for-trainee-instructors/.
 
@@ -56,4 +56,4 @@ Trainee instructors can sign up at https://driveschoolpro.com/free-for-trainee-i
 
 John Powell, founder
 info@driveschoolpro.com
-[phone number]
+[phone number: in the emails only]
