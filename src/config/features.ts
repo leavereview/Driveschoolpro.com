@@ -11,8 +11,9 @@
  * only 'live' here once its flag is confirmed on in Vercel (Production).
  *
  * Last verified against the app: 2026-11-28 (app @ d57095202, flag values read from
- * Vercel Production). NEXT_PUBLIC_RECURRING_BOOKING_ENABLED exists but is EMPTY, so
- * recurring series are still hidden. Lesson confirmation was REMOVED from the app
+ * Vercel Production). Repeating lessons re-checked on 2026-12-12: the Repeat button is on
+ * the Production calendar (driveschoolpro #2363, closed 1 Dec 2026), so they are live.
+ * Lesson confirmation was REMOVED from the app
  * (#2345 F, 24 Nov 2026), so it is no longer "coming soon" and has no entry here.
  */
 
@@ -32,8 +33,8 @@ export const FEATURES = {
   /** whatsappFlag: off until the Twilio/Meta template provisioning lands. */
   whatsappReminders: { status: 'soon', phrase: 'WhatsApp reminders (coming soon)' },
 
-  /** recurringBookingFlag: built (#2266) but the Production env var is empty, so still hidden. */
-  recurringSeries: { status: 'soon', phrase: 'recurring lesson series (coming soon)' },
+  /** recurringBookingFlag: on in Production (seen 12 Dec 2026). Weekly on chosen days; no fortnightly option. */
+  recurringSeries: { status: 'live', phrase: 'repeating weekly lessons' },
 
 } as const;
 

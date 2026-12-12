@@ -22,8 +22,9 @@ import { OFFER } from '../config/offer';
 // Claims on this page are limited to what /features/online-booking/, /features/getting-paid/
 // and /features/scheduling/ already state about the live app. Bookings are confirmed straight
 // away (no approve-first step), pupils do not choose the car, there is no text-message booking,
-// reminders are email only today (WhatsApp coming soon) and repeating weekly bookings are
-// coming soon. Never present any of those as live.
+// reminders are email only today (WhatsApp coming soon) and a pupil cannot book a repeating
+// weekly slot online (the instructor books the series from the calendar; live 12 Dec 2026).
+// Never present any of those as live.
 
 const pageUrl = 'https://driveschoolpro.com/driving-instructor-booking-system/';
 
@@ -359,7 +360,7 @@ const softwareSchema = {
         It is better to know the edges before you rely on it. Online bookings are confirmed straight
         away, so there is no approve-first step. Pupils don't choose the car; you do. There is no
         booking by text message. Lesson reminders go out by email today, and WhatsApp is coming soon.
-        Repeating weekly bookings are coming soon too, so each lesson is booked on its own for now. If
+        A pupil can't book a repeating weekly slot online; you book the series yourself from your calendar. If
         any of these matters to how you work, that is worth knowing now rather than after you've
         switched.
       </p>
