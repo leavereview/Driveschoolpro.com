@@ -20,7 +20,7 @@ export const LEGAL_UPDATED = '24 November 2026';
  * The day the privacy notice last changed. Kept apart from LEGAL_UPDATED, which is also the
  * account-opening cut-off in the Data Processing Terms and must not move when only the notice changes.
  */
-export const PRIVACY_UPDATED = '13 December 2026';
+export const PRIVACY_UPDATED = '12 December 2026';
 
 /** Version of the Data Processing Terms at /data-processing-terms/. */
 export const DPA_VERSION = '2026-12';
