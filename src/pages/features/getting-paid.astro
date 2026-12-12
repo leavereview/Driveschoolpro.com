@@ -103,6 +103,11 @@ const faqs = [
     links: []
   },
   {
+    question: "Which is better for lesson payments: Stripe, SumUp or GoCardless?",
+    answer: "They solve different problems. Stripe takes online card payments, from a link or inside software, so it suits pupils paying from their phone before or after a lesson. SumUp is mainly a card reader for taking a card in person, in the car or at the kerb. GoCardless collects Direct Debit, which suits a regular monthly amount rather than lessons booked week to week. Check each provider's current UK pricing, as fees change. DriveSchoolPro uses Stripe for online card payments, so pupils pay in their app, when they book, or from a link on the invoice. It has no card reader and no Direct Debit, and you record cash and bank transfers against the same balance.",
+    links: []
+  },
+  {
     question: "Does taking payment up front reduce no-shows?",
     answer: "It changes the incentive. A pupil paying per lesson loses nothing by cancelling on a Sunday night; a pupil who has already bought ten hours is spending their own money by not turning up. It is not a guarantee, but it is a different conversation.",
     links: [{ text: 'More on reducing no-shows', url: '/blog/reduce-driving-lesson-no-shows/' }]
@@ -113,7 +118,7 @@ const faqs = [
 <BaseLayout
   title="Take Driving Lesson Payments Online (UK Guide) | DriveSchoolPro"
   description="How UK driving instructors take payments online: Stripe card payments (1.5% + 20p on standard UK cards), lesson blocks, pay-links, chasing unpaid lessons."
-  modifiedDate="2026-11-15"
+  modifiedDate="2026-11-30"
   showUpdated
 >
   <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Features', href: '/features/' }, { label: 'Getting paid' }]} site="driveschool" />
