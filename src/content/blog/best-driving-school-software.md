@@ -12,8 +12,6 @@ faqs:
     answer: "It depends on the size of the business. Solo ADIs most often shortlist Total Drive, MyDriveTime, GoRoadie Pro, Passly, LessonBuddy, Lesson Diary and DriveSchoolPro. Multi-car schools look at Total Drive, MyDriveTime, Passly, LessonBuddy and DriveSchoolPro, and franchises at Driving School Office. Pick on DVSA progress tracking, reminder channels, card fees and price per extra instructor rather than on the headline monthly price. DriveSchoolPro is free until 31 March 2027."
   - question: "What is a driving school management system?"
     answer: "A driving school management system is software that runs the whole school in one place: the lesson diary for every instructor, online booking, pupil records and DVSA progress, reminders, payments and pupil balances, and, for multi-car schools, vehicles and staff logins. A generic booking tool covers the diary and payments but not DVSA progress or vehicles."
-  - question: "What is the best CRM for driving schools?"
-    answer: "For most UK driving schools the CRM is the pupil record inside their instructor software rather than a separate sales tool: contact details, lesson history, payments, DVSA progress and notes in one place, shared by every instructor who teaches that pupil. If you need to track enquiries before someone books, check for an enquiry or leads list: Total Drive, MyDriveTime, GoRoadie Pro and Passly all list one on their sites. DriveSchoolPro doesn't track enquiries yet."
   - question: "How much does driving school software cost in the UK?"
     answer: "On the vendors' own sites (checked 2 November 2026), instructor apps cost about £9.99 to £26 a month for one instructor: LessonBuddy and Lesson Diary £9.99, Passly £14.99, GoRoadie Pro £17, Total Drive £18 to £26 and MyDriveTime £19. Extra instructors usually cost more on top. DriveSchoolPro is free until 31 March 2027, then has a free plan for 1 instructor and up to 60 lessons a month, Solo at £22 a month and School at £22 plus £10 per extra instructor."
   - question: "Is there free driving school software?"
@@ -112,11 +110,11 @@ You're in the car between lessons, so the [driving instructor app](/driving-inst
 
 "Driving school management system" and "management software" usually mean the whole school in one place: every instructor's diary, online booking, pupil records and DVSA progress, reminders, payments and balances, and, for schools, vehicles and staff logins. A booking tool covers the diary and payments but stops there. If you only want pupils to book and pay online, a booking tool is cheaper; if you run cars and instructors, you want a management system. Our [driving school management software](/driving-school-management-software/) page shows what that looks like in DriveSchoolPro.
 
-## Driving school CRM: what it means for an instructor
+## Pupil records: what to check
 
-"CRM" gets used loosely. For most schools it means one pupil record everyone can trust, not a sales pipeline. Our [driving school CRM](/driving-school-crm/) page shows what that record holds in DriveSchoolPro; when comparing platforms, check four things:
+When comparing platforms, check four things about the pupil record. Our [driving school CRM](/driving-school-crm/) page goes further, including which platforms keep a list of enquiries.
 
-1. **One pupil record.** Contact details, pickup address, lesson history, payments, DVSA skill ratings and notes in one place. In DriveSchoolPro every instructor assigned to the pupil sees the same record, which matters for cover lessons.
+1. **One pupil record.** Contact details, pickup address, lesson history, payments, DVSA skill ratings and notes in one place. In DriveSchoolPro the owner and office see every pupil, and an instructor covering a lesson gets a read-only view of that pupil's notes and progress.
 2. **Messages tied to the pupil.** Pupils can message their own instructor from the DriveSchoolPro app, and you reply from a Messages inbox, so the conversation sits with the pupil rather than in your personal WhatsApp.
 3. **A record of what was sent.** DriveSchoolPro keeps delivery logs of the reminders and emails it sends.
 4. **Enquiries before the first lesson.** This is where tools differ most. Total Drive, MyDriveTime, GoRoadie Pro (Enquiry Manager) and Passly (leads inbox) all list enquiry handling. DriveSchoolPro doesn't track enquiries yet.
@@ -304,10 +302,6 @@ It depends on the size of the business. Solo ADIs most often shortlist Total Dri
 ### What is a driving school management system?
 
 Software that runs the whole school in one place: the lesson diary for every instructor, online booking, pupil records and DVSA progress, reminders, payments and pupil balances, and, for multi-car schools, vehicles and staff logins. A generic booking tool covers the diary and payments but not DVSA progress or vehicles.
-
-### What is the best CRM for driving schools?
-
-For most UK driving schools the CRM is the pupil record inside their instructor software rather than a separate sales tool: contact details, lesson history, payments, DVSA progress and notes in one place, shared by every instructor who teaches that pupil. If you need to track enquiries before someone books, check for an enquiry or leads list: Total Drive, MyDriveTime, GoRoadie Pro and Passly all list one. DriveSchoolPro doesn't track enquiries yet.
 
 ### How much does driving school software cost in the UK?
 

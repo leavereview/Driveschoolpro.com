@@ -15,6 +15,11 @@ import { OFFER, PRICE_LINE } from '../config/offer';
 // /blog/best-driving-school-software/ (its "Driving school CRM" section and FAQ, position 16.8) and
 // the homepage CRM FAQ (position 26.0). Both now link here with "driving school CRM" anchors and no
 // longer target the term in their meta descriptions, so this page is the one answer for the cluster.
+// Issue #191 (7 Dec 2026): the blog post still outranked this page for 'driving school crm'
+// (blog 20.7, this page 16.9 on 28 impressions). The blog's "best CRM" FAQ and its CRM-titled section
+// moved here (enquiry-list comparison + FAQ below); the blog keeps a short pupil-records checklist that
+// links here. Competitor facts are copied from the blog, as checked on the vendors' own sites on
+// 2 Nov 2026 (DriveBest 12 Nov); re-check both pages together.
 // Head term 'driving school software' stays on '/'; 'driving school management software' stays on
 // /driving-school-management-software/.
 //
@@ -51,6 +56,11 @@ const rows = [
 ];
 
 const faqs = [
+  {
+    question: 'What is the best CRM for driving schools?',
+    answer: "For most UK driving schools the best CRM is the pupil record inside their instructor software rather than a separate sales tool: contact details, lesson history, payments, DVSA progress and notes in one place, kept up to date by the diary. If you need to track enquiries before someone books, check for an enquiry or leads list: Total Drive, MyDriveTime, GoRoadie Pro, Passly and DriveBest all list one on their sites. DriveSchoolPro doesn't track enquiries yet.",
+    links: [{ text: 'Which software tracks enquiries', url: '/driving-school-crm/#enquiry-lists' }],
+  },
   {
     question: 'What is a driving school CRM?',
     answer: "A driving school CRM is where a school keeps everything about each pupil: contact details and pick-up address, lessons booked and taught, lesson notes, DVSA progress, what they have paid and what they owe, and the messages and emails sent to them. For most UK driving schools that record lives inside their instructor software rather than in a separate sales tool, because the pupil, the diary and the payments are the same job.",
@@ -101,7 +111,7 @@ const articleSchema = {
   author: { '@type': 'Organization', name: 'DriveSchoolPro' },
   publisher: { '@type': 'Organization', name: 'DriveSchoolPro' },
   datePublished: '2026-11-24',
-  dateModified: '2026-11-24',
+  dateModified: '2026-12-07',
   mainEntityOfPage: pageUrl,
 };
 
@@ -122,7 +132,7 @@ const softwareSchema = {
   description="Driving school CRM for UK instructors and schools: one record per pupil with lessons, notes, DVSA progress, balance and messages. Free until 31 March 2027."
   image="/images/marketing/student-list.webp"
   publishedDate="2026-11-24"
-  modifiedDate="2026-11-28"
+  modifiedDate="2026-12-07"
   showUpdated
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -358,7 +368,32 @@ const softwareSchema = {
     </div>
   </section>
 
-  <section class="section bg-gray-50">
+  <section id="enquiry-lists" class="section bg-gray-50">
+    <div class="container-custom max-w-3xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Best CRM for UK driving schools: which software tracks enquiries?</h2>
+      <p class="text-lg text-gray-600 mb-4">
+        Every driving school platform keeps pupil records. Where they differ most is the step before
+        the first lesson: somewhere to keep people who have asked about lessons but not booked. If
+        that matters to you, these UK platforms list an enquiry or leads feature on their own sites
+        (checked 2 November 2026; DriveBest 12 November 2026):
+      </p>
+      <ul class="space-y-3 text-lg text-gray-700 list-disc pl-6 mb-4">
+        <li><strong class="text-brand-navy">Total Drive:</strong> enquiry forms that feed into your account (<a href="https://totaldrive.co.uk/instructor-software-pricing/" class="text-brand-red hover:underline">totaldrive.co.uk</a>).</li>
+        <li><strong class="text-brand-navy">MyDriveTime:</strong> enquiry handling and pupil allocation for schools (<a href="https://www.mydrivetime.co.uk/pricing/" class="text-brand-red hover:underline">mydrivetime.co.uk</a>).</li>
+        <li><strong class="text-brand-navy">GoRoadie Pro:</strong> an Enquiry Manager with a request link and waiting list, £17 a month (<a href="https://goroadie.com/pro" class="text-brand-red hover:underline">goroadie.com/pro</a>).</li>
+        <li><strong class="text-brand-navy">Passly:</strong> a leads inbox with CSV export, £14.99 a month (<a href="https://passly.co.uk/instructor/pricing" class="text-brand-red hover:underline">passly.co.uk</a>).</li>
+        <li><strong class="text-brand-navy">DriveBest:</strong> an enquiries list that converts into pupils (<a href="https://drivebest.app/" class="text-brand-red hover:underline">drivebest.app</a>).</li>
+      </ul>
+      <p class="text-lg text-gray-600">
+        DriveSchoolPro doesn't have an enquiry list yet; it is built around the pupil record once
+        someone books. Prices and features change, so check the vendor's own site before you choose.
+        For prices, apps and DVSA tracking side by side, see the
+        <a href="/blog/best-driving-school-software/" class="text-brand-red hover:underline">best driving school software</a> guide.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
     <div class="container-custom max-w-3xl">
       <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">What DriveSchoolPro's CRM won't do</h2>
       <p class="text-lg text-gray-600">
