@@ -47,7 +47,7 @@ Use a place you can honestly call home or where you work. Local desks check.
 | # | Outlet | Sent | Reply | Coverage (URL) |
 |---|---|---|---|---|
 | 1 | Intelligent Instructor | 12 Dec 2026 | | |
-| 2 | DIA | Not yet (media form) | | |
+| 2 | DIA | 12 Dec 2026 (media enquiries form) | | |
 | 3 | MSA GB | 12 Dec 2026 | | |
 | 4 | ADINJC | 12 Dec 2026 | | |
 | 5 | The Instructor Podcast | 12 Dec 2026 | | |
@@ -62,4 +62,4 @@ Use a place you can honestly call home or where you work. Local desks check.
 | 14 | Local paper | Not sent (no paper chosen yet) | | |
 | 15 | Local business title | Not sent (no title chosen yet) | | |
 
-Sent by John from info@driveschoolpro.com on 12 December 2026 (11 emails, each to one outlet). The release in each is dated 14 December 2026. Follow up once, with one line, from 5 January 2027; news desks are thin between 18 December and 4 January.
+Sent by John from info@driveschoolpro.com on 12 December 2026 (11 emails, each to one outlet). The DIA has no press address, so its copy went through the media enquiries form the same day, with the pitch addressed to the Driver Trainer editor; the page answered "Thank you for your enquiry". The release in each is dated 14 December 2026. Follow up once, with one line, from 5 January 2027; news desks are thin between 18 December and 4 January.
