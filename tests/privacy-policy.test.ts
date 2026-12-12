@@ -51,3 +51,17 @@ test('says the visit entry page is kept only after Accept All, in session storag
   const optional = section('<strong>Optional</strong>', 'Without cookies');
   assert.match(optional, /first page you opened on this visit[^]*session storage until you close the tab/);
 });
+
+test('describes a school\'s waiting list: staff-sent emails, no texts, the leave link and 12 months (app #2503)', () => {
+  // Checked against the app: emails are sent only when staff press the button, never a text,
+  // every email carries the leave link, and entries are deleted 365 days after last contact.
+  const pupilData = section('id="pupil-data"', 'id="pupils-under-18"');
+  assert.match(pupilData, /waiting list<\/strong> of people who have asked it for lessons/);
+  assert.match(pupilData, /No account is made for someone on a waiting list/);
+  const messages = section('id="messages"', 'id="sharing"');
+  assert.match(messages, /none is sent automatically/);
+  assert.match(messages, /DriveSchoolPro does not text people on a waiting list/);
+  assert.match(messages, /"Take me off the list" link/);
+  const retention = section('id="retention"', 'id="your-rights"');
+  assert.match(retention, /waiting list is deleted 12 months after the school last contacted them/);
+});
