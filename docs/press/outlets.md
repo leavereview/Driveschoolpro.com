@@ -63,3 +63,18 @@ Use a place you can honestly call home or where you work. Local desks check.
 | 15 | Local business title | Not sent (no title chosen yet) | | |
 
 Sent by John from info@driveschoolpro.com on 12 December 2026 (11 emails, each to one outlet). The DIA has no press address, so its copy went through the media enquiries form the same day, with the pitch addressed to the Driver Trainer editor; the page answered "Thank you for your enquiry". The release in each is dated 14 December 2026. Follow up once, with one line, from 5 January 2027; news desks are thin between 18 December and 4 January.
+
+## Free release sites
+
+Added on 13 December 2026, after the emails. Each copy went on the site's free package. Nothing was paid for, and the paid upgrades each site offers were left alone.
+
+| # | Site | Posted | Status on 13 Dec 2026 | URL |
+|---|---|---|---|---|
+| 16 | Pressbox | 13 Dec 2026 | Live | https://pressbox.com/press-releases/driveschoolpro-makes-its-app-free-for-trainee-driving-instructors-with-no-time-limit |
+| 17 | PR.com | 13 Dec 2026 (release ID 987129, dated 14 Dec 2026) | Waiting for PR.com's editor to approve it | To add once it is live |
+| 18 | PRLog | 13 Dec 2026 (release ID 13189455) | Scheduled for 14 Dec 2026 at 09:00 UK time | https://www.prlog.org/13189455 (company page: https://biz.prlog.org/driveschoolpro/) |
+
+- **Wording.** Pressbox and PR.com carry the release and its notes to editors in full; on Pressbox the first paragraph was reworded to pass the site's automated check. PRLog's free package allows 500 words and two links, so its copy keeps the whole release, three of the notes (card fees, the trainee licence rule and the company line) and the fact sheet link. The other notes and the photo link are left out there.
+- **Phone number.** PR.com shows a contact phone number on every release, so John added his there himself. Pressbox and PRLog show none.
+- **Accounts.** The PR.com and PRLog accounts are under info@driveschoolpro.com. Pressbox published from a confirmation email sent to the same address.
+- **Links.** PRLog marks both links in the release `nofollow`. These pages are for being found and cited, not for link strength.
