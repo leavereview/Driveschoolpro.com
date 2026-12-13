@@ -4,6 +4,7 @@
 //
 // Run: PLAYWRIGHT=/Users/john/Projects-code/driveschoolpro/node_modules/playwright \
 //        node brand/social/filming-day-1/phone-screens/build.cjs
+// Build just some screens: ONLY=01e-instructor-paid-ahead,09a-instructor-clash node ...
 // Output: png/<id>.png at 1179x2556 (iPhone 15/16 size; fine on any modern phone).
 
 const path = require('path');
@@ -165,6 +166,12 @@ S['01d-instructor-paid'] = page(`${statusBar('17:00')}${staffHeader('', true)}
     <div class="row" style="margin-top:12px"><span>Card · 20 Oct, 16:59</span><span style="font-weight:600">£38.00</span></div>
   </div>
 </div>${toast('Payment received: £38.00 from Emily')}${staffTabs('Money')}`);
+
+// s17 "Why I can't pay today" ending (5 Dec 2026): the same invoice seen just before the lesson, paid the evening before.
+S['01e-instructor-paid-ahead'] = S['01d-instructor-paid']
+  .replace(statusBar('17:00'), statusBar('15:52'))
+  .replace('Card · 20 Oct, 16:59', 'Card · 19 Oct, 20:14')
+  .replace(toast('Payment received: £38.00 from Emily'), '');
 
 S['02a-pupil-packages'] = page(`${statusBar('20:41')}${pupilHeader()}
 <div class="page">
@@ -373,6 +380,7 @@ S['13b-review-sent'] = page(S['13a-instructor-passed-review'].replace('</body>',
   const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 3 });
   const pg = await ctx.newPage();
   for (const [id, html] of Object.entries(S)) {
+    if (process.env.ONLY && !process.env.ONLY.split(',').includes(id)) continue;
     await pg.setContent(html, { waitUntil: 'load' });
     await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: path.join(OUT, `${id}.png`) });

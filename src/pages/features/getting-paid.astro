@@ -99,7 +99,12 @@ const faqs = [
   },
   {
     question: "Can I take Direct Debit or a monthly subscription from pupils?",
-    answer: "Not in DriveSchoolPro. There is no Direct Debit (GoCardless) and no automatic monthly charge. Pupils pay per invoice, pay when they book, or buy lesson blocks up front. Recurring lesson series is coming soon, which is the related piece most instructors ask about.",
+    answer: "Not in DriveSchoolPro. There is no Direct Debit (GoCardless) and no automatic monthly charge. Pupils pay per invoice, pay when they book, or buy lesson blocks up front. Repeating weekly lessons are the related piece most instructors ask about, and those you can book as a series. Booking a series does not set up a repeating payment.",
+    links: []
+  },
+  {
+    question: "Which is better for lesson payments: Stripe, SumUp or GoCardless?",
+    answer: "They solve different problems. Stripe takes online card payments, from a link or inside software, so it suits pupils paying from their phone before or after a lesson. SumUp is mainly a card reader for taking a card in person, in the car or at the kerb. GoCardless collects Direct Debit, which suits a regular monthly amount rather than lessons booked week to week. Check each provider's current UK pricing, as fees change. DriveSchoolPro uses Stripe for online card payments, so pupils pay in their app, when they book, or from a link on the invoice. It has no card reader and no Direct Debit, and you record cash and bank transfers against the same balance.",
     links: []
   },
   {
@@ -113,7 +118,7 @@ const faqs = [
 <BaseLayout
   title="Take Driving Lesson Payments Online (UK Guide) | DriveSchoolPro"
   description="How UK driving instructors take payments online: Stripe card payments (1.5% + 20p on standard UK cards), lesson blocks, pay-links, chasing unpaid lessons."
-  modifiedDate="2026-11-15"
+  modifiedDate="2026-12-13"
   showUpdated
 >
   <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Features', href: '/features/' }, { label: 'Getting paid' }]} site="driveschool" />
@@ -322,7 +327,7 @@ const faqs = [
         <li>No card reader for taking a card in the car; pupils pay on their own phone instead.</li>
         <li>Card payments are through Stripe only; there is no PayPal or Square option.</li>
         <li>Payment reminders go by email only, not text.</li>
-        <li>It does not track your expenses or file with HMRC; pair it with accounting software. See <a href="/blog/making-tax-digital-driving-instructors/" class="text-brand-red hover:underline">Making Tax Digital for driving instructors</a>.</li>
+        <li>It does not file with HMRC; pair it with accounting software or an accountant. See <a href="/blog/making-tax-digital-driving-instructors/" class="text-brand-red hover:underline">Making Tax Digital for driving instructors</a>.</li>
       </ul>
     </div>
   </section>

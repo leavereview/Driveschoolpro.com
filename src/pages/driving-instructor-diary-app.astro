@@ -11,8 +11,8 @@ import { instructorAppRows as appRows } from '../data/instructor-apps';
 
 // Claims on this page are limited to what the rest of the site already states
 // (features/scheduling, features/getting-paid, features/lesson-briefings,
-// features/progress-tracking, compare pages). Do not add offline mode, calendar
-// sync or repeating lessons without checking the app first. Reminders: email only on every
+// features/progress-tracking, compare pages). Do not add offline mode or calendar
+// sync without checking the app first. Repeating lessons are live (weekly only, 12 Dec 2026). Reminders: email only on every
 // plan today; text and WhatsApp are COMING SOON (planned for Solo and School). Never present them as live.
 //
 // Targets (GSC, 90 days to 31 Oct 2026): 'adi diary app' (104 impressions at 23 on
@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     question: 'Can I set up a weekly slot that repeats for a regular pupil?',
-    answer: 'Not yet. A repeating weekly series is coming soon. For now each lesson is booked individually from the calendar, which takes a few seconds per lesson.',
+    answer: 'Yes. Choose the pupil, the day or days of the week and the time, and DriveSchoolPro books the whole series in one go. Every date is checked for clashes before it is booked, you can skip a date, and you can cancel the rest of a series later. Series repeat weekly; there is no fortnightly option.',
     links: [{ text: 'What is coming next', url: '/changelog/' }],
   },
   {
@@ -135,7 +135,7 @@ const softwareSchema = {
   description="An ADI diary app for web, iPhone and Android that blocks double-bookings of pupil, instructor and car and emails reminders. Free until 31 March 2027."
   image="/images/marketing/calendar-week-view.webp"
   publishedDate="2026-10-16"
-  modifiedDate="2026-11-28"
+  modifiedDate="2026-12-13"
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
@@ -297,8 +297,7 @@ const softwareSchema = {
         <div class="bg-blue-50 border-l-4 border-brand-navy p-4 my-6 not-prose">
           <p class="font-bold text-brand-navy mb-1">What it doesn't do yet</p>
           <p class="text-gray-700">
-            A repeating weekly series for a regular pupil is coming soon; for now each lesson is booked
-            individually. There is no two-way sync with Google or Apple Calendar, though you can subscribe to a one-way
+            There is no two-way sync with Google or Apple Calendar, though you can subscribe to a one-way
             feed of your lessons from them: the diary in
             DriveSchoolPro is the single source, which is what makes the clash checks trustworthy.
           </p>

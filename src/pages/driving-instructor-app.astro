@@ -18,7 +18,7 @@ import { instructorAppRows, instructorAppHeaders, INSTRUCTOR_APPS_CHECKED_ON } f
 // rank; /features/pupil-app/ goes back to the pupil's side.
 //
 // Claims: limited to what the feature pages already state (see the note at the top of
-// driving-instructor-diary-app.astro). No offline mode, no repeating lessons, no two-way calendar sync,
+// driving-instructor-diary-app.astro). No offline mode, no two-way calendar sync,
 // reminders are email only today. Competitor cells live in src/data/instructor-apps.ts.
 
 const pageUrl = 'https://driveschoolpro.com/driving-instructor-app/';
@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     question: 'What is the best app for driving instructors in the UK?',
-    answer: "There isn't one answer, because instructors want different things. Total Drive and MyDriveTime are the long-established UK apps and list features we don't have, such as broadcasting a cancelled slot to pupils and expense tracking. DriveSchoolPro is newer: it tracks the official DVSA 27 skills, checks every booking against pupil, instructor and car, writes a briefing before each lesson, works in a web browser as well as on a phone, and is free until 31 March 2027. The fair test is a week of your real lessons in each.",
+    answer: "There isn't one answer, because instructors want different things. Total Drive and MyDriveTime are the long-established UK apps and list features we don't have, such as broadcasting a cancelled slot to pupils and links to accounting software. DriveSchoolPro is newer: it tracks the official DVSA 27 skills, checks every booking against pupil, instructor and car, writes a briefing before each lesson, works in a web browser as well as on a phone, and is free until 31 March 2027. The fair test is a week of your real lessons in each.",
     links: [
       { text: 'Best driving school software compared', url: '/blog/best-driving-school-software/' },
       { text: 'All comparisons', url: '/compare/' },
@@ -332,10 +332,9 @@ const softwareSchema = {
         <div class="bg-blue-50 border-l-4 border-brand-navy p-4 my-6 not-prose">
           <p class="font-bold text-brand-navy mb-1">What the app doesn't do yet</p>
           <p class="text-gray-700">
-            Reminders are by email only: text and WhatsApp reminders are coming soon. A repeating
-            weekly lesson series is coming soon too, so for now each lesson is booked individually.
+            Reminders are by email only: text and WhatsApp reminders are coming soon.
             There is no two-way sync with Google or Apple Calendar, only a one-way feed of your
-            lessons. There is no expense tracking and no theory-test content.
+            lessons. There is no theory-test content.
           </p>
         </div>
 

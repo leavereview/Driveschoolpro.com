@@ -7,8 +7,8 @@ import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 
 // This page deliberately does NOT claim DriveSchoolPro is accounting software.
-// It records lesson income and issues invoices; it does not do bookkeeping, expenses,
-// mileage or a Self Assessment return. Saying so plainly is the point of the page —
+// It records lesson income and issues invoices; it also logs expenses and mileage (live Dec 2026).
+// It does not do bookkeeping, bank feeds or a Self Assessment return. Saying so plainly is the point of the page —
 // ADIs searching this term are trying to work out which tool does which job.
 const comparisonRows = [
   { label: 'Record lesson income per pupil', values: [true, 'Manual entry'], highlight: true },
@@ -16,8 +16,8 @@ const comparisonRows = [
   { label: 'Track outstanding balances', values: [true, true] },
   { label: 'Lesson packages with expiry dates', values: [true, false], highlight: true },
   { label: 'Revenue reports by period', values: [true, true] },
-  { label: 'Categorise business expenses', values: [false, true] },
-  { label: 'Mileage tracking', values: [false, true] },
+  { label: 'Categorise business expenses', values: ['Yes, with receipt photos', true] },
+  { label: 'Mileage tracking', values: ['A mileage log you fill in', true] },
   { label: 'Bank feed reconciliation', values: [false, true] },
   { label: 'Self Assessment / MTD submission', values: [false, true] },
   { label: 'Knows what a pupil, lesson or test is', values: [true, false], highlight: true },
@@ -39,7 +39,7 @@ const faqItems = [
   {
     question: 'Is DriveSchoolPro accounting software?',
     answer:
-      'No, and we would rather say so up front. DriveSchoolPro records lesson income, issues invoices, tracks outstanding balances and reports revenue by period — the income side of your books, captured automatically as you teach. It can export your income as a CSV for your accountant (Settings, then Income Export). It does not categorise expenses, track mileage, reconcile a bank feed or file a Self Assessment return, and it is not Making Tax Digital software. For those you still want proper accounting software or an accountant. The two work well together: DriveSchoolPro is where the income data comes from, accounting software is where the tax return happens.',
+      'No, and we would rather say so up front. DriveSchoolPro records lesson income, issues invoices, tracks outstanding balances and reports revenue by period — the income side of your books, captured automatically as you teach. It also has an expenses log with receipt photos, a mileage log and running totals for each tax quarter, and it can export the figures as a CSV for your accountant. It does not reconcile a bank feed or file a Self Assessment return, and it is not Making Tax Digital software. For those you still want proper accounting software or an accountant. The two work well together: DriveSchoolPro is where the records come from, accounting software is where the tax return happens.',
     links: [{ text: 'What DriveSchoolPro does do', url: '/driving-school-management-software/' }],
   },
   {
@@ -79,7 +79,7 @@ const faqItems = [
   {
     question: 'Does DriveSchoolPro submit Making Tax Digital updates to HMRC?',
     answer:
-      'No. DriveSchoolPro is not Making Tax Digital software and does not send anything to HMRC. What it can do is export your income as a CSV file (Settings, then Income Export): one row per payment or refund, with monthly totals, for the tax year or any dates you choose. Your accountant or your MTD-compatible software can use that for the income side. Expenses and mileage are not in it.',
+      'No. DriveSchoolPro is not Making Tax Digital software and does not send anything to HMRC. What it can do is export your income as a CSV file (Settings, then Income Export): one row per payment or refund, with monthly totals, for the tax year or any dates you choose. Your accountant or your MTD-compatible software can use that for the income side. Expenses and mileage are not in that file; the ones you log in DriveSchoolPro come out in a separate file for each tax quarter.',
     links: [{ text: 'MTD record keeping for driving instructors', url: '/blog/mtd-record-keeping-driving-instructors/' }],
   },
   {
@@ -99,7 +99,7 @@ const schemaMarkup = {
   author: { '@type': 'Organization', name: 'DriveSchoolPro' },
   publisher: { '@type': 'Organization', name: 'DriveSchoolPro' },
   datePublished: '2026-08-19',
-  dateModified: '2026-11-19',
+  dateModified: '2026-12-11',
 };
 ---
 
@@ -134,7 +134,7 @@ const schemaMarkup = {
   </section>
 
   <FeaturedAnswer question="What is the best accounting app for driving instructors in the UK?">
-    It depends which job you mean. For the tax return itself (expenses, mileage, bank feed, Self Assessment and Making Tax Digital updates), the answer is general accounting software that appears on HMRC's list of compatible software, or an accountant who uses it. If you would rather keep expenses inside your instructor app, three UK apps list accounts features on their own sites: GoRoadie Pro (expense and receipt tracking, mileage, QuickBooks link), MyDriveTime (income and expense report, receipts, a Making Tax Digital set-up with Xero or CSV) and Total Drive (links to QuickBooks, Xero, FreeAgent, Sage and FBTC, or CSV). DriveSchoolPro is not accounting software: it records every lesson, invoice and payment and can export that income as a CSV for your accountant, but it does not track expenses or mileage or send anything to HMRC.
+    It depends which job you mean. For the tax return itself (expenses, mileage, bank feed, Self Assessment and Making Tax Digital updates), the answer is general accounting software that appears on HMRC's list of compatible software, or an accountant who uses it. If you would rather keep expenses inside your instructor app, three UK apps list accounts features on their own sites: GoRoadie Pro (expense and receipt tracking, mileage, QuickBooks link), MyDriveTime (income and expense report, receipts, a Making Tax Digital set-up with Xero or CSV) and Total Drive (links to QuickBooks, Xero, FreeAgent, Sage and FBTC, or CSV). DriveSchoolPro is not accounting software: it records every lesson, invoice and payment, has an expenses log with receipt photos and a mileage log, and can export each tax quarter as a CSV for your accountant, but it does not link to accounting software or send anything to HMRC.
   </FeaturedAnswer>
 
   <section class="section bg-white" id="two-jobs">
@@ -169,10 +169,10 @@ const schemaMarkup = {
         We would rather be clear than sell you something on a misunderstanding. DriveSchoolPro is not accounting software and does not try to be.
       </p>
       <p class="text-gray-700 mb-4">
-        <strong>It does:</strong> record payments against pupils and lessons by cash, bank transfer or cheque; create and send invoices with line items and track them through their lifecycle; manage lesson packages with configurable hours, pricing and expiry; show outstanding balances; and report revenue, lessons delivered, cancellations and no-shows by period; take card payments through Stripe pay-links on invoices; and export your income as a CSV for your accountant (Settings, then Income Export).
+        <strong>It does:</strong> record payments against pupils and lessons by cash, bank transfer or cheque; create and send invoices with line items and track them through their lifecycle; manage lesson packages with configurable hours, pricing and expiry; show outstanding balances; and report revenue, lessons delivered, cancellations and no-shows by period; take card payments through Stripe pay-links on invoices; export your income as a CSV for your accountant (Settings, then Income Export); and log business expenses by category with a receipt photo, keep a mileage log and total each tax quarter.
       </p>
       <p class="text-gray-700 mb-8">
-        <strong>It does not:</strong> categorise business expenses, track mileage, connect to a bank feed, produce a profit-and-loss statement for HMRC, link directly to accounting software, or file anything with HMRC. It is not Making Tax Digital software. For all of that you want accounting software or an accountant — and the income figures from DriveSchoolPro are what you hand them.
+        <strong>It does not:</strong> connect to a bank feed, produce a profit-and-loss statement for HMRC, link directly to accounting software, or file anything with HMRC. It is not Making Tax Digital software. For all of that you want accounting software or an accountant — and the figures from DriveSchoolPro are what you hand them.
       </p>
     </div>
   </section>
@@ -181,7 +181,7 @@ const schemaMarkup = {
     <div class="container-custom max-w-5xl">
       <h2 class="text-3xl font-bold text-brand-navy mb-4">Instructor apps with accounts features: a fair comparison</h2>
       <p class="text-gray-700 mb-4">
-        Three UK instructor apps list expense or accounting features alongside the diary. DriveSchoolPro does not, and the table says so. Everything in the competitor rows comes from each vendor's own website, checked on <strong>19 November 2026</strong>; &ldquo;Not listed&rdquo; means we could not find it on the pages we checked, not that it is missing. Pricing changes, so check each vendor's own pricing page.
+        Three other UK instructor apps list expense or accounting features alongside the diary. Everything in the competitor rows comes from each vendor's own website, checked on <strong>19 November 2026</strong>; the DriveSchoolPro row was updated on 11 December 2026; &ldquo;Not listed&rdquo; means we could not find it on the pages we checked, not that it is missing. Pricing changes, so check each vendor's own pricing page.
       </p>
       <div class="overflow-x-auto mb-4">
         <table class="w-full text-left text-sm border border-gray-200 bg-white">
@@ -219,9 +219,9 @@ const schemaMarkup = {
             </tr>
             <tr class="border-t border-gray-200">
               <th scope="row" class="p-3 font-semibold">DriveSchoolPro</th>
-              <td class="p-3">No</td>
-              <td class="p-3">No</td>
-              <td class="p-3">Income CSV: one row per payment or refund plus monthly totals, for a tax year or dates you choose</td>
+              <td class="p-3">Expenses log, each category mapped to an HMRC box, with receipt photos</td>
+              <td class="p-3">Mileage log with a business and private split</td>
+              <td class="p-3">Income CSV: one row per payment or refund plus monthly totals, for a tax year or dates you choose. A CSV for each tax quarter with income, expenses and mileage</td>
               <td class="p-3">Not MTD software; does not submit to HMRC</td>
             </tr>
           </tbody>
@@ -320,7 +320,7 @@ const schemaMarkup = {
       </ul>
       <p class="text-gray-700">
         Whoever does your books, the income figures start with your lessons. DriveSchoolPro records every lesson, invoice and payment
-        and reports revenue by period, so you can give your accountant a report rather than a diary. It does not track expenses or file
+        and reports revenue by period, so you can give your accountant a report rather than a diary. It also logs expenses and mileage, but it does not file
         anything with HMRC. For the records your accountant will expect, see
         <a href="/blog/mtd-record-keeping-driving-instructors/" class="text-brand-red hover:underline">MTD record keeping for driving instructors</a>.
       </p>

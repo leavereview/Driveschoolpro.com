@@ -8,6 +8,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { inboundGraceUntil } from './inbound-link-grace.mjs';
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -210,7 +211,13 @@ function checkPage(filePath, pagePath, siteUrl, sitemapPaths, inboundLinks, outb
     const inbound = inboundLinks.get(pagePath);
     const inboundCount = inbound ? inbound.size : 0;
     if (inboundCount < 2) {
-      failures.push(`Insufficient inbound internal links (${inboundCount}, need ≥ 2)`);
+      // A new page whose links wait on the 4-week SEO rule: warn until its date (scripts/inbound-link-grace.mjs)
+      const graceUntil = inboundGraceUntil(pagePath, new Date().toISOString().slice(0, 10));
+      if (graceUntil) {
+        graceWarnings.push(`${siteUrl}${pagePath}: ${inboundCount} inbound internal link(s), allowed until ${graceUntil} (scripts/inbound-link-grace.mjs)`);
+      } else {
+        failures.push(`Insufficient inbound internal links (${inboundCount}, need ≥ 2)`);
+      }
     }
   }
 
@@ -254,6 +261,7 @@ const { inboundLinks, outboundLinks } = buildLinkGraph(allHtmlFiles, siteUrl);
 const htmlPageSet = new Set(allHtmlFiles.map(filePathToPagePath));
 
 const pageFailures = [];
+const graceWarnings = [];
 let skippedCount = 0;
 
 const noindexRe = [
@@ -278,6 +286,8 @@ for (const file of allHtmlFiles) {
 }
 
 const checkedCount = allHtmlFiles.length - skippedCount;
+
+for (const w of graceWarnings) console.warn(`SEO WARNING (grace period): ${w}`);
 
 if (pageFailures.length > 0) {
   console.error(`SEO VERIFICATION FAILED — ${pageFailures.length} page(s) have issues:\n`);

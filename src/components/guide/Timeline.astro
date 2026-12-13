@@ -1,0 +1,17 @@
+---
+// Vertical timeline for the guide's "rich" design (3 Dec 2026).
+interface Props {
+  items: { when: string; title: string; body: string; tone?: 'normal' | 'deadline' }[];
+}
+const { items } = Astro.props;
+---
+<ol class="not-prose my-8 relative border-l-2 border-gray-200 ml-3 space-y-8">
+  {items.map((it) => (
+    <li class="pl-8 relative">
+      <span class={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full ring-4 ring-white ${it.tone === 'deadline' ? 'bg-brand-red' : 'bg-brand-navy'}`} aria-hidden="true"></span>
+      <p class={`text-xs font-semibold uppercase tracking-wide ${it.tone === 'deadline' ? 'text-brand-red' : 'text-gray-500'}`}>{it.when}</p>
+      <p class="font-bold text-brand-navy mt-1">{it.title}</p>
+      <p class="text-gray-700 mt-1 leading-relaxed" set:html={it.body} />
+    </li>
+  ))}
+</ol>

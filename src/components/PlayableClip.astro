@@ -8,7 +8,13 @@
  *
  * Deliberately not ProductDemo: those are silent, looping, autoplaying app clips. No <video> tag is
  * emitted at build time, so scripts/verify-demos.js (which polices the silent-loop rules) does not apply.
+ *
+ * With `endLine`, the clip finishes on a panel over the video: that line, the offer, a signup button and
+ * "Watch again" (added 5 Dec 2026: the skits stopped dead and left a blank player). The panel sits in a
+ * <template>, so it adds no text to the page until a clip ends.
  */
+import { OFFER } from '../config/offer';
+
 interface Props {
   src: string;
   poster: string;
@@ -19,8 +25,10 @@ interface Props {
   width?: number;
   height?: number;
   class?: string;
+  /** Shown on the end panel when the clip finishes, e.g. "Paid before they get in the car." Omit for no panel. */
+  endLine?: string;
 }
-const { src, poster, label, alt, width = 540, height = 960, class: className = '' } = Astro.props;
+const { src, poster, label, alt, width = 540, height = 960, class: className = '', endLine } = Astro.props;
 ---
 <div class:list={['playable-clip relative overflow-hidden rounded-2xl bg-brand-navy shadow-lg', className]} style={`aspect-ratio:${width}/${height}`}>
   <a href={src} data-playable aria-label={label} class="group block h-full w-full">
@@ -31,6 +39,19 @@ const { src, poster, label, alt, width = 540, height = 960, class: className = '
       </span>
     </span>
   </a>
+  {endLine && (
+    <template data-end-panel>
+      <div data-end class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-brand-navy/90 p-6 text-center" role="group" aria-label="Clip finished">
+        <p class="text-xl font-bold leading-snug text-white">{endLine}</p>
+        <p class="text-sm text-gray-300">{OFFER.short}. No card needed.</p>
+        <a href={OFFER.ctaPrimary.href} data-end-cta class="btn-primary w-full max-w-[200px] text-center">{OFFER.ctaPrimary.label}</a>
+        <button type="button" data-end-replay class="flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white hover:underline">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+          Watch again
+        </button>
+      </div>
+    </template>
+  )}
 </div>
 
 <script>
@@ -42,6 +63,7 @@ const { src, poster, label, alt, width = 540, height = 960, class: className = '
       // One clip at a time: starting a second pauses the first.
       document.querySelectorAll<HTMLVideoElement>('.playable-clip video').forEach((v) => v.pause());
       const img = link.querySelector('img');
+      const box = link.parentElement;
       const video = document.createElement('video');
       video.src = link.href;
       video.controls = true;
@@ -61,6 +83,28 @@ const { src, poster, label, alt, width = 540, height = 960, class: className = '
       };
       track('clip_play');
       video.addEventListener('ended', () => track('clip_complete'), { once: true });
+      // End panel: signup button and "Watch again" over the finished clip.
+      const tpl = box?.querySelector<HTMLTemplateElement>('template[data-end-panel]');
+      if (box && tpl) {
+        const panel = (tpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+        panel.hidden = true;
+        box.appendChild(panel);
+        video.addEventListener('ended', () => {
+          if (document.fullscreenElement === video) document.exitFullscreen().catch(() => {});
+          video.controls = false;
+          panel.hidden = false;
+          panel.querySelector<HTMLElement>('[data-end-cta]')?.focus({ preventScroll: true });
+        });
+        panel.querySelector('[data-end-cta]')?.addEventListener('click', () => track('clip_end_cta'));
+        panel.querySelector('[data-end-replay]')?.addEventListener('click', () => {
+          track('clip_replay');
+          panel.hidden = true;
+          video.controls = true;
+          video.currentTime = 0;
+          video.play().catch(() => {});
+          video.focus();
+        });
+      }
       video.focus();
     });
   });

@@ -1,0 +1,196 @@
+---
+// /switch/ — "Switching to DriveSchoolPro": the switching offer John decided on 4 Dec 2026 — we move you across for
+// free, and a money-back guarantee. For an instructor on another diary app or on paper who is weighing up the effort
+// and the risk of moving. The per-app pages (/switch/total-drive/, /switch/mydrivetime/) carry the export steps.
+//
+// Rules:
+//  - No claims about named competitors. They are named only in the links to their switch pages.
+//  - Every claim is true of the app today. Checked 4 Dec 2026 against driveschoolpro @ 738fc5252:
+//    · "email us your list and we'll add your pupils for you, free" (src/lib/students/pupil-import-offer.ts, shown by
+//      PupilImportMoreBlock and the Students banner); the paper-diary version "email a photo … and we'll add your
+//      pupils for you" (src/lib/today/quiet-start.ts). Both go to info@driveschoolpro.com and ask the owner to send
+//      from their sign-up address.
+//    · Lessons, prepaid hours and payment history come only from Total Drive's and MyDriveTime's own exports
+//      (src/lib/import/sources/*). John adds them for an owner by running the same importer from the super-admin
+//      "Log In As" (an OWNER session). A spreadsheet, another app's CSV or a photo gets pupils only.
+//    · Self-serve importer: Settings › Import Pupils, owner only, CSV only, 1,000 pupils per file, preview before
+//      import, duplicates not added twice, nobody emailed or texted by the import, no undo. Progress ratings never
+//      come across; old payments become a dated note on the pupil, never Payment or Invoice rows.
+//    · The Help panel exists in the app (src/components/support/*).
+//  - Guarantee: GUARANTEE_MONTHS in src/config/switch-offer.ts (6, John to confirm). Prices from src/config/offer.ts.
+//  - One sign-up call to action (the navy band). SignupAttribution on BaseLayout tags it with dsp_page=/switch/.
+//  - HowTo schema is not used: Google retired HowTo rich results in 2023. BreadcrumbList + FAQPage + WebPage only.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
+import { OFFER, PRICING as P } from '../../config/offer';
+import { GUARANTEE_MONTHS as M, SWITCH_EMAIL, SWITCH_MAILTO } from '../../config/switch-offer';
+
+const pageUrl = 'https://driveschoolpro.com/switch/';
+
+const appLink = (href: string, name: string) => `<a href="${href}" class="text-brand-red font-semibold hover:underline">${name}</a>`;
+const TD = appLink('/switch/total-drive/', 'Switching from Total Drive');
+const MDT = appLink('/switch/mydrivetime/', 'Switching from MyDriveTime');
+
+const sendUs = [
+  {
+    what: 'Export files the importer reads as they are',
+    detail: `the pupil, lesson and payment exports from either app on ${TD} or ${MDT}`,
+    get: 'your pupils, booked and past lessons, unused prepaid hours, and payment history as a dated note on each pupil',
+  },
+  {
+    what: 'Any other list',
+    detail: 'a CSV from another app, a spreadsheet, or a photo of your paper diary or pupil list',
+    get: 'your pupils, with their contact details, address, licence number and notes where you have them. You add booked lessons in the diary yourself',
+  },
+];
+
+const terms = [
+  `<strong>Who it covers:</strong> anyone on a paid plan (Solo or School, at the standard or founding price).`,
+  `<strong>When:</strong> ask within ${M} months of your first payment. Nothing is charged before ${P.startDate}, so the guarantee starts when you start paying.`,
+  `<strong>How to claim:</strong> reply to any email from us, or use the Help panel in the app. You don't need to give a reason.`,
+  `<strong>What is refunded:</strong> every monthly plan payment you've made to us, back to the card you paid with. The ${P.cardFeePercent}% fee on card payments from your pupils, and Stripe's own fees, aren't plan payments and aren't included.`,
+  `<strong>Afterwards:</strong> your paid plan stops and your account moves to the Free plan, with your records kept. One claim per account.`,
+];
+
+const steps = [
+  {
+    title: 'Create your account',
+    time: 'about 2 minutes',
+    body: `Sign up with your email. There's no card to enter, and nothing to pay until ${P.startDate}.`,
+  },
+  {
+    title: 'Send us your records, or import them yourself',
+    time: 'a few minutes of yours',
+    body: `Email your export or your list to <a href="${SWITCH_MAILTO}" class="text-brand-red font-semibold hover:underline">${SWITCH_EMAIL}</a> from the address you signed up with, and we add it for you. Or open <strong>Settings</strong>, then <strong>Import Pupils</strong>, and upload a CSV file. You see every row before anything is added.`,
+  },
+  {
+    title: 'Check next week, then run both for a while',
+    time: 'about 10 minutes',
+    body: `Look through next week in the DriveSchoolPro diary. Switch off reminders in your old app once your lessons are in, so pupils aren't reminded twice. Keep the old app or diary until you're sure, then stop using it.`,
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is it really free for you to move my records?',
+    answer: `Yes. Email your export files or your list to ${SWITCH_EMAIL} from the address you signed up with, and we add them to your account at no cost. If you'd rather do it yourself, the importer in Settings is free too.`,
+    links: [{ text: 'How the pupil import works', url: '/features/pupil-import/' }],
+  },
+  {
+    question: 'Will my pupils hear from DriveSchoolPro when you add them?',
+    answer: "Not from the import. Adding pupils doesn't email or text anyone. Once a pupil has an upcoming lesson in DriveSchoolPro, they get the normal email reminder the day before it, so switch reminders off in your old app at the same time. You choose when to invite pupils to the pupil app.",
+    links: [{ text: 'The pupil app', url: '/features/pupil-app/' }],
+  },
+  {
+    question: "I keep everything on paper. Can you still help?",
+    answer: `Yes. Take a clear photo of your pupil list or the pages of your diary with your pupils' details, and email it to ${SWITCH_EMAIL}. We add your pupils for you. Booked lessons from a paper diary aren't copied across, so you put the next few weeks into the DriveSchoolPro diary yourself.`,
+    links: [],
+  },
+  {
+    question: "What doesn't come across from my old app?",
+    answer: "Progress ratings, because DriveSchoolPro uses the DVSA's 27 skills, so you rate each pupil afresh at their next lesson. Old payments arrive as a dated note on each pupil, not as payment or invoice records, so keep your old app's finance export for your tax return. Lesson prices are set once in Settings.",
+    links: [],
+  },
+  {
+    question: 'When does the money-back guarantee start?',
+    answer: `With your first payment. DriveSchoolPro is free until 31 March 2027 and doesn't ask for a card, so there is nothing to refund before then. From your first payment for Solo or School, you have ${M} months to ask for every plan payment back, by replying to any email from us or through the Help panel.`,
+    links: [{ text: 'Pricing', url: '/pricing/' }],
+  },
+];
+---
+
+<BaseLayout
+  title="Switching to DriveSchoolPro: Free Move and Money-Back Guarantee"
+  description={`Switching diary app? Send us your export or your list and we add your pupils for you, free. Paid plans come with a ${M}-month money-back guarantee.`}
+  publishedDate="2026-12-04"
+  modifiedDate="2026-12-04"
+  showUpdated
+  image="/images/marketing/import-your-pupils-poster.webp"
+>
+  <BreadcrumbsEnhanced items={[{ label: 'Home', href: '/' }, { label: 'Switching to DriveSchoolPro' }]} site="driveschool" />
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <p class="text-sm uppercase tracking-wider text-gray-400 mb-3">Switching to DriveSchoolPro</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-brand-navy leading-tight mb-6">We move you across for free, and you get your money back if it doesn't suit you</h1>
+      <p class="text-xl text-gray-600 leading-relaxed mb-8">The hard part of changing diary app is rarely choosing one. It's the evening of retyping pupils, and the worry of paying for something that turns out not to fit how you work. So we take both off your plate: send us your records and we add them for you, and once you're paying, you can ask for your money back.</p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#steps" class="btn-secondary text-lg px-8 py-4 text-center">How switching works</a>
+        <a href="#guarantee" class="btn-outline text-lg px-8 py-4 text-center">The guarantee</a>
+      </div>
+      <p class="mt-4 text-sm text-gray-500">{OFFER.short}. No card needed.</p>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100" id="move">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">We move your records for you, free</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-8 font-medium">Email your export or your list to <a href={SWITCH_MAILTO} class="text-brand-red font-semibold hover:underline">{SWITCH_EMAIL}</a> from the address you signed up with, and we add it to your account. What comes across depends on what you send.</p>
+      <div class="grid md:grid-cols-2 gap-4 mb-8">
+        {sendUs.map((s) => (
+          <div class="card">
+            <h3 class="font-bold text-brand-navy mb-1">{s.what}</h3>
+            <p class="text-sm text-gray-500 mb-3" set:html={s.detail} />
+            <p class="text-gray-700"><span class="font-semibold">We add:</span> {s.get}.</p>
+          </div>
+        ))}
+      </div>
+      <h3 class="text-xl font-bold text-brand-navy mb-2">Or do it yourself in a few minutes</h3>
+      <p class="text-lg text-gray-600 leading-relaxed mb-4">Open <strong>Settings</strong>, then <strong>Import Pupils</strong>. Upload the export files from either app above as they are, or any other CSV file and match its columns. You see every row before anything is added, a pupil you already have isn't added twice, and nobody is emailed or texted. There's no undo, so check the preview before you tap Import.</p>
+      <p class="text-lg text-gray-600 leading-relaxed">Either way, progress ratings stay in your old app, and old payments arrive as a note on each pupil rather than as payment records. Keep your old exports somewhere safe: they are your records. More on <a href="/features/pupil-import/" class="text-brand-red font-semibold hover:underline">what the pupil import brings across</a>.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white border-t border-gray-100" id="guarantee">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Your money back if it doesn't suit you</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-6 font-medium">DriveSchoolPro is free until 31 March 2027, with no card. From {P.startDate} there's a permanent Free plan, Solo at £{P.solo.price} a month and School at £{P.school.price} a month plus £{P.school.perExtraInstructor} for each extra instructor. If you choose a paid plan and it doesn't suit you, ask within {M} months of your first payment and we refund every plan payment, no questions.</p>
+      <div class="rounded-xl border border-gray-200 bg-brand-red-light/40 p-6">
+        <h3 class="font-bold text-brand-navy mb-3">The terms</h3>
+        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+          {terms.map((t) => <li set:html={t} />)}
+        </ul>
+      </div>
+      <p class="text-sm text-gray-500 mt-4">Full prices are on our <a href="/pricing/" class="underline hover:text-brand-red">pricing page</a>. The guarantee is in addition to your rights under our <a href="/terms/" class="underline hover:text-brand-red">Terms of Service</a>.</p>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50 border-t border-gray-100" id="steps">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-8">How switching works</h2>
+      <ol class="space-y-6">
+        {steps.map((s, i) => (
+          <li class="flex gap-4">
+            <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">{i + 1}</span>
+            <div class="min-w-0">
+              <h3 class="font-bold text-brand-navy mb-1">{s.title} <span class="font-normal text-sm text-gray-500">({s.time})</span></h3>
+              <p class="text-gray-600 break-words" set:html={s.body} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-white border-t border-gray-100">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">Moving from a particular app?</h2>
+      <p class="text-lg text-gray-600 mb-6">These pages show where to find each app's export and what comes across, step by step.</p>
+      <ul class="space-y-3 text-lg">
+        <li><a href="/switch/total-drive/" class="text-brand-red font-semibold hover:underline">Switching from Total Drive &rarr;</a></li>
+        <li><a href="/switch/mydrivetime/" class="text-brand-red font-semibold hover:underline">Switching from MyDriveTime &rarr;</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <FAQEnhanced faqs={faqs} site="driveschool" pageUrl={pageUrl} title="Switching: common questions" />
+
+  <section class="section bg-brand-navy text-white">
+    <div class="container-custom text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to move across?</h2>
+      <p class="text-lg text-gray-300 mb-8">{OFFER.short}. No card, no contract. Sign up, send us your records, and keep your old diary running until you're sure.</p>
+      <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label} &rarr;</a>
+    </div>
+  </section>
+</BaseLayout>
