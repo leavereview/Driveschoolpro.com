@@ -140,8 +140,8 @@ const FORBIDDEN = [
 
 /** Phrase is only allowed when a marker sits nearby. [phrase, need, window, why] */
 const PAIRED = [
-  ['recurring lesson', 'coming soon', 120, 'recurringBookingFlag is off'],
-  ['recurring series', 'coming soon', 120, 'recurringBookingFlag is off'],
+  // Repeating lessons went live in the app (driveschoolpro #2363, seen in Production on
+  // 2026-12-12), so the two 'recurring ... needs coming soon' rules moved to STALE below.
   // Test bookings/results and pass-rate reporting are BUILT but hidden: /tests
   // and /reports/tests share one predicate (testsReportFlag, off). The decision
   // is to keep selling them as upcoming rather than drop them, so they are
@@ -178,6 +178,10 @@ const STALE = [
   ['online payments', 'coming soon', 60, 'Stripe Connect is live'],
   ['online booking', 'coming soon', 60, 'portal booking and the embed widget are live'],
   ['multi-instructor management', 'coming soon', 60, 'FOUNDING includes School tier'],
+  ['recurring lesson', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
+  ['recurring series', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
+  ['repeating lesson', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
+  ['repeating weekly', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
 ];
 
 /**
