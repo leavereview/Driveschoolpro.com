@@ -10,6 +10,30 @@ import PlayableClip from '../components/PlayableClip.astro';
 import { OFFER } from '../config/offer';
 import { planOffers } from '../utils/schema/plan-offers';
 
+// VideoObject schema for the 1-minute demo (video published on YouTube 13 Dec 2026)
+const demoVideoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "DriveSchoolPro: driving instructor software, 1-minute demo",
+  "description": "A one-minute tour of DriveSchoolPro: diary, booking with clash checks, importing pupils, DVSA skills tracking, the pupil app and who owes you what.",
+  "thumbnailUrl": "https://driveschoolpro.com/images/marketing/driveschoolpro-demo-poster.webp",
+  "uploadDate": "2026-12-13",
+  "duration": "PT1M8S",
+  "contentUrl": "https://driveschoolpro.com/videos/driveschoolpro-demo.mp4",
+  "embedUrl": "https://www.youtube.com/embed/rY5IlQ3_M64"
+};
+
+// Voice-over of the demo video, word for word (shown as the transcript)
+const demoTranscript = [
+  "If you teach people to drive, your evenings go on the diary, messages and chasing payments. DriveSchoolPro puts all of it in one app.",
+  "Bring your pupils across from a spreadsheet, or straight from Total Drive or MyDriveTime. Booked lessons and prepaid hours come too.",
+  "Book a lesson in a few taps. Every booking is checked for clashes, so you never double-book yourself or the car.",
+  "Need to move one? Pick a new time, and your pupil gets the update by email, plus a reminder the day before every lesson.",
+  "After the lesson, tick off what you covered against the twenty-seven DVSA skills. Before the next one, a short briefing shows where they're up to.",
+  "Pupils get their own app. They see their lessons and their progress, and they can pay you by card.",
+  "And you can always see who owes you what. DriveSchoolPro is free to start, with every feature and no card needed. Sign up at drive school pro dot com."
+];
+
 // SoftwareApplication Schema
 const softwareApplicationSchema = {
   "@context": "https://schema.org",
@@ -166,9 +190,10 @@ const homeFaqs = [
 ];
 ---
 
-<BaseLayout title="Driving School Software UK: Free Until 2027 | DriveSchoolPro" description={`Driving school software for UK instructors and schools: DVSA 27-skill tracking, online booking, clash checks and reminders. ${OFFER.short}, no card.`} image="/images/marketing/dashboard-overview.webp" modifiedDate="2026-11-29" showUpdated>
+<BaseLayout title="Driving School Software UK: Free Until 2027 | DriveSchoolPro" description={`Driving school software for UK instructors and schools: DVSA 27-skill tracking, online booking, clash checks and reminders. ${OFFER.short}, no card.`} image="/images/marketing/dashboard-overview.webp" modifiedDate="2027-01-02" showUpdated>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(demoVideoSchema)} />
   </Fragment>
 
   <!-- Hero -->  <!-- (announcement banner now rendered site-wide via PromoBanner in BaseLayout) -->
@@ -233,6 +258,36 @@ const homeFaqs = [
           Built for UK ADIs
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- 1-minute demo video (13 Dec 2026). Self-hosted MP4 with a YouTube link and the voice-over as a transcript. -->
+  <section id="demo-video" class="section bg-white border-b border-gray-100 scroll-mt-20">
+    <div class="container-custom">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">See DriveSchoolPro in one minute</h2>
+        <p class="text-lg text-gray-600">A quick tour of the diary, booking, pupils and payments, with captions.</p>
+      </div>
+      <div class="max-w-3xl mx-auto">
+        <video
+          data-howto
+          class="w-full h-auto rounded-2xl shadow-xl border border-gray-200 bg-brand-navy"
+          src="/videos/driveschoolpro-demo.mp4"
+          poster="/images/marketing/driveschoolpro-demo-poster.webp"
+          width="1280" height="720"
+          controls preload="none" playsinline
+          aria-label="A one-minute demo of DriveSchoolPro with a voice-over and captions: the diary, booking with clash checks, importing pupils, ticking off DVSA skills, the pupil app and who owes you what. The full voice-over is in the transcript below."
+        ></video>
+        <p class="mt-4 text-center">
+          <a href="https://youtu.be/rY5IlQ3_M64" class="text-brand-red font-semibold hover:underline" rel="noopener">Watch on YouTube</a>
+        </p>
+        <details class="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
+          <summary class="cursor-pointer font-semibold text-brand-navy">Read the transcript</summary>
+          <div class="mt-3 space-y-3 text-gray-600">
+            {demoTranscript.map((line) => <p>{line}</p>)}
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
