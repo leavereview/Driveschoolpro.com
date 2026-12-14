@@ -14,26 +14,40 @@ import CompetitorComparison from '../../components/compare/CompetitorComparison.
 //   /why-join-adi ("sync it with your iPhone or Google calendar"; "send digital invoices ... polite reminders")
 //   /why-join-adi/diary-management (learner app only for PassMeFast course learners; private learners get email)
 //   /why-join-adi/adi-finance-tools ("Money in" and "Money out")
+// 14 Dec 2026 (issue #215): re-checked the site, the /faq answers and both app-store listings, plus
+//   /why-join-adi/professional-development (articles, videos and monthly webinars with Intelligent Instructor+),
+//   /why-join-adi/track-learner-progress ("Standards Check Indicator"; private learners emailed each progress update),
+//   /why-join-adi ("take direct payments via card, Apple Pay or Google Pay"),
+//   /faq ("Can PDIs use ADI Network?": yes; cancellation policy "anything from 12-72 hours", terms emailed before
+//     the first lesson). Multi-instructor schools and pupil self-booking still not found.
 // "Not listed" = not found on those pages; never "No" unless the vendor says so.
 const rows = [
   { label: 'What it mainly is', values: ['Software to run your diary and pupils', 'Jobs board of pre-sold PassMeFast courses, plus a diary'] },
   { label: 'AI lesson briefings', values: [true, 'Not listed'] },
-  { label: 'DVSA 27-skill, 8-category progress tracking', values: [true, 'Progress tracker and reflective log; DVSA skills not named'] },
+  { label: 'DVSA 27-skill, 8-category progress tracking', values: [true, 'Progress tracker, reflective log and a standards check indicator; DVSA skills not named'] },
   { label: 'Pupils book online from your website', values: [true, 'Not listed'] },
   { label: 'Automatic lesson reminders', values: ['Email', 'Emails learners when lessons are scheduled or changed'] },
   { label: 'Pupil app or portal', values: ['Yes (iOS, Android or web)', 'App for PassMeFast course learners; private learners get emails'] },
-  { label: 'Card payments', values: ['Yes (Stripe)', 'Yes (Stripe payment links; small per-payment fee)'] },
+  { label: 'Card payments', values: ['Yes (Stripe)', 'Yes (Stripe payment links: card, Apple Pay or Google Pay; small per-payment fee)'] },
   { label: 'Invoices and pupil balances', values: [true, 'Yes (digital invoices, payment chasers, outstanding payments)'] },
   { label: 'Expense tracking', values: ['Yes (expenses log with receipt photos)', 'Yes (money in and money out)'] },
   { label: 'Google / Apple Calendar', values: ['One-way feed (subscribe in Google, Apple or Outlook); no two-way sync', 'Yes (sync with iPhone or Google calendar)'] },
+  { label: 'Cancellation notice you set', values: ['Yes (1 to 72 hours, for online bookings)', 'Yes (12 to 72 hours; your terms emailed to learners before the first lesson)'] },
   { label: 'Vehicle MOT, tax and insurance tracking', values: [true, 'Not listed'] },
   { label: 'Multi-instructor schools', values: [true, 'Not listed'] },
+  { label: 'Trainee instructors (PDIs)', values: ['Free while you are a trainee', 'Yes (PDIs can use it; the app is free)'] },
+  { label: 'CPD articles, videos and webinars', values: [false, 'Yes (with Intelligent Instructor+, new content each month)'] },
   { label: 'Ready-made paid courses with test dates', values: [false, 'Yes (core of the product)'] },
   { label: 'Test date handling', values: ['Coming soon', 'Yes (add tests, accept, reject or ask to change test dates, log pass or fail)'] },
   { label: 'Price to the instructor', values: ['Free until 31 March 2027, then Free plan or £22/month', 'Free (earns from courses and payment fees)'] },
 ];
 
 const faqs = [
+  {
+    question: 'What is ADI Network?',
+    answer: "ADI Network is a free app for UK driving instructors and trainee instructors (PDIs), from the company behind PassMeFast. At its core is a jobs board of pre-sold intensive courses with test dates already booked. Around that it has a diary with phone calendar sync, a progress tracker, invoices and Stripe payment links, and CPD articles, videos and monthly webinars made with Intelligent Instructor+. It runs on iPhone, Android and in a web browser.",
+    links: [{ text: 'ADI Network', url: 'https://www.adinetwork.co.uk/' }],
+  },
   {
     question: 'Is ADI Network really free?',
     answer: "Yes. ADI Network says the app is completely free to instructors. It's run by the company behind PassMeFast, and says it makes its money by advertising driving courses through the app and by introducing industry partners. Card payments carry a small processing fee, which you can pass on to the learner. DriveSchoolPro is free until 31 March 2027, then has a permanent Free plan for 1 instructor and up to 60 lessons a month, or Solo at £22 a month with no VAT charged.",
@@ -45,13 +59,18 @@ const faqs = [
     links: [{ text: 'DriveSchoolPro for driving instructors', url: '/driving-instructor-software/' }],
   },
   {
+    question: 'Can trainee instructors use ADI Network or DriveSchoolPro?',
+    answer: "Yes, both. ADI Network says you don't need to be a fully qualified ADI to use it. DriveSchoolPro is free for trainee instructors for as long as you're a trainee, including after 31 March 2027: tick \"I'm a trainee instructor\" when you sign up.",
+    links: [{ text: 'DriveSchoolPro for trainee instructors', url: '/free-for-trainee-instructors/' }],
+  },
+  {
     question: 'Does either track the DVSA 27 skills?',
     answer: "DriveSchoolPro tracks all 27 DVSA skills in 8 categories, lesson by lesson, and pupils see their own progress. ADI Network has a progress tracker covering key skills such as manoeuvres, moving off and mirrors, plus a reflective log, but it doesn't name the full DVSA framework.",
     links: [{ text: 'How DriveSchoolPro tracks progress', url: '/how-progress-works/' }],
   },
   {
     question: 'Is this a fair comparison?',
-    answer: "We've tried to make it one. The ADI Network column only records what its own website and app-store listings say, first checked on 16 October 2026 and re-checked, including its FAQ answers, on 9 November 2026. Where we couldn't find a feature we say \"Not listed\", not \"No\". If you spot an error, email info@driveschoolpro.com and we'll correct it.",
+    answer: "We've tried to make it one. The ADI Network column only records what its own website and app-store listings say, first checked on 16 October 2026 and re-checked, including its FAQ answers, on 9 November and 14 December 2026. Where we couldn't find a feature we say \"Not listed\", not \"No\". If you spot an error, email info@driveschoolpro.com and we'll correct it.",
     links: [{ text: 'ADI Network', url: 'https://www.adinetwork.co.uk/' }],
   },
 ];
@@ -59,16 +78,17 @@ const faqs = [
 
 <CompetitorComparison
   competitor={{ name: 'ADI Network', slug: 'adi-network', pricingUrl: 'https://www.adinetwork.co.uk/' }}
+  h1="ADI Network vs DriveSchoolPro"
   seo={{
-    title: 'DriveSchoolPro vs ADI Network: Comparison | DriveSchoolPro',
-    description: 'DriveSchoolPro vs ADI Network, the free PassMeFast instructor app: diary, DVSA tracking, booking, payments and course jobs. Free until 31 March 2027.',
+    title: 'ADI Network vs DriveSchoolPro: What Each App Does (2026)',
+    description: 'ADI Network, the free PassMeFast instructor app, vs DriveSchoolPro: course jobs, diary, DVSA progress, payments, CPD and trainee use. Checked 14 Dec 2026.',
     schemaDescription: 'Comparison of DriveSchoolPro and ADI Network for UK driving instructors, including what each is built for.',
     datePublished: '2026-10-16',
-    dateModified: '2026-11-19',
+    dateModified: '2026-12-14',
   }}
-  checkedOn="9 November 2026"
+  checkedOn="14 December 2026"
   heroIntro="ADI Network and DriveSchoolPro solve different problems. This page sets out what each is for, feature by feature."
-  featuredAnswer="ADI Network is a free app from the company behind PassMeFast. Its core is a jobs board of pre-sold intensive courses with test dates already booked, with a diary, calendar sync, progress tracker, test results, invoices and payment links on top. DriveSchoolPro is software for running your own pupils: online booking from your website, a pupil app for every pupil, all 27 DVSA skills tracked, AI lesson briefings, vehicle tracking and multi-instructor schools. Many instructors could use both."
+  featuredAnswer="ADI Network is a free app from the company behind PassMeFast. Its core is a jobs board of pre-sold intensive courses with test dates already booked, with a diary, calendar sync, progress tracker, test results, invoices, payment links and CPD training on top, and trainee instructors can use it too. DriveSchoolPro is software for running your own pupils: online booking from your website, a pupil app for every pupil, all 27 DVSA skills tracked, AI lesson briefings, vehicle tracking and multi-instructor schools. Many instructors could use both."
   intro="This page is for an instructor who uses ADI Network, or is thinking about it, and wants to know whether DriveSchoolPro does something different. It does, because the two are built for different jobs."
   rows={rows}
   switchHeading="What DriveSchoolPro adds"
@@ -92,18 +112,19 @@ const faqs = [
     },
   ]}
   gapsHeading="What DriveSchoolPro doesn't do"
-  gapsBody="DriveSchoolPro doesn't supply work. There's no jobs board or ready-made courses with test dates, so it won't fill your diary the way ADI Network's course jobs can. Recording test bookings and results is coming soon, where ADI Network lets you log a pass or fail today. Our calendar link is a one-way feed (you subscribe to it in Google, Apple or Outlook) with no two-way sync; ADI Network lists calendar sync. If you mainly want paid course work, ADI Network is built for that."
+  gapsBody="DriveSchoolPro doesn't supply work. There's no jobs board or ready-made courses with test dates, so it won't fill your diary the way ADI Network's course jobs can. Recording test bookings and results is coming soon, where ADI Network lets you log a pass or fail today. Our calendar link is a one-way feed (you subscribe to it in Google, Apple or Outlook) with no two-way sync; ADI Network lists calendar sync. We have no CPD library either, where ADI Network includes training articles, videos and monthly webinars. If you mainly want paid course work, ADI Network is built for that."
   sources={[
     { label: 'ADI Network', url: 'https://www.adinetwork.co.uk/' },
     { label: 'ADI Network: why join', url: 'https://www.adinetwork.co.uk/why-join-adi' },
     { label: 'ADI Network: FAQs', url: 'https://www.adinetwork.co.uk/faq' },
     { label: 'ADI Network: diary management', url: 'https://www.adinetwork.co.uk/why-join-adi/diary-management' },
     { label: 'ADI Network: track learner progress', url: 'https://www.adinetwork.co.uk/why-join-adi/track-learner-progress' },
+    { label: 'ADI Network: professional development', url: 'https://www.adinetwork.co.uk/why-join-adi/professional-development' },
     { label: 'ADI Network: finance tools', url: 'https://www.adinetwork.co.uk/why-join-adi/adi-finance-tools' },
     { label: 'ADI Network on the App Store', url: 'https://apps.apple.com/gb/app/adi-network-instructor-app/id6450789318' },
     { label: 'ADI Network on Google Play', url: 'https://play.google.com/store/apps/details?id=com.passmefast.portal.adi' },
   ]}
   faqs={faqs}
   faqTitle="DriveSchoolPro vs ADI Network: common questions"
-  updates={[{ date: '11 December 2026', text: 'updated our own column only: DriveSchoolPro now has an expenses log with receipt photos, a mileage log and tax-quarter totals with a file for your accountant. It still does not link to accounting software or file with HMRC. Nothing in the ADI Network column was re-checked.' }, { date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the ADI Network column was re-checked.' }, { date: '9 November 2026', text: 'checked again, including ADI Network\'s FAQ. We corrected the reminders cell (learners get an email when a lesson is scheduled or changed) and the pupil-app cell, and added its calendar sync, test results, invoices and expense tracking.' }]}
+  updates={[{ date: '14 December 2026', text: 'checked again, including ADI Network\'s FAQ. We added its CPD articles, videos and webinars, its standards check indicator, use by trainee instructors (PDIs), the cancellation policy you set, and card, Apple Pay and Google Pay payments. Nothing we had listed had been removed.' }, { date: '11 December 2026', text: 'updated our own column only: DriveSchoolPro now has an expenses log with receipt photos, a mileage log and tax-quarter totals with a file for your accountant. It still does not link to accounting software or file with HMRC. Nothing in the ADI Network column was re-checked.' }, { date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the ADI Network column was re-checked.' }, { date: '9 November 2026', text: 'checked again, including ADI Network\'s FAQ. We corrected the reminders cell (learners get an email when a lesson is scheduled or changed) and the pupil-app cell, and added its calendar sync, test results, invoices and expense tracking.' }]}
 />
