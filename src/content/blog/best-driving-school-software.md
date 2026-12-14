@@ -139,8 +139,7 @@ What each platform's own site says it does, where it's the better fit, and what 
 - Email lesson reminders with delivery logs
 
 **What it doesn't do yet:**
-- No text reminders yet (text and WhatsApp coming soon), no theory content, no cancellation-gap broadcast and no parent accounts
-- Recording test bookings and results is coming soon
+- No text reminders yet (text and WhatsApp coming soon), no theory content and no parent accounts
 - No two-way Google Calendar sync (there is a one-way calendar feed you subscribe to from Google, Apple or Outlook) and no enquiry list. Pupils can be imported from a CSV file (Total Drive and MyDriveTime exports are read directly), but lesson history and payments don't come across
 - No white-labelling or franchise tools
 - Its 3% card fee is higher than Passly's or GoRoadie Pro's

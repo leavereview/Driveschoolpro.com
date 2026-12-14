@@ -25,8 +25,8 @@ const rows = [
   { label: 'Pupil app or portal', values: ['Yes (iOS, Android or web)', 'Yes (iOS and Android app)'] },
   { label: 'Parent access', values: [false, 'Yes'] },
   { label: 'Multi-instructor schools', values: [true, 'Yes (sponsored instructor seats)'] },
-  { label: 'Test bookings and results recording (coming soon)', values: ['Coming soon', 'Not listed (DL25-style fault records listed)'] },
-  { label: 'Cancellation-gap broadcast to pupils', values: [false, 'Yes (publish gaps to chosen pupils)'] },
+  { label: 'Test bookings and results recording', values: ['Yes (date, time and centre on the pupil\'s record; result with faults)', 'Not listed (DL25-style fault records listed)'] },
+  { label: 'Cancellation-gap broadcast to pupils', values: ['Yes (offer a free slot to pupils by email; first to claim it books it)', 'Yes (publish gaps to chosen pupils)'] },
   { label: 'Test-centre route library', values: [false, 'Yes'] },
   { label: 'Theory content', values: [false, 'Not listed'] },
   { label: 'Free migration of your existing records', values: [false, 'Not listed'] },
@@ -100,7 +100,7 @@ const faqs = [
     },
   ]}
   gapsHeading="What DriveSchoolPro doesn't do yet"
-  gapsBody="DriveSchoolPro has no parent login, no way to publish a cancelled slot to chosen pupils, no two-way Google or Apple Calendar sync (our calendar link is a one-way feed), and no test-centre route library, all of which LessonBuddy lists. Lesson reminders go out by email only for now (WhatsApp is coming soon), recording test bookings and results is coming soon, and we don't offer free bulk migration of your records yet. If any of these decides it for you, that's a fair reason to choose LessonBuddy."
+  gapsBody="DriveSchoolPro has no parent login, no two-way Google or Apple Calendar sync (our calendar link is a one-way feed), and no test-centre route library, all of which LessonBuddy lists. Lesson reminders go out by email only for now (WhatsApp is coming soon), and we don't offer free bulk migration of your records yet. If any of these decides it for you, that's a fair reason to choose LessonBuddy."
   sources={[
     { label: 'LessonBuddy — home page', url: 'https://lessonbuddy.co.uk/' },
     { label: 'LessonBuddy — features', url: 'https://lessonbuddy.co.uk/features/' },
@@ -112,5 +112,5 @@ const faqs = [
   ]}
   faqs={faqs}
   faqTitle="DriveSchoolPro vs LessonBuddy — common questions"
-  updates={[{ date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the LessonBuddy column was re-checked.' }, { date: '9 November 2026', text: 'corrected after LessonBuddy told us about errors. LessonBuddy checks the diary for clashes before booking and syncs with Google and Apple Calendar, and the page now says so. Its in-car support covers Apple CarPlay as well as Android Auto.' }]}
+  updates={[{ date: '14 December 2026', text: 'updated our own column only: DriveSchoolPro can now offer a free slot to pupils by email (the first to claim it books it), and records test dates and results, with faults, on the pupil\'s record. Nothing in the LessonBuddy column was re-checked.' }, { date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the LessonBuddy column was re-checked.' }, { date: '9 November 2026', text: 'corrected after LessonBuddy told us about errors. LessonBuddy checks the diary for clashes before booking and syncs with Google and Apple Calendar, and the page now says so. Its in-car support covers Apple CarPlay as well as Android Auto.' }]}
 />
