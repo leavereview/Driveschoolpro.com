@@ -27,7 +27,7 @@ test('the sub-processor list includes every provider the #119 review found in us
   const names = SUBPROCESSORS.map((s) => s.name).join(' | ');
   for (const vendor of [
     'Vercel', 'Neon', 'Amazon Web Services', 'Stripe', 'Resend', 'Anthropic', 'Firebase',
-    'Google Maps', 'Sentry', 'Upstash', 'Freshworks', 'Twilio', 'Imagin Studio', 'Slack',
+    'Google Maps', 'Sentry', 'Upstash', 'Twilio', 'Imagin Studio', 'Slack',
     'PostHog', 'Mailchimp', 'Google Analytics', 'Formspree', 'Google Fonts', 'Metricool', 'Arcade',
   ]) {
     assert.ok(names.includes(vendor), `missing ${vendor}`);
@@ -40,7 +40,8 @@ test('AWS backups and Twilio sit with the providers that can receive pupil data'
   const pupil = SUBPROCESSORS.filter((s) => s.section === 'pupil').map((s) => s.name);
   assert.ok(pupil.includes('Amazon Web Services'));
   assert.ok(pupil.includes('Twilio'));
-  assert.ok(pupil.some((n) => n.startsWith('Freshworks')));
+  // Freshdesk was closed on 14 Dec 2026 (app #2429 decommissioned it on 29 Nov).
+  assert.ok(!SUBPROCESSORS.some((s) => s.name.startsWith('Freshworks')));
 });
 
 test('the list makes no AI-training promise about providers', () => {
