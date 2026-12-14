@@ -133,6 +133,12 @@ const FORBIDDEN = [
   ['take no commission', 'platform commission is 3% (connect-fees.ts, JP 2026-08-24)'],
   // Pupil CSV import shipped in the app (driveschoolpro bae40c1f3, Settings > Import Pupils), so the
   // 2026-10-05 'no pupil import' rule was removed on 2026-11-11.
+  // Free slot offers are live for every school (NEXT_PUBLIC_SLOT_OFFERS_ENABLED=true since
+  // 4 Dec 2026; offer email fixed to reach the inbox 12 Dec, driveschoolpro #2557).
+  ['no way to broadcast a cancelled slot', 'slot offers are live (NEXT_PUBLIC_SLOT_OFFERS_ENABLED)'],
+  ['no cancellation-gap broadcast', 'slot offers are live (NEXT_PUBLIC_SLOT_OFFERS_ENABLED)'],
+  ["can't broadcast a cancelled slot", 'slot offers are live (NEXT_PUBLIC_SLOT_OFFERS_ENABLED)'],
+  ["can't offer a cancelled slot", 'slot offers are live (NEXT_PUBLIC_SLOT_OFFERS_ENABLED)'],
   ['inc vat', 'JOHN POWELL LTD is not VAT-registered'],
   ['including vat', 'JOHN POWELL LTD is not VAT-registered'],
   ['#ff385c', 'not a brand token'],
@@ -142,23 +148,17 @@ const FORBIDDEN = [
 const PAIRED = [
   // Repeating lessons went live in the app (driveschoolpro #2363, seen in Production on
   // 2026-12-12), so the two 'recurring ... needs coming soon' rules moved to STALE below.
-  // Test bookings/results and pass-rate reporting are BUILT but hidden: /tests
-  // and /reports/tests share one predicate (testsReportFlag, off). The decision
-  // is to keep selling them as upcoming rather than drop them, so they are
-  // allowed wherever a coming-soon marker sits alongside.
+  // Pass-rate reporting is BUILT but hidden: /reports/tests sits behind
+  // testsReportFlag (off). The decision is to keep selling it as upcoming, so it
+  // is allowed wherever a coming-soon marker sits alongside.
   //
-  // These match PRODUCT-CAPABILITY phrasings only. Bare "pass rate" and "test
-  // results" are domain vocabulary all over the blog - DVSA national rates,
-  // "Premature Test Bookings" as a section heading - and guarding them produced
-  // 33 hits that were almost all legitimate editorial. A guard that cries wolf
-  // gets switched off, so it only fires on wording that promises a feature.
-  ['recording test bookings', 'coming soon', 160, 'testsReportFlag is off'],
-  ['record test bookings', 'coming soon', 160, 'testsReportFlag is off'],
-  ['practical test booking', 'coming soon', 160, 'testsReportFlag is off'],
-  ['logging test bookings', 'coming soon', 160, 'testsReportFlag is off'],
-  ['log test bookings', 'coming soon', 160, 'testsReportFlag is off'],
-  ['test bookings and results', 'coming soon', 160, 'testsReportFlag is off'],
-  ['test bookings and test results', 'coming soon', 160, 'testsReportFlag is off'],
+  // Test DATES and RESULTS on a pupil's record are live (Licence & Tests card,
+  // not behind any flag: add test date, time, centre and reference, record the
+  // result with faults; driveschoolpro #2487, #2525, checked 2026-12-14), so the
+  // old 'test bookings ... needs coming soon' pairs moved to STALE below.
+  //
+  // These match PRODUCT-CAPABILITY phrasings only. Bare "pass rate" is domain
+  // vocabulary all over the blog (DVSA national rates), so it is not guarded.
   ['pass-rate reporting', 'coming soon', 160, 'testsReportFlag is off'],
   ['pass rate reporting', 'coming soon', 160, 'testsReportFlag is off'],
 ];
@@ -182,6 +182,9 @@ const STALE = [
   ['recurring series', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
   ['repeating lesson', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
   ['repeating weekly', 'coming soon', 60, 'repeating lessons are live (seen in Production 2026-12-12)'],
+  ['test bookings and results', 'coming soon', 60, 'test dates and results are recorded on the pupil record (live, checked 2026-12-14)'],
+  ['recording test bookings', 'coming soon', 60, 'test dates and results are recorded on the pupil record (live, checked 2026-12-14)'],
+  ['test bookings, test results', 'coming soon', 60, 'test dates and results are recorded on the pupil record (live, checked 2026-12-14)'],
 ];
 
 /**

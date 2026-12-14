@@ -14,7 +14,7 @@ faqs:
   - question: "Should I charge for no-shows?"
     answer: "Yes. Charging for no-shows (or forfeiting a deposit) is standard practice and is essential to reducing repeat offenders. The first time, many ADIs issue a warning rather than charge — which is fair and preserves the relationship. The second time, the full lesson fee applies. Students who have financial skin in the game are significantly less likely to no-show."
   - question: "What is the best way to send driving lesson reminders?"
-    answer: "Automated reminders are the most effective fix. Send two — one 24 hours before the lesson and one 2 hours before — and ask students to confirm. Driving school software like DriveSchoolPro sends these automatically by email (with WhatsApp reminders coming soon), so you set them up once and they run for every lesson without any manual effort."
+    answer: "Automated reminders are the most effective fix. Send two — one 24 hours before the lesson and one 2 hours before — and ask students to confirm. DriveSchoolPro sends the day-before reminder automatically by email, so it goes out for every lesson with nothing to set up."
   - question: "How many no-shows is normal for a driving instructor?"
     answer: "A no-show rate of 5–10% is typical for UK ADIs without any formal reminder or policy system in place. With automated reminders and a clear cancellation policy, most instructors bring this below 3%. Anything above 15% usually indicates a combination of missing reminders, no deposit requirement, and students who were never properly vetted at enquiry."
   - question: "What should I do about a pupil who keeps cancelling at the last minute?"
@@ -225,7 +225,7 @@ A standard UK policy requires 24 or 48 hours notice to cancel or reschedule with
 Yes. The first time, many ADIs issue a warning rather than charge — which is fair and preserves the relationship. From the second no-show onwards, enforcing the full lesson charge is reasonable and expected by most students if the policy was communicated clearly.
 
 **What's the best way to send lesson reminders?**
-Automated reminders are the most effective fix. Send two — 24 hours before and 2 hours before — and ask students to confirm. Automated email reminders via [DriveSchoolPro](/) run without any manual effort once configured (WhatsApp reminders coming soon).
+Automated reminders are the most effective fix. Send two — 24 hours before and 2 hours before — and ask students to confirm. [DriveSchoolPro](/) sends the day-before email reminder automatically for every lesson, with nothing to set up.
 
 **How many no-shows is normal for a driving instructor?**
 Without any system in place, 10–15% is common. With automated reminders and a clear cancellation policy, most ADIs bring this below 5%. Above 15% usually means reminders are missing, there's no deposit requirement, and students weren't vetted at enquiry.

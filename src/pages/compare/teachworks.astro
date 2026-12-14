@@ -26,8 +26,8 @@ const rows = [
   { label: 'Vehicle MOT, tax and insurance tracking', values: [true, 'Not listed'] },
   { label: 'Pupil app or portal', values: ['Yes (iOS, Android or web)', 'Web portal (no native app, per its help centre)'] },
   { label: 'Multi-instructor schools', values: [true, 'Yes (unlimited teachers)'] },
-  { label: 'Test bookings and results recording (coming soon)', values: ['Coming soon', 'Not listed for driving tests (general results tracking add-on)'] },
-  { label: 'Cancellation-gap broadcast to pupils', values: [false, 'Not listed'] },
+  { label: 'Test bookings and results recording', values: ['Yes (date, time and centre on the pupil\'s record; result with faults)', 'Not listed for driving tests (general results tracking add-on)'] },
+  { label: 'Cancellation-gap broadcast to pupils', values: ['Yes (offer a free slot to pupils by email; first to claim it books it)', 'Not listed'] },
   { label: 'Theory content', values: [false, 'Not listed'] },
   { label: 'Import of your existing records', values: [false, 'Self-service import listed'] },
 ];
@@ -104,7 +104,7 @@ const faqs = [
     },
   ]}
   gapsHeading="What DriveSchoolPro doesn't do yet"
-  gapsBody="Teachworks has been around far longer and has a much bigger library of add-ons and integrations. It offers two-way Google Calendar sync and calendar feeds for Apple Calendar and Outlook; DriveSchoolPro's calendar link is a one-way feed you subscribe to in Google, Apple or Outlook, with no two-way sync (pupils who book online get an add-to-calendar link for their own lesson). It sends reminders by SMS as well as email; DriveSchoolPro sends email only for now (WhatsApp is coming soon). We import pupils from a CSV file but not lesson history, recording test bookings and results is coming soon, and we can't broadcast a cancelled slot to other pupils. If any of these decides it for you, that's a fair reason to choose Teachworks."
+  gapsBody="Teachworks has been around far longer and has a much bigger library of add-ons and integrations. It offers two-way Google Calendar sync and calendar feeds for Apple Calendar and Outlook; DriveSchoolPro's calendar link is a one-way feed you subscribe to in Google, Apple or Outlook, with no two-way sync (pupils who book online get an add-to-calendar link for their own lesson). It sends reminders by SMS as well as email; DriveSchoolPro sends email only for now (WhatsApp is coming soon). We import pupils from a CSV file but not lesson history. If any of these decides it for you, that's a fair reason to choose Teachworks."
   sources={[
     { label: 'Teachworks — driving school management software', url: 'https://www.teachworks.com/driving-school-management-software' },
     { label: 'Teachworks — vehicle manager add-on', url: 'https://www.teachworks.com/addons/vehicle-manager' },
@@ -118,5 +118,5 @@ const faqs = [
   ]}
   faqs={faqs}
   faqTitle="DriveSchoolPro vs Teachworks — common questions"
-  updates={[{ date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the Teachworks column was re-checked.' }, { date: '9 November 2026', text: 'checked again against Teachworks\' help centre. We added its Apple Calendar and Outlook feeds and its results-tracking add-on, and confirmed it has no native app.' }]}
+  updates={[{ date: '14 December 2026', text: 'updated our own column only: DriveSchoolPro can now offer a free slot to pupils by email (the first to claim it books it), and records test dates and results, with faults, on the pupil\'s record. Nothing in the Teachworks column was re-checked.' }, { date: '19 November 2026', text: 'DriveSchoolPro now offers a one-way calendar feed (subscribe in Google, Apple or Outlook; no two-way sync), so we updated our column. Nothing in the Teachworks column was re-checked.' }, { date: '9 November 2026', text: 'checked again against Teachworks\' help centre. We added its Apple Calendar and Outlook feeds and its results-tracking add-on, and confirmed it has no native app.' }]}
 />
