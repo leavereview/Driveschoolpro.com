@@ -83,7 +83,8 @@ export interface SessionEntry {
 
 /**
  * The visit's entry: the stored one if there is one; otherwise this page, when the visitor did not
- * come from our own site (an external or empty referrer). Arriving from our own site with nothing
+ * come from our own site (an external or empty referrer). A page reached from outside the site with
+ * its own UTMs or click ids replaces the stored entry (#220). Arriving from our own site with nothing
  * stored (storage not allowed, or a new tab) means the entry is unknown: null, never a guess.
  */
 export function resolveEntry(
@@ -92,18 +93,21 @@ export function resolveEntry(
   pathname: string,
   search = '',
 ): SessionEntry | null {
-  if (stored && typeof stored.page === 'string' && stored.page) return stored;
   let host = '';
   try {
     if (referrer) host = new URL(referrer).hostname.toLowerCase();
   } catch {
     host = '';
   }
-  if (host && OWN_SITE_HOST.test(host)) return null;
-  if (!pathname) return null;
+  const ownSite = Boolean(host) && OWN_SITE_HOST.test(host);
+  const tags = pickTrackingParams(search);
+  // A new ad or campaign click from outside the site starts a new entry, so later pages credit it
+  // rather than an older click in the same tab (#220).
+  const newCampaign = tags.length > 0 && !ownSite;
+  if (stored && typeof stored.page === 'string' && stored.page && !newCampaign) return stored;
+  if (ownSite || !pathname) return null;
   const entry: SessionEntry = { page: pathname.slice(0, MAX_PARAM_LENGTH) };
   if (host) entry.ref = host.slice(0, MAX_PARAM_LENGTH);
-  const tags = pickTrackingParams(search);
   if (tags.length) entry.tags = tags;
   return entry;
 }

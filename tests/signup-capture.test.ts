@@ -142,3 +142,16 @@ test('withEntryParams never mixes stored tags with this page\'s own campaign (#2
     ['dsp_entry', '/'],
   ]);
 });
+
+test('resolveEntry: a newer ad click from outside the site replaces the stored entry (#220)', () => {
+  const stored = { page: '/', tags: [['gclid', 'G1']] as Array<[string, string]> };
+  assert.deepEqual(resolveEntry(stored, 'https://www.google.com/', '/compare/x/', '?gclid=G2'), {
+    page: '/compare/x/',
+    ref: 'www.google.com',
+    tags: [['gclid', 'G2']],
+  });
+  assert.deepEqual(resolveEntry(stored, '', '/pricing/', '?utm_source=fb'), { page: '/pricing/', tags: [['utm_source', 'fb']] });
+  // tags on an internal link do not restart the visit
+  assert.equal(resolveEntry(stored, 'https://driveschoolpro.com/', '/pricing/', '?utm_source=nav'), stored);
+  assert.equal(resolveEntry(stored, 'https://driveschoolpro.com/', '/pricing/', ''), stored);
+});

@@ -35,14 +35,28 @@ function store(entry: SessionEntry): void {
   }
 }
 
+function clear(): void {
+  try {
+    sessionStorage.removeItem(KEY);
+  } catch {
+    // nothing to clear
+  }
+}
+
 let waitingForConsent = false;
 let clearsOnReject = false;
 
 /** The visit's entry for this page view, storing it when consent allows. */
 export function currentEntry(): SessionEntry | null {
-  const stored = readStored();
+  let stored = readStored();
+  if (stored && !consentGiven()) {
+    // Only stored after Accept All, so consent was withdrawn since ("Cookie settings" reloads the
+    // page without firing cookieConsentRejected): forget it rather than keep sending it.
+    clear();
+    stored = null;
+  }
   const entry = resolveEntry(stored, document.referrer, location.pathname, location.search);
-  if (entry && !stored) {
+  if (entry && entry !== stored) {
     if (consentGiven()) store(entry);
     else if (!waitingForConsent) {
       waitingForConsent = true;
@@ -51,13 +65,7 @@ export function currentEntry(): SessionEntry | null {
   }
   if (!clearsOnReject) {
     clearsOnReject = true;
-    window.addEventListener('cookieConsentRejected', () => {
-      try {
-        sessionStorage.removeItem(KEY);
-      } catch {
-        // nothing to clear
-      }
-    });
+    window.addEventListener('cookieConsentRejected', clear);
   }
   return entry;
 }
