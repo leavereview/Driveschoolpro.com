@@ -136,16 +136,6 @@ export const SUBPROCESSORS: Subprocessor[] = [
     section: 'pupil',
   },
   {
-    name: 'Freshworks (Freshdesk)',
-    entity: 'Freshworks Inc. (US)',
-    purpose: 'Our support desk',
-    data: 'Whatever a person puts in a support request: name, email and any pupil details they type. A draft reply may be written by AI (Anthropic)',
-    where: SEE_TERMS,
-    transfer: 'EU SCCs with the UK International Data Transfer Agreement',
-    terms: { label: 'freshworks.com/data-processing-addendum', href: 'https://www.freshworks.com/data-processing-addendum/' },
-    section: 'pupil',
-  },
-  {
     name: 'Twilio',
     entity: 'Twilio Inc. (US)',
     purpose: 'Text messages and WhatsApp. For a school that has pupil texts switched on, Twilio sends the lesson reminder and the short-notice cancellation text to pupils, and one automatic answer if a pupil texts back. WhatsApp reminders are not yet offered to schools. Where a school uses its own Twilio account, messages go through that account, not ours. We may also use Twilio to send account owners up to two texts about finishing setup',
@@ -257,10 +247,14 @@ export const SUBPROCESSORS: Subprocessor[] = [
 ];
 
 /** Display date of the current list. Keep in step with the newest CHANGELOG row. */
-export const SUBPROCESSORS_UPDATED = '12 December 2026';
+export const SUBPROCESSORS_UPDATED = '14 December 2026';
 
 /** Newest first. */
 export const SUBPROCESSORS_CHANGELOG: { date: string; change: string }[] = [
+  {
+    date: '14 December 2026',
+    change: 'Removed Freshworks (Freshdesk). We closed that support desk and our account with it; support messages now come to us by email. No provider was added.',
+  },
   {
     date: '12 December 2026',
     change: 'Twilio: the entry now says it sends lesson reminder and short-notice cancellation texts to pupils, for schools that have pupil texts switched on. Twilio was already on this list. No provider was added or removed.',
