@@ -101,3 +101,44 @@ test('withEntryParams adds dsp_entry, and the entry referrer only when the page 
   ]);
   assert.deepEqual(withEntryParams([['dsp_page', '/']], null), [['dsp_page', '/']]);
 });
+
+test('resolveEntry keeps the landing page UTMs and click ids with the entry (#220)', () => {
+  assert.deepEqual(resolveEntry(null, '', '/', '?utm_source=test&foo=1&gclid=g1'), {
+    page: '/',
+    tags: [
+      ['utm_source', 'test'],
+      ['gclid', 'g1'],
+    ],
+  });
+  assert.deepEqual(resolveEntry(null, '', '/', '?foo=1'), { page: '/' });
+});
+
+test('parseEntry keeps only known, non-empty tags and caps them (#220)', () => {
+  const raw = JSON.stringify({
+    page: '/',
+    tags: [['utm_source', 'test'], ['evil', 'x'], ['gclid', ''], ['fbclid', 'y'.repeat(600)], 'junk', [1, 2]],
+  });
+  const got = parseEntry(raw);
+  assert.deepEqual(got?.tags?.map(([k]) => k), ['utm_source', 'fbclid']);
+  assert.equal(got?.tags?.[1][1].length, 500);
+  assert.deepEqual(parseEntry('{"page":"/","tags":"utm_source=x"}'), { page: '/' });
+});
+
+test('withEntryParams carries the landing tags to a later page with none of its own (#220)', () => {
+  const entry = { page: '/', tags: [['utm_source', 'test'], ['gclid', 'g1']] as Array<[string, string]> };
+  assert.deepEqual(withEntryParams([['dsp_page', '/features/']], entry), [
+    ['dsp_page', '/features/'],
+    ['utm_source', 'test'],
+    ['gclid', 'g1'],
+    ['dsp_entry', '/'],
+  ]);
+});
+
+test('withEntryParams never mixes stored tags with this page\'s own campaign (#220)', () => {
+  const entry = { page: '/', tags: [['utm_source', 'old'], ['gclid', 'g1']] as Array<[string, string]> };
+  assert.deepEqual(withEntryParams([['fbclid', 'new'], ['dsp_page', '/pricing/']], entry), [
+    ['fbclid', 'new'],
+    ['dsp_page', '/pricing/'],
+    ['dsp_entry', '/'],
+  ]);
+});

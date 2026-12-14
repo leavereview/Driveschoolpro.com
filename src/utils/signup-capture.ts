@@ -77,6 +77,8 @@ export function pickReferrerParams(referrer: string, pathname: string): Array<[s
 export interface SessionEntry {
   page: string;
   ref?: string;
+  /** The landing page's UTMs and click ids (#220), so a later page's signup link still carries them. */
+  tags?: Array<[string, string]>;
 }
 
 /**
@@ -84,7 +86,12 @@ export interface SessionEntry {
  * come from our own site (an external or empty referrer). Arriving from our own site with nothing
  * stored (storage not allowed, or a new tab) means the entry is unknown: null, never a guess.
  */
-export function resolveEntry(stored: SessionEntry | null, referrer: string, pathname: string): SessionEntry | null {
+export function resolveEntry(
+  stored: SessionEntry | null,
+  referrer: string,
+  pathname: string,
+  search = '',
+): SessionEntry | null {
   if (stored && typeof stored.page === 'string' && stored.page) return stored;
   let host = '';
   try {
@@ -96,7 +103,19 @@ export function resolveEntry(stored: SessionEntry | null, referrer: string, path
   if (!pathname) return null;
   const entry: SessionEntry = { page: pathname.slice(0, MAX_PARAM_LENGTH) };
   if (host) entry.ref = host.slice(0, MAX_PARAM_LENGTH);
+  const tags = pickTrackingParams(search);
+  if (tags.length) entry.tags = tags;
   return entry;
+}
+
+/** Keeps only known tracking params with non-empty string values, capped, in TRACKING_PARAMS order. */
+function cleanTags(raw: unknown): Array<[string, string]> {
+  if (!Array.isArray(raw)) return [];
+  const search = new URLSearchParams();
+  for (const pair of raw) {
+    if (Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'string') search.set(pair[0], pair[1]);
+  }
+  return pickTrackingParams(search.toString());
 }
 
 /** Parses a stored entry; anything malformed is treated as nothing stored. */
@@ -105,9 +124,13 @@ export function parseEntry(raw: string | null): SessionEntry | null {
   try {
     const v = JSON.parse(raw) as unknown;
     if (!v || typeof v !== 'object') return null;
-    const { page, ref } = v as { page?: unknown; ref?: unknown };
+    const { page, ref, tags } = v as { page?: unknown; ref?: unknown; tags?: unknown };
     if (typeof page !== 'string' || !page) return null;
-    return typeof ref === 'string' && ref ? { page, ref } : { page };
+    const entry: SessionEntry = { page };
+    if (typeof ref === 'string' && ref) entry.ref = ref;
+    const clean = cleanTags(tags);
+    if (clean.length) entry.tags = clean;
+    return entry;
   } catch {
     return null;
   }
@@ -116,11 +139,15 @@ export function parseEntry(raw: string | null): SessionEntry | null {
 /**
  * Adds `dsp_entry` and, when this page has no external referrer of its own, the entry's referrer as
  * `dsp_ref`, so a visitor who reads two pages before signing up is still credited to the search
- * engine or site that sent them rather than to driveschoolpro.com.
+ * engine or site that sent them rather than to driveschoolpro.com. The landing page's UTMs and click
+ * ids are added too (#220), but only when this page's address has none of its own: a newer ad click
+ * replaces the old campaign as a whole, never mixed with it.
  */
 export function withEntryParams(params: Array<[string, string]>, entry: SessionEntry | null): Array<[string, string]> {
   if (!entry) return params;
-  const out = [...params, ['dsp_entry', entry.page] as [string, string]];
+  const tracking = new Set<string>(TRACKING_PARAMS);
+  const hasOwnTags = params.some(([k]) => tracking.has(k));
+  const out = [...params, ...(hasOwnTags ? [] : (entry.tags ?? [])), ['dsp_entry', entry.page] as [string, string]];
   if (entry.ref && !params.some(([k]) => k === 'dsp_ref')) out.push(['dsp_ref', entry.ref]);
   return out;
 }

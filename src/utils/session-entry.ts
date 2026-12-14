@@ -1,5 +1,6 @@
 /**
- * Browser side of the visit-entry capture (#2113). The entry page and referrer host are kept in
+ * Browser side of the visit-entry capture (#2113). The entry page, referrer host and the entry page's
+ * UTMs / click ids (#220) are kept in
  * sessionStorage (cleared when the tab closes) ONLY after the visitor clicks "Accept All"; with no
  * choice yet, or "Necessary only", nothing is stored and links still carry this page's own entry
  * when it is the landing page. The privacy policy (section 9, Optional) says so.
@@ -40,7 +41,7 @@ let clearsOnReject = false;
 /** The visit's entry for this page view, storing it when consent allows. */
 export function currentEntry(): SessionEntry | null {
   const stored = readStored();
-  const entry = resolveEntry(stored, document.referrer, location.pathname);
+  const entry = resolveEntry(stored, document.referrer, location.pathname, location.search);
   if (entry && !stored) {
     if (consentGiven()) store(entry);
     else if (!waitingForConsent) {
