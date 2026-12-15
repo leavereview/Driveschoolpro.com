@@ -78,9 +78,9 @@
   {
     "id": "s4",
     "type": "video",
-    "path": "icloud-videos-edited/s4-can-we-move-thursday.mp4",
-    "url": "https://driveschoolpro.com/social/video/s4.mp4",
-    "duration": 19.4,
+    "path": "assets/footage/skits/s4-can-we-move-thursday-with-ending.mp4",
+    "url": null,
+    "duration": 22.2,
     "topics": [
       "scheduling"
     ],
@@ -158,9 +158,9 @@
   {
     "id": "s10",
     "type": "video",
-    "path": "icloud-videos-edited/s10-sunday-night.mp4",
-    "url": "https://driveschoolpro.com/social/video/s10.mp4",
-    "duration": 19.1,
+    "path": "assets/footage/skits/s10-sunday-night-with-ending.mp4",
+    "url": null,
+    "duration": 21.9,
     "topics": [
       "getting-paid"
     ],
@@ -220,9 +220,9 @@
   {
     "id": "s16",
     "type": "video",
-    "path": "assets/footage/skits/s16-things-adis-hear-part-2.mp4",
+    "path": "assets/footage/skits/s16-things-adis-hear-part-2-with-ending.mp4",
     "url": null,
-    "duration": 18.2,
+    "duration": 21.0,
     "topics": [],
     "joke": "things-adis-hear",
     "voice": "John",
@@ -234,9 +234,9 @@
   {
     "id": "s17",
     "type": "video",
-    "path": "assets/footage/skits/s17-why-i-cant-pay-today.mp4",
+    "path": "assets/footage/skits/s17-why-i-cant-pay-today-with-ending.mp4",
     "url": null,
-    "duration": 16.9,
+    "duration": 22.7,
     "topics": [
       "getting-paid"
     ],
@@ -250,9 +250,9 @@
   {
     "id": "s18",
     "type": "video",
-    "path": "assets/footage/skits/s18-why-i-cant-make-my-lesson.mp4",
+    "path": "assets/footage/skits/s18-why-i-cant-make-my-lesson-with-ending.mp4",
     "url": null,
-    "duration": 10.3,
+    "duration": 13.1,
     "topics": [
       "scheduling"
     ],
@@ -266,9 +266,9 @@
   {
     "id": "s19",
     "type": "video",
-    "path": "assets/footage/skits/s19-l-plates-off.mp4",
+    "path": "assets/footage/skits/s19-l-plates-off-with-ending.mp4",
     "url": null,
-    "duration": 6.3,
+    "duration": 9.1,
     "topics": [
       "reviews"
     ],
