@@ -50,6 +50,7 @@ test('uses privacy@ as the single contact for this notice', () => {
 test('says the visit entry page is kept only after Accept All, in session storage (#2113)', () => {
   const optional = section('<strong>Optional</strong>', 'Without cookies');
   assert.match(optional, /first page you opened on this visit[^]*session storage until you close the tab/);
+  assert.match(optional, /advert or campaign tags in that page's address/, 'the stored entry also holds its UTMs (#220)');
 });
 
 test('describes a school\'s waiting list: staff-sent emails, no texts, the leave link and 12 months (app #2503)', () => {
