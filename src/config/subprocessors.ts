@@ -9,6 +9,10 @@
  * PostHog eu.i.posthog.com) and each provider's own terms page. Where a fact is not
  * confirmed, the field says "See provider's terms" rather than guess. Add Meta when
  * WhatsApp is switched on for pupils (decision 7 on #119).
+ *
+ * Our own mailboxes (16 Dec 2026): Zoho's entity is from zoho.com/legal/zoho-contracting-entities.html
+ * and our invoice; its data centres from zoho.com/know-your-datacenter.html; the India support access
+ * from zoho.com/privacy/privacy-faq.html. Remove the Apple entry when the iCloud mailboxes are closed.
  */
 export type SubprocessorSection =
   /** A: can receive pupil personal data (Article 28 sub-processor). */
@@ -145,6 +149,26 @@ export const SUBPROCESSORS: Subprocessor[] = [
     terms: { label: 'Twilio data protection addendum', href: 'https://www.twilio.com/en-us/legal/data-protection-addendum' },
     section: 'pupil',
   },
+  {
+    name: 'Apple (iCloud Mail), until 19 January 2027',
+    entity: 'Apple Distribution International Limited (Ireland)',
+    purpose: 'Holds the email sent to and from our support, privacy and info addresses, including messages sent from Help & Support in the app. Zoho Mail takes this over on 20 January 2027. We then move the stored email to Zoho and close these mailboxes at Apple',
+    data: 'Whatever a person puts in an email to us: name, email address and any pupil details they type',
+    where: SEE_TERMS,
+    transfer: SEE_TERMS,
+    terms: { label: 'iCloud terms of service', href: 'https://www.apple.com/legal/internet-services/icloud/' },
+    section: 'pupil',
+  },
+  {
+    name: 'Zoho Mail, from 20 January 2027',
+    entity: 'Zoho Corporation Limited (UK)',
+    purpose: 'Holds the email sent to and from our support, privacy and info addresses, including messages sent from Help & Support in the app. It takes this over from Apple iCloud Mail',
+    data: 'Whatever a person puts in an email to us: name, email address and any pupil details they type',
+    where: "Zoho's EU data centres: Amsterdam, with Dublin as the second site",
+    transfer: 'Stored in the EEA, which the UK treats as adequate. Zoho says that on rare occasions its staff in India can access the data to give technical support, under Standard Contractual Clauses between its Netherlands and India companies',
+    terms: { label: "Zoho's GDPR page", href: 'https://www.zoho.com/gdpr.html' },
+    section: 'pupil',
+  },
 
   // ── B. May touch pupil-side data in limited ways ──────────────────────────
   {
@@ -247,10 +271,14 @@ export const SUBPROCESSORS: Subprocessor[] = [
 ];
 
 /** Display date of the current list. Keep in step with the newest CHANGELOG row. */
-export const SUBPROCESSORS_UPDATED = '14 December 2026';
+export const SUBPROCESSORS_UPDATED = '16 December 2026';
 
 /** Newest first. */
 export const SUBPROCESSORS_CHANGELOG: { date: string; change: string }[] = [
+  {
+    date: '16 December 2026',
+    change: 'Our own email (the support, privacy and info addresses). Added Zoho Mail, which takes this email over on 20 January 2027. Account owners were emailed about it on the same day as this change. Added Apple (iCloud Mail), which holds this email today and until then: it should have been on this list already and was not. Apple comes off the list once the stored email has been moved to Zoho and its mailboxes are closed.',
+  },
   {
     date: '14 December 2026',
     change: 'Removed Freshworks (Freshdesk). We closed that support desk and our account with it; support messages now come to us by email. No provider was added.',
