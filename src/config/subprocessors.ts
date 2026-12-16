@@ -271,12 +271,12 @@ export const SUBPROCESSORS: Subprocessor[] = [
 ];
 
 /** Display date of the current list. Keep in step with the newest CHANGELOG row. */
-export const SUBPROCESSORS_UPDATED = '16 December 2026';
+export const SUBPROCESSORS_UPDATED = '21 December 2026';
 
 /** Newest first. */
 export const SUBPROCESSORS_CHANGELOG: { date: string; change: string }[] = [
   {
-    date: '16 December 2026',
+    date: '21 December 2026',
     change: 'Our own email (the support, privacy and info addresses). Added Zoho Mail, which takes this email over on 20 January 2027. Account owners were emailed about it on the same day as this change. Added Apple (iCloud Mail), which holds this email today and until then: it should have been on this list already and was not. Apple comes off the list once the stored email has been moved to Zoho and its mailboxes are closed.',
   },
   {
