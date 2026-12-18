@@ -123,3 +123,20 @@
 .prose strong {
   @apply text-text-primary font-semibold;
 }
+
+/* Footer link lists fold under their headings on phones. `.footer-fold` is added by the inline
+   script in Footer.astro, so without JavaScript every list stays open. */
+.footer-chevron {
+  display: none;
+}
+@media (max-width: 767px) {
+  .footer-fold .footer-chevron {
+    display: block;
+  }
+  .footer-fold [data-footer-group]:not([data-open]) > ul {
+    display: none;
+  }
+  .footer-fold [data-footer-group][data-open] .footer-chevron {
+    transform: rotate(180deg);
+  }
+}
