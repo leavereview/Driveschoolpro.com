@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Stands in for Lexend until the web font arrives, scaled to the same width so headlines
+   wrap the same way before and after and nothing shifts (measured 18 Dec 2026). */
+@font-face {
+  font-family: 'Lexend Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial');
+  font-weight: 700;
+  size-adjust: 107.5%;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -15,6 +24,11 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
   }
+
+  /* Headlines use the brand face from the videos and end cards (audit 17 Dec 2026, W4). */
+  h1, h2 {
+    @apply font-display;
+  }
 }
 
 @layer components {
@@ -23,7 +37,8 @@
   }
   
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 ease-out;
+    /* 44 px minimum: the smallest size a thumb hits reliably (W8). */
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-lg font-medium transition-all duration-200 ease-out;
   }
   
   .btn-primary {
@@ -55,8 +70,9 @@
     @apply focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red-light;
   }
   
+  /* Text links are navy and underlined so that solid red means "sign up" and nothing else (W5). */
   .link {
-    @apply text-brand-red hover:text-brand-red-dark transition-colors duration-200;
+    @apply text-brand-navy underline hover:text-brand-red-dark transition-colors duration-200;
   }
   
   .badge {
@@ -101,7 +117,7 @@
 }
 
 .prose a {
-  @apply text-brand-red hover:text-brand-red-dark underline;
+  @apply text-brand-navy hover:text-brand-red-dark underline;
 }
 
 .prose strong {

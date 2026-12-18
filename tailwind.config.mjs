@@ -20,6 +20,9 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        // Headlines (h1, h2): the same face as the videos, end cards and carousels. 'Lexend Fallback' is
+        // defined in global.css so text takes the same room before the web font arrives.
+        display: ['Lexend', 'Lexend Fallback', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
