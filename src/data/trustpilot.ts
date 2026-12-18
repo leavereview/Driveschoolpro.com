@@ -6,7 +6,7 @@
  * Per-review stars are each reviewer's own rating: every quote here is a 5-star review; if you add a
  * non-5-star quote, add a stars field and render it.
  * Re-check each quote still exists on Trustpilot before a deploy that changes this file; reviewers can
- * edit or delete them. Last checked against the live profile: 29 Nov 2026.
+ * edit or delete them. Last checked against the live profile: 17 Dec 2026.
  */
 export const TRUSTPILOT_PROFILE = 'https://uk.trustpilot.com/review/driveschoolpro.com';
 
@@ -22,10 +22,10 @@ export const TRUSTPILOT_QUOTES = {
     name: 'Spencer',
     date: '19 November 2026',
   },
-  james: {
-    quote: 'It is easy to use, can be customized for any sized business, and the support is amazing.',
-    name: 'James Sandbrook',
-    date: '1 November 2026',
+  finlay: {
+    quote: 'It saves me so much time organising my schedule and makes life so much easier.',
+    name: 'Finlay Rimmer',
+    date: '11 December 2026',
   },
   alex: {
     quote: 'The AI briefing is what really sets it apart from everything else.',
@@ -47,4 +47,4 @@ export const TRUSTPILOT_QUOTES = {
 export type TrustpilotQuoteId = keyof typeof TRUSTPILOT_QUOTES;
 
 /** Order used by the full reviews block when a page does not pick its own. */
-export const DEFAULT_QUOTE_ORDER: TrustpilotQuoteId[] = ['spencer', 'james', 'alex', 'richard', 'eva'];
+export const DEFAULT_QUOTE_ORDER: TrustpilotQuoteId[] = ['spencer', 'finlay', 'alex', 'richard', 'eva'];
