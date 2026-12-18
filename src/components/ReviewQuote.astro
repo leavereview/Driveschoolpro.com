@@ -7,13 +7,15 @@ import { TRUSTPILOT_QUOTES, TRUSTPILOT_PROFILE, type TrustpilotQuoteId } from '.
 interface Props {
   id: TrustpilotQuoteId;
   tone?: 'dark' | 'light';
+  /** Colour of the bar beside the quote. The new homepage keeps red for sign-up buttons only (audit W5). */
+  accent?: 'red' | 'navy';
   class?: string;
 }
-const { id, tone = 'light', class: className = '' } = Astro.props;
+const { id, tone = 'light', accent = 'red', class: className = '' } = Astro.props;
 const q = TRUSTPILOT_QUOTES[id];
 const dark = tone === 'dark';
 ---
-<figure class:list={['border-l-4 border-brand-red pl-4', className]}>
+<figure class:list={['border-l-4 pl-4', accent === 'navy' ? 'border-brand-navy' : 'border-brand-red', className]}>
   <Stars size="w-4 h-4" />
   <blockquote class:list={['mt-2 leading-relaxed', dark ? 'text-gray-100' : 'text-gray-700']}>&ldquo;{q.quote}&rdquo;</blockquote>
   <figcaption class:list={['mt-2 text-sm', dark ? 'text-gray-400' : 'text-gray-500']}>

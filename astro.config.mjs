@@ -21,6 +21,8 @@ export default defineConfig({
         !page.includes('/blog/tag/') &&
         !page.includes('/ads/') &&
         !/\/start\//.test(page) &&
+        // Unpublished previews (noindex, nofollow), e.g. /preview/home/ while the new homepage is tested
+        !page.includes('/preview/') &&
         !/\/(changelog|early-access|get-started)\/$/.test(page) &&
         // Google Ads landing page (noindex, follow) — competes with the homepage otherwise
         !/\/driving-school-software-uk\/$/.test(page) &&

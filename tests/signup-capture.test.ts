@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickReferrerParams, pickTrackingParams, reconcilePlaceId } from '../src/utils/signup-capture.ts';
+import { ctaPosition, pickReferrerParams, pickTrackingParams, reconcilePlaceId } from '../src/utils/signup-capture.ts';
 
 test('pickTrackingParams keeps only known ad/UTM params, in a fixed order', () => {
   const got = pickTrackingParams('?gclid=abc&foo=bar&utm_source=google&utm_campaign=autumn');
@@ -154,4 +154,23 @@ test('resolveEntry: a newer ad click from outside the site replaces the stored e
   // tags on an internal link do not restart the visit
   assert.equal(resolveEntry(stored, 'https://driveschoolpro.com/', '/pricing/', '?utm_source=nav'), stored);
   assert.equal(resolveEntry(stored, 'https://driveschoolpro.com/', '/pricing/', ''), stored);
+});
+
+test('ctaPosition: an explicit data-cta wins over everything else', () => {
+  assert.equal(ctaPosition({ dataCta: 'Pricing Solo', inNav: true, sectionId: 'hero-section' }), 'pricing-solo');
+});
+
+test('ctaPosition: nav, then section id, then section heading, footer, own id, body', () => {
+  assert.equal(ctaPosition({ inNav: true, sectionId: 'x' }), 'nav');
+  assert.equal(ctaPosition({ sectionId: 'hero-section', sectionHeading: 'Anything' }), 'hero-section');
+  assert.equal(ctaPosition({ sectionId: '', sectionHeading: 'Free until 31 March 2027' }), 'free-until-31-march-2027');
+  assert.equal(ctaPosition({ inFooter: true, elementId: 'x' }), 'footer');
+  assert.equal(ctaPosition({ elementId: 'sticky-mobile-cta' }), 'sticky-mobile-cta');
+  assert.equal(ctaPosition({}), 'body');
+});
+
+test('ctaPosition: long headings are cut to 40 characters with no trailing dash', () => {
+  const got = ctaPosition({ sectionHeading: 'Coming from a paper diary, WhatsApp, or a spreadsheet?' });
+  assert.ok(got.length <= 40);
+  assert.match(got, /^[a-z0-9]+(-[a-z0-9]+)*$/);
 });

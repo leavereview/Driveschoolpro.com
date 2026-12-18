@@ -1,0 +1,30 @@
+---
+// From the founder: the "why I built it" video beside a short note. The clip ends on the
+// "Try it free" panel (from #222).
+import PlayableClip from '../PlayableClip.astro';
+---
+<section id="from-the-founder" class="border-t border-gray-100 bg-white py-10 md:py-20">
+  <div class="container-custom">
+    <div class="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-[260px_1fr] md:gap-14">
+      <PlayableClip
+        src="/videos/people/founder-why-i-built.mp4"
+        poster="/images/people/founder-why-i-built-poster.webp"
+        alt="John Powell, founder of DriveSchoolPro, talking to camera from the driver's seat of a parked car."
+        label="Play: John Powell on why he built DriveSchoolPro (46 seconds, with sound)"
+        class="mx-auto w-full max-w-[180px] md:max-w-[260px]"
+        endLine="Try it free, then tell John what you need."
+      />
+      <div>
+        <h2 class="mb-3 text-2xl font-bold text-brand-navy md:mb-4 md:text-4xl">Why I built DriveSchoolPro</h2>
+        <p class="mb-3 text-gray-600 md:mb-4 md:text-lg">
+          I'm John Powell. I build software for service businesses, and I built, grew and sold one of my own before this.
+          The instructors I speak to have the same problems those businesses had: bookings, reminders, getting paid and keeping track of progress, spread across a diary, a phone and a spreadsheet.
+        </p>
+        <p class="text-gray-600 md:text-lg">
+          So I built one app that does all four. Try it, and if something you need is missing, get in touch and we'll review it.
+        </p>
+        <a href="/about/" class="link mt-2 inline-flex min-h-[44px] items-center font-semibold">More about John</a>
+      </div>
+    </div>
+  </div>
+</section>

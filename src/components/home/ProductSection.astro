@@ -1,0 +1,48 @@
+---
+/**
+ * One of the homepage's four product sections: a scene-setting line, a heading, a short paragraph,
+ * one phone clip, at most one text link, and a sign-up button at the end (audit H8, H11, W3).
+ * On phones the button is left out: the fixed "Get started free" bar (StickySignupBar) is already there.
+ * Extra small print (a sourced figure, say) goes in the default slot, under the paragraph.
+ */
+import PhoneClip from './PhoneClip.astro';
+import { OFFER } from '../../config/offer';
+
+interface Props {
+  /** Section id. Other pages and the skits link to these, and it names the button in dsp_cta. */
+  id: string;
+  scene: string;
+  heading: string;
+  body: string;
+  link: { href: string; text: string };
+  clip: { src: string; poster: string; alt: string };
+  tone?: 'white' | 'gray' | 'navy';
+  /** Put the clip on the left from `lg`. */
+  flip?: boolean;
+}
+const { id, scene, heading, body, link, clip, tone = 'white', flip = false } = Astro.props;
+const navy = tone === 'navy';
+const bg = navy ? 'bg-brand-navy text-white' : tone === 'gray' ? 'bg-gray-50' : 'bg-white';
+---
+<section id={id} class:list={['scroll-mt-20 border-t border-gray-100 py-10 md:py-20', bg]}>
+  <!-- Phone order: words, clip, button. From lg the button sits under the words and the clip beside both. -->
+  <div class="container-custom grid gap-x-12 gap-y-5 lg:grid-cols-2">
+    <div class:list={['lg:row-start-1 lg:self-end', flip ? 'lg:col-start-2' : 'lg:col-start-1']}>
+      <p class:list={['mb-2 text-pretty italic md:mb-3 md:text-lg', navy ? 'text-gray-300' : 'text-gray-500']}>{scene}</p>
+      <h2 class:list={['mb-3 text-balance text-2xl font-bold md:mb-4 md:text-4xl', !navy && 'text-brand-navy']}>{heading}</h2>
+      <p class:list={['md:text-lg', navy ? 'text-gray-300' : 'text-gray-600']}>{body}</p>
+      <slot />
+      <a
+        href={link.href}
+        class:list={['mt-2 inline-flex min-h-[44px] items-center font-semibold underline', navy ? 'text-white hover:text-gray-200' : 'text-brand-navy hover:text-brand-red-dark']}
+      >{link.text}</a>
+    </div>
+    <div class:list={['lg:row-span-2 lg:row-start-1 lg:self-center', flip ? 'lg:col-start-1' : 'lg:col-start-2']}>
+      <PhoneClip {...clip} class="mx-auto w-full max-w-[200px] md:max-w-[280px]" />
+    </div>
+    <!-- Not on phones: there the "Get started free" bar is fixed to the bottom of the screen all the way down. -->
+    <div class:list={['hidden text-center md:mt-4 md:block lg:row-start-2 lg:mt-0 lg:self-start lg:text-left', flip ? 'lg:col-start-2' : 'lg:col-start-1']}>
+      <a href={OFFER.ctaPrimary.href} class="btn-primary">{OFFER.ctaPrimary.label}</a>
+    </div>
+  </div>
+</section>

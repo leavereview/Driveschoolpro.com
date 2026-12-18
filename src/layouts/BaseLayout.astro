@@ -3,6 +3,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import PromoBanner from '../components/PromoBanner.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import StickySignupBar from '../components/StickySignupBar.astro';
 import SignupAttribution from '../components/SignupAttribution.astro';
 import UpdatedLine from '../components/UpdatedLine.astro';
 import { CONSENT_DEFAULT_DENIED, CONSENT_GRANTED_ALL } from '../utils/consent-mode';
@@ -182,8 +183,8 @@ const schemaOrg = {
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@700&display=swap" rel="stylesheet" /></noscript>
 
   <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
   <slot name="head" />
@@ -272,6 +273,7 @@ const schemaOrg = {
 
   <Footer />
   <CookieConsent />
+  <StickySignupBar />
   <SignupAttribution />
 </body>
 </html>

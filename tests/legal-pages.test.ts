@@ -102,3 +102,13 @@ test('our own email sits with the pupil-data providers: Apple until the switch, 
   const sharing = privacy.slice(privacy.indexOf('id="sharing"'), privacy.indexOf('id="cookies"'));
   assert.match(sharing, /Apple iCloud Mail until 19 January 2027, Zoho Mail from 20 January 2027/);
 });
+
+test('the privacy notice says the sign-up page count holds no identifier', () => {
+  const privacy = read('src/pages/privacy-policy.astro');
+  // The app (driveschoolpro #2630, src/lib/analytics/signup-form-server.ts) sends signup_form_viewed with a
+  // fixed distinct_id, no properties and GeoIP off. If the event gains a property, change this sentence first.
+  assert.match(privacy, /count each time the sign-up page at app\.driveschoolpro\.com is opened/);
+  assert.match(privacy, /no identifier of any kind: no cookie, no IP address, no account/);
+  // The paragraph on account-level events says "each event is linked to your school": the count is not one of them.
+  assert.match(privacy, /is not one of these events: it is not linked to a school or to a person/);
+});

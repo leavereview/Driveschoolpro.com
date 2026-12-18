@@ -1,0 +1,70 @@
+---
+// The three acted skits (John and his daughter), each pointing at the section that fixes the problem.
+// Web encodes live in public/videos/people/; originals are listed in brand/social/MEDIA-LIBRARY.md §3.
+import PlayableClip from '../PlayableClip.astro';
+
+const skits = [
+  {
+    src: '/videos/people/skit-cant-pay-today.mp4',
+    poster: '/images/people/skit-cant-pay-today-poster.webp',
+    title: '“Why I can’t pay you today”',
+    seconds: 23,
+    alt: 'A learner at the wheel of a parked car telling her instructor her mum is paying for this lesson.',
+    fix: 'Pupils pay by card before the lesson, so nobody owes you at the kerb.',
+    href: '#paid-before-they-turn-up',
+    endLine: 'Paid before they get in the car.',
+    linkText: 'See how getting paid works',
+  },
+  {
+    src: '/videos/people/skit-double-booking.mp4',
+    poster: '/images/people/skit-double-booking-poster.webp',
+    title: '“Can I do Thursday at four?”',
+    seconds: 14,
+    alt: 'A learner at the wheel of a parked car asking her instructor whether she can have a lesson on Thursday at four.',
+    fix: 'It won’t let you double-book. Every booking is checked against the pupil, you and the car.',
+    href: '#the-week',
+    endLine: 'It won’t let you double-book.',
+    linkText: 'See how scheduling works',
+  },
+  {
+    src: '/videos/people/skit-am-i-ready.mp4',
+    poster: '/images/people/skit-am-i-ready-poster.webp',
+    title: '“Be honest. Am I ready for my test?”',
+    seconds: 11,
+    alt: 'A learner in a parked car looking at her phone and asking her instructor whether she is ready for her test.',
+    fix: 'Show them. Progress against all 27 DVSA skills is on your phone and theirs.',
+    href: '#log-the-lesson',
+    endLine: 'Pupils can see their own progress.',
+    linkText: 'See how progress tracking works',
+  },
+];
+---
+<section id="sound-familiar" class="border-b border-gray-100 bg-gray-50 py-10 md:py-20">
+  <div class="container-custom">
+    <div class="mx-auto mb-6 max-w-2xl text-center md:mb-12">
+      <h2 class="mb-3 text-3xl font-bold text-brand-navy md:text-4xl">You've heard them all.</h2>
+      <p class="text-gray-600 md:text-lg">
+        Three things every instructor hears, acted out by our founder John and his daughter. Each one is a job DriveSchoolPro takes off you.
+      </p>
+    </div>
+    <!-- Phones: one swipeable row (three stacked 9:16 clips would be three screens of scrolling). -->
+    <div class="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:mx-auto sm:grid sm:max-w-4xl sm:grid-cols-3 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0">
+      {skits.map((skit) => (
+        <div class="flex w-[58%] shrink-0 snap-center flex-col sm:w-auto">
+          <PlayableClip
+            src={skit.src}
+            poster={skit.poster}
+            alt={skit.alt}
+            label={`Play: ${skit.title} (${skit.seconds} seconds, acted, with sound)`}
+            class="mx-auto w-full max-w-[260px]"
+            endLine={skit.endLine}
+          />
+          <h3 class="mt-4 text-lg font-bold text-brand-navy">{skit.title}</h3>
+          <p class="mt-2 flex-1 text-gray-600">{skit.fix}</p>
+          <a href={skit.href} class="link mt-2 inline-flex min-h-[44px] items-center font-semibold">{skit.linkText}</a>
+        </div>
+      ))}
+    </div>
+    <p class="mt-2 text-center text-sm text-gray-500 md:mt-10">Acted. Filmed in a parked car. Each clip plays with sound.</p>
+  </div>
+</section>

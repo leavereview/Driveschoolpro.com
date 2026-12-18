@@ -80,6 +80,14 @@ const menuSections = [
   },
 ];
 
+// Shown as text links in the bar from 1024 px up (audit 17 Dec 2026, W2): on a desktop the bar used
+// to show only Log in, Get started and the menu button. Every other link stays in the menu panel.
+const barLinks = [
+  { label: 'Features', href: '/features/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'Reviews', href: '/#reviews' },
+];
+
 function isActive(href: string): boolean {
   if (href === '/') {
     return currentPath === '/';
@@ -95,10 +103,24 @@ function isActive(href: string): boolean {
         <img src="/images/brand/logo-horizontal.svg" alt="DriveSchoolPro" width="214" height="32" class="h-7 md:h-8 w-auto" />
       </a>
 
+      <div class="hidden lg:flex items-center gap-8">
+        {barLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'inline-flex items-center min-h-[44px] text-sm font-medium transition-colors',
+              !link.href.includes('#') && isActive(link.href) ? 'text-brand-navy underline underline-offset-8' : 'text-gray-600 hover:text-brand-navy'
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
       <div class="flex items-center gap-2 md:gap-4">
         <a
           href="https://app.driveschoolpro.com/login"
-          class="hidden sm:inline-block text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+          class="hidden sm:inline-flex items-center min-h-[44px] text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
         >
           Log in
         </a>
