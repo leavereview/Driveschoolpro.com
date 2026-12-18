@@ -93,4 +93,6 @@ test('the privacy notice says the sign-up page count holds no identifier', () =>
   // fixed distinct_id, no properties and GeoIP off. If the event gains a property, change this sentence first.
   assert.match(privacy, /count each time the sign-up page at app\.driveschoolpro\.com is opened/);
   assert.match(privacy, /no identifier of any kind: no cookie, no IP address, no account/);
+  // The paragraph on account-level events says "each event is linked to your school": the count is not one of them.
+  assert.match(privacy, /is not one of these events: it is not linked to a school or to a person/);
 });
