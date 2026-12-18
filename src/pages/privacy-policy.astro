@@ -11,7 +11,7 @@ import { LEGAL_UPDATED, PRIVACY_UPDATED } from '../config/legal';
 <BaseLayout
   title="Privacy Policy"
   description="How DriveSchoolPro (JOHN POWELL LTD) uses personal data: account holders, the pupil records schools keep, cookies, AI, how long we keep data and your rights."
-  modifiedDate="2026-12-14"
+  modifiedDate="2026-12-18"
 >
   <div class="bg-gray-100 py-3">
     <div class="container-custom">
@@ -177,12 +177,12 @@ import { LEGAL_UPDATED, PRIVACY_UPDATED } from '../config/legal';
 <li>in the app, Google Analytics, if it is switched on. Unlike PostHog, it is not limited to school-side screens: after "Accept All" it loads on every page of the app, including pupil and parent pages.</li>
 </ul>
 
-<p><strong>Without cookies</strong> (whatever you choose): Vercel counts page visits and page speed without cookies; our servers send a few account-level usage events to PostHog (see below); Sentry records errors, and masked recordings of a sample of sessions (about one in ten, and every session with an error). Sentry's recordings are not tied to your choice in the cookie banner.</p>
+<p><strong>Without cookies</strong> (whatever you choose): Vercel counts page visits and page speed without cookies; our servers send a few account-level usage events to PostHog (see below); Sentry records errors, and masked recordings of a sample of sessions (about one in ten, and every session with an error). Sentry's recordings are not tied to your choice in the cookie banner. Our servers also count each time the sign-up page at app.driveschoolpro.com is opened, and send PostHog that count with no identifier of any kind: no cookie, no IP address, no account, and nothing stored on your device.</p>
 
 <p>When you click through to sign up, the link to app.driveschoolpro.com can carry the campaign details from the page you landed on (for example which advert or website sent you). This is passed in the web address, not stored on your device, and is saved with your account so we know which marketing works.</p>
 
 <h3>Product usage events sent from our servers</h3>
-<p>To understand how schools use DriveSchoolPro and to improve it, our servers send a small number of account-level usage events to PostHog, which stores them in the EU. The events record steps such as signing up, adding a first pupil, booking a first lesson, finishing setup, starting a subscription and importing pupils (the number imported only). Each event is linked to your school's account by an internal school ID, not by your name or email address, and includes your plan, the number of days since you signed up, and a short tag for how you found us. The events contain no names, email addresses, phone numbers or pupil details. They use no cookies and store nothing on your device. Lawful basis: legitimate interests. To object, email <a href="mailto:privacy@driveschoolpro.com">privacy@driveschoolpro.com</a> and we will stop sending these events for your school.</p>
+<p>To understand how schools use DriveSchoolPro and to improve it, our servers send a small number of account-level usage events to PostHog, which stores them in the EU. The events record steps such as signing up, adding a first pupil, booking a first lesson, finishing setup, starting a subscription and importing pupils (the number imported only). Each event is linked to your school's account by an internal school ID, not by your name or email address, and includes your plan, the number of days since you signed up, and a short tag for how you found us. The events contain no names, email addresses, phone numbers or pupil details. They use no cookies and store nothing on your device. Lawful basis: legitimate interests. To object, email <a href="mailto:privacy@driveschoolpro.com">privacy@driveschoolpro.com</a> and we will stop sending these events for your school. The count of sign-up page opens described above is not one of these events: it is not linked to a school or to a person.</p>
 
 <h3>Changing your choice</h3>
 <p>On this website, use <strong>Cookie settings</strong> at the foot of any page, or the button below, to see the banner again and choose again. In the app, clear the stored data for app.driveschoolpro.com in your browser settings and the app's banner will ask again.</p>
@@ -249,7 +249,9 @@ import { LEGAL_UPDATED, PRIVACY_UPDATED } from '../config/legal';
 
 <p>If we make a material change, we update the date above, and email account owners at least 30 days ahead for anything that affects them.</p>
 
-<p><strong>What changed on {PRIVACY_UPDATED}:</strong> section 8 no longer lists Freshworks (Freshdesk). We closed that support desk and our account with it; support messages now come to us by email. Section 9 now also says that, after "Accept All", any advert or campaign tags in the address of the first page you opened are kept with that page in your browser's session storage, so a sign-up after reading a second page is still credited to the advert.</p>
+<p><strong>What changed on {PRIVACY_UPDATED}:</strong> section 9 now says that our servers count how many times the sign-up page of the app is opened. It is a count only: it holds no cookie, no IP address and nothing else that identifies a person or a device, and it counts opens, not people. It is separate from the account-level events, which are linked to a school.</p>
+
+<p><strong>14 December 2026:</strong> section 8 no longer lists Freshworks (Freshdesk). We closed that support desk and our account with it; support messages now come to us by email. Section 9 now also says that, after "Accept All", any advert or campaign tags in the address of the first page you opened are kept with that page in your browser's session storage, so a sign-up after reading a second page is still credited to the advert.</p>
 
 <p><strong>12 December 2026:</strong> sections 4, 7 and 10 now describe the waiting list a school can keep of people who have asked it for lessons: what is held, the emails the school can send about a space, the link that removes a person, and that an entry is deleted after 12 months without contact.</p>
 
