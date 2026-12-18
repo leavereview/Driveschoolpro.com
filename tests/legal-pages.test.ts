@@ -87,6 +87,22 @@ test('the privacy notice and the Twilio entry describe pupil texts as the app se
   assert.match(read('src/config/legal.ts'), /LEGAL_UPDATED = '24 November 2026'/);
 });
 
+test('our own email sits with the pupil-data providers: Apple until the switch, Zoho Mail (EU) from it', () => {
+  // The support, privacy and info mailboxes can hold pupil details a person types into an email, so the
+  // Data Processing Terms (6.2) need 30 days' notice of Zoho. iCloud Mail was in use and missing from the list.
+  const pupil = SUBPROCESSORS.filter((s) => s.section === 'pupil');
+  const apple = pupil.find((s) => s.name.startsWith('Apple (iCloud Mail)'));
+  const zoho = pupil.find((s) => s.name.startsWith('Zoho Mail'));
+  assert.ok(apple && zoho);
+  assert.match(apple.name, /until 19 January 2027/);
+  assert.match(zoho.name, /from 20 January 2027/);
+  assert.match(zoho.where, /Amsterdam/);
+  assert.match(zoho.transfer ?? '', /India/);
+  const privacy = read('src/pages/privacy-policy.astro');
+  const sharing = privacy.slice(privacy.indexOf('id="sharing"'), privacy.indexOf('id="cookies"'));
+  assert.match(sharing, /Apple iCloud Mail until 19 January 2027, Zoho Mail from 20 January 2027/);
+});
+
 test('the privacy notice says the sign-up page count holds no identifier', () => {
   const privacy = read('src/pages/privacy-policy.astro');
   // The app (driveschoolpro #2630, src/lib/analytics/signup-form-server.ts) sends signup_form_viewed with a
