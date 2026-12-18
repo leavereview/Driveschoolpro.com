@@ -1,0 +1,49 @@
+---
+/**
+ * Homepage pricing cards (audit H5): each card's button starts a free account, and
+ * "See what's included" is a text link under it.
+ * The link to /driving-instructor-software/ must stay: that page (a Google Ads lander that is also
+ * indexed) counts on it for the two-inbound-links rule in scripts/verify-seo.js.
+ */
+import { OFFER, PRICING } from '../../config/offer';
+
+const cards = [
+  {
+    name: 'Solo instructors',
+    who: 'independent ADIs',
+    body: 'Everything one instructor needs: scheduling, DVSA tracking, reminders and invoicing.',
+    more: { href: '/driving-instructor-software/', text: 'More for driving instructors' },
+  },
+  {
+    name: 'Driving schools',
+    who: 'multi-instructor schools',
+    body: 'Multi-instructor tools, vehicle compliance, analytics and role-based access. The full product.',
+    more: { href: '/driving-school-management-software/', text: 'More for driving schools' },
+  },
+];
+---
+<section id="pricing" class="scroll-mt-20 border-t border-gray-100 bg-white py-10 md:py-20">
+  <div class="container-custom">
+    <div class="mx-auto mb-6 max-w-3xl text-center md:mb-12">
+      <h2 class="mb-2 text-2xl font-bold text-brand-navy md:mb-3 md:text-4xl">{OFFER.short}</h2>
+      <p class="text-gray-600 md:text-lg">No card required. {PRICING.cardFeePercent}% on card payments you collect.</p>
+    </div>
+    <div class="mx-auto grid max-w-4xl items-stretch gap-4 md:grid-cols-2 md:gap-6">
+      {cards.map((card) => (
+        <div class="flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
+          <h3 class="text-lg font-bold text-brand-navy">{card.name} <span class="text-sm font-normal text-gray-500">&middot; {card.who}</span></h3>
+          <p class="my-2 text-3xl font-bold text-brand-navy">£0<span class="text-base font-normal text-gray-500"> until 31 March 2027</span></p>
+          <p class="mb-3 flex-grow text-sm text-gray-600">
+            {card.body}
+            <a href={card.more.href} class="link">{card.more.text}</a>
+          </p>
+          <a href={OFFER.ctaPrimary.href} class="btn-primary w-full text-center">{OFFER.ctaPrimary.label}</a>
+          <a href="/pricing/" class="link mt-1 inline-flex min-h-[44px] items-center justify-center text-sm font-semibold">See what's included</a>
+        </div>
+      ))}
+    </div>
+    <p class="mx-auto mt-4 max-w-3xl text-center text-sm text-gray-500 md:mt-6">
+      From {PRICING.startDate}: a permanent Free plan up to {PRICING.free.lessonsPerMonth} lessons a month, Solo £{PRICING.solo.price} a month, School £{PRICING.school.price} + £{PRICING.school.perExtraInstructor} per extra instructor. {PRICING.vatNote}.
+    </p>
+  </div>
+</section>

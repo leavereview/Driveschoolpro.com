@@ -1,0 +1,24 @@
+---
+// The closing call to action, over the hands-on-the-wheel frame from our own footage (the car's badge is
+// cropped out). The picture is decoration: the navy wash keeps the words readable.
+import { OFFER, PRICING } from '../../config/offer';
+---
+<section id="get-started" class="relative isolate overflow-hidden bg-brand-navy text-white">
+  <img
+    src="/images/marketing/home-hands-on-wheel.webp"
+    alt=""
+    width="1080"
+    height="1060"
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-brand-navy/75" aria-hidden="true"></div>
+  <div class="container-custom py-12 text-center md:py-28">
+    <h2 class="mb-4 text-balance text-3xl font-bold md:text-5xl">Ready to spend less time on admin?</h2>
+    <p class="mx-auto mb-8 max-w-2xl text-lg text-gray-100 md:text-xl">
+      {OFFER.short}, then free for ever up to {PRICING.free.lessonsPerMonth} lessons a month. No card. Setting up takes about two minutes.
+    </p>
+    <a href={OFFER.ctaPrimary.href} class="btn-primary w-full px-8 py-4 text-lg sm:w-auto">{OFFER.ctaPrimary.label}</a>
+  </div>
+</section>

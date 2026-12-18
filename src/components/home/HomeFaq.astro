@@ -1,0 +1,50 @@
+---
+/**
+ * The five questions that remove a reason not to sign up (audit H13): price after March, card, switching,
+ * pupil data, phone app. The rest live on the pricing and feature pages. FAQ schema comes from FAQEnhanced.
+ * Answers are kept strictly to what the product does.
+ */
+import FAQEnhanced from '../seo/FAQEnhanced.astro';
+import { PRICING } from '../../config/offer';
+
+interface Props {
+  /** The page the FAQ schema belongs to. */
+  pageUrl?: string;
+}
+const { pageUrl = 'https://driveschoolpro.com/' } = Astro.props;
+
+const faqs = [
+  {
+    question: 'How much does DriveSchoolPro cost?',
+    answer: `Nothing right now. DriveSchoolPro is free while we're in early access, until 31 March 2027, for solo instructors and multi-instructor schools alike. From ${PRICING.startDate} there's a permanent Free plan (1 instructor, up to ${PRICING.free.lessonsPerMonth} lessons a month), Solo at £${PRICING.solo.price} a month, or School at £${PRICING.school.price} a month plus £${PRICING.school.perExtraInstructor} per extra instructor, with no VAT charged.`,
+    links: [{ text: 'See full pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Do I need a credit card to start?',
+    answer: "No. DriveSchoolPro is free while we're in early access, until 31 March 2027, and there's no card required. Just sign up and start using it.",
+  },
+  {
+    question: "I'm moving from a paper diary, WhatsApp or another app. Is it hard to switch?",
+    answer: "No. Setting up takes about two minutes, and you can keep your current diary running alongside until you're confident. Coming from Total Drive or MyDriveTime? Your pupils can be imported straight from their export file.",
+    links: [{ text: 'Switching guide', url: '/blog/switch-paper-diary-to-driving-school-software/' }],
+  },
+  {
+    question: 'How is my data kept secure, and where is it hosted?',
+    answer: 'DriveSchoolPro is run by JOHN POWELL LTD, a UK company. We are the data controller for your account and your processor for the pupil records you add, under our Data Processing Terms. Payments are handled by Stripe (PCI DSS Level 1) and your data is encrypted at rest. Our main sub-processors are Stripe (payments), Neon (database), Vercel (app hosting and AI gateway), Resend (email) and Anthropic (AI lesson briefings); the full list is on our sub-processors page.',
+    links: [{ text: 'Privacy policy', url: '/privacy-policy/' }],
+  },
+  {
+    question: 'Is there an app for me and my pupils?',
+    answer: 'Yes. DriveSchoolPro is free on the App Store and Google Play. You run your diary from it, and your pupils use the same app, or any web browser, to see their lessons and progress, book and pay.',
+    links: [{ text: 'Driving instructor app', url: '/driving-instructor-app/' }],
+  },
+];
+---
+<!-- No id here: FAQEnhanced renders its own id="faq". -->
+<section class="border-t border-gray-100 bg-gray-50 md:py-12">
+  <div class="container-custom">
+    <div class="mx-auto max-w-4xl">
+      <FAQEnhanced site="driveschool" pageUrl={pageUrl} faqs={faqs} title="Frequently asked questions" />
+    </div>
+  </div>
+</section>

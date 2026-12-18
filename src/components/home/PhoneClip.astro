@@ -1,0 +1,75 @@
+---
+/**
+ * A silent, looping clip of the app in the homepage's one phone frame (audit W9: one frame style).
+ *
+ * The clips in public/videos/home/ are all the same 600 x 996 window of a phone recording, with the
+ * status bar and tab bar cut off, so the frame is a plain dark bezel with no notch or home bar drawn on.
+ *
+ * Follows the rules scripts/verify-demos.js sets for every <video>: muted, loop, playsinline,
+ * preload="none", a poster, fixed width and height, an aria-label, and the real source in data-src.
+ * No clip is downloaded until the page has finished loading and the clip is near the screen, so the
+ * hero's poster is the first screen's largest image (the page preloads it; see HERO_POSTER in HomeHero).
+ * Under "reduce motion" nothing plays by itself: the poster stays, with controls.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  /** Says what HAPPENS in the clip (a <video> has no alt). */
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+}
+const { src, poster, alt, width = 600, height = 996, class: className = '' } = Astro.props;
+---
+<div class:list={['home-phone overflow-hidden rounded-[1.75rem] border-[6px] border-gray-900 bg-gray-900 shadow-2xl ring-1 ring-white/20', className]}>
+  <video
+    class="home-clip block h-auto w-full rounded-[1.35rem] bg-white"
+    width={width}
+    height={height}
+    poster={poster}
+    aria-label={alt}
+    data-src={src}
+    muted
+    loop
+    playsinline
+    preload="none"
+  ></video>
+</div>
+
+<script>
+  const clips = document.querySelectorAll<HTMLVideoElement>('video.home-clip');
+  if (clips.length) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Moving pictures can make some people ill. Keep the still and let them press play.
+      clips.forEach((video) => {
+        if (video.dataset.src) video.src = video.dataset.src;
+        video.controls = true;
+      });
+    } else {
+      const start = () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target as HTMLVideoElement;
+              if (!entry.isIntersecting) {
+                video.pause();
+                return;
+              }
+              if (!video.src && video.dataset.src) video.src = video.dataset.src;
+              // A refused play() means the browser blocked autoplay: show controls, not a dead frame.
+              video.play().catch(() => {
+                video.controls = true;
+              });
+            });
+          },
+          { rootMargin: '200px 0px' },
+        );
+        clips.forEach((video) => observer.observe(video));
+      };
+      // Never compete with the first paint: every clip waits for the page to finish loading.
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    }
+  }
+</script>
