@@ -19,6 +19,8 @@ interface Props {
   modifiedDate?: string;
   /** Show a visible "Updated <modifiedDate>" line at the end of the page. */
   showUpdated?: boolean;
+  /** 'dark' when the page ends on a navy section, so the line reads as part of the footer. */
+  updatedTone?: 'light' | 'dark';
   noindex?: boolean;
   author?: string;
 }
@@ -32,6 +34,7 @@ const {
   publishedDate,
   modifiedDate,
   showUpdated = false,
+  updatedTone = 'light',
   noindex = false,
   author = 'John Powell'
 } = Astro.props;
@@ -268,7 +271,7 @@ const schemaOrg = {
   <main id="main-content" class="flex-grow pt-16 md:pt-20">
     <PromoBanner />
     <slot />
-    {showUpdated && modifiedDate && <UpdatedLine date={modifiedDate} />}
+    {showUpdated && modifiedDate && <UpdatedLine date={modifiedDate} tone={updatedTone} />}
   </main>
 
   <Footer />

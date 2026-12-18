@@ -2,28 +2,28 @@
 /**
  * The homepage's one reviews block. Keeps id="reviews": the nav's "Reviews" link points at /#reviews.
  * Real Trustpilot quotes, verbatim (rules in src/data/trustpilot.ts). Richard's is in the trust row
- * under the hero, so this block carries the others. No overall score: Trustpilot does not allow it
+ * under the hero, so this block carries the other four. No overall score: Trustpilot does not allow it
  * without a paid plan. Re-check every quote against the live profile before a deploy.
  * The Google review request, a product feature, is one line here and no longer a section of its own.
  */
 import Stars from '../Stars.astro';
 import { TRUSTPILOT_QUOTES, TRUSTPILOT_PROFILE, type TrustpilotQuoteId } from '../../data/trustpilot';
 
-const ids: TrustpilotQuoteId[] = ['spencer', 'alex', 'eva'];
+const ids: TrustpilotQuoteId[] = ['spencer', 'finlay', 'alex', 'eva'];
 const quotes = ids.map((id) => TRUSTPILOT_QUOTES[id]);
 ---
 <section id="reviews" class="scroll-mt-20 border-t border-gray-100 bg-gray-50 py-10 md:py-20">
   <div class="container-custom">
     <h2 class="mb-6 text-balance text-center text-2xl font-bold text-brand-navy md:mb-10 md:text-4xl">What instructors say about DriveSchoolPro</h2>
-    <!-- Three across needs 1024 px: at 768 the cards are too narrow for a quote and its date. -->
-    <div class="mx-auto grid max-w-2xl grid-cols-1 gap-3 md:gap-4 lg:max-w-none lg:grid-cols-3 lg:gap-6">
+    <!-- Four quotes: one column on a phone, two by two from 768 px (four across is too narrow for a quote and its date). -->
+    <div class="mx-auto grid max-w-4xl grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:gap-6">
       {quotes.map((q) => (
         <figure class="flex flex-col rounded-xl border border-gray-100 bg-white p-4 shadow-sm md:p-6">
           <Stars size="w-4 h-4" />
           <blockquote class="mt-2 flex-1 text-gray-700 md:mt-3 md:leading-relaxed">&ldquo;{q.quote}&rdquo;</blockquote>
           <figcaption class="mt-2 text-sm text-gray-500 md:mt-3">
             <span class="font-semibold text-gray-900">{q.name}</span>
-            <span> &middot; Trustpilot review, {q.date}</span>
+            <span> &middot; Trustpilot review, <span class="whitespace-nowrap">{q.date}</span></span>
           </figcaption>
         </figure>
       ))}

@@ -4,15 +4,23 @@ import fs from 'node:fs';
 
 // Issue #148: /driving-school-crm/ owns 'driving school crm' / 'crm for driving schools (uk)'.
 // Before it existed Google split those queries between the best-software post and the homepage
-// CRM FAQ. These checks keep both pointing here and keep the page honest about what the app lacks.
+// CRM FAQ. These checks keep the pages that talk about a CRM pointing here and keep the page honest
+// about what the app lacks. The homepage's CRM question went in the 2 Jan 2027 rework (five questions
+// only), so the homepage must now say nothing about a CRM, or it competes with this page again.
 // Comment lines are dropped: the page's own header lists the banned claims.
 const page = fs.readFileSync('src/pages/driving-school-crm.astro', 'utf8')
   .split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
 const read = (p: string) => fs.readFileSync(p, 'utf8');
 
-test('homepage CRM FAQ, features page, pricing and the best-software post link to the CRM page', () => {
+test('the homepage says nothing about a CRM', () => {
+  const home = ['src/pages/index.astro', ...fs.readdirSync('src/components/home').map((f) => `src/components/home/${f}`)];
+  for (const p of home) {
+    assert.doesNotMatch(read(p), /\bCRM\b/i, `${p} should leave CRM to /driving-school-crm/`);
+  }
+});
+
+test('features page, pricing and the best-software post link to the CRM page', () => {
   for (const p of [
-    'src/pages/index.astro',
     'src/pages/features/index.astro',
     'src/pages/pricing.astro',
     'src/content/blog/best-driving-school-software.md',
