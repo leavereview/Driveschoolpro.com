@@ -3,6 +3,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import PromoBanner from '../components/PromoBanner.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import StickySignupBar from '../components/StickySignupBar.astro';
 import SignupAttribution from '../components/SignupAttribution.astro';
 import UpdatedLine from '../components/UpdatedLine.astro';
 import { CONSENT_DEFAULT_DENIED, CONSENT_GRANTED_ALL } from '../utils/consent-mode';
@@ -272,6 +273,7 @@ const schemaOrg = {
 
   <Footer />
   <CookieConsent />
+  <StickySignupBar />
   <SignupAttribution />
 </body>
 </html>

@@ -1,0 +1,50 @@
+---
+// The phone "Get started free" bar, on every BaseLayout page from the first screen.
+// Why: on 18 Dec 2026 a phone walk (375 x 667) found 7 of 8 landing pages had no sign-up button
+// before scrolling. The homepage had this bar already, but only after its hero scrolled away.
+// It sits above the cookie notice while that is showing, then drops to the bottom edge.
+// The id is what names it "sticky-mobile-cta" in dsp_cta and GA4 (src/utils/signup-capture.ts).
+// Pages on LandingLayout (the ad landers, /get-started/) carry their own bar and do not get this one.
+import { OFFER } from '../config/offer';
+
+// No sign-up bar on legal pages or on unpublished previews.
+const HIDDEN_ON = ['/privacy-policy/', '/terms/', '/pupil-terms/', '/data-processing-terms/', '/subprocessors/', '/preview/'];
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const show = !HIDDEN_ON.some((prefix) => path.startsWith(prefix));
+---
+{show && (
+  <a
+    id="sticky-mobile-cta"
+    href={OFFER.ctaPrimary.href}
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 flex min-h-[52px] items-center justify-center bg-brand-red px-4 text-base font-semibold text-white shadow-[0_-2px_8px_rgba(0,0,0,0.12)]"
+  >
+    {OFFER.ctaPrimary.label}
+  </a>
+)}
+{show && (
+  <script is:inline>
+    // Inline, so the bar is in the right place on the first paint (no jump when the notice slides up).
+    (function () {
+      var bar = document.getElementById('sticky-mobile-cta');
+      if (!bar) return;
+      function place() {
+        var notice = document.getElementById('cookie-consent');
+        var answered = false;
+        try { answered = localStorage.getItem('dsp-cookie-consent') !== null; } catch (e) {}
+        bar.style.bottom = notice && !answered ? notice.offsetHeight + 'px' : '';
+      }
+      place();
+      window.addEventListener('resize', place);
+      ['cookieConsentAccepted', 'cookieConsentRejected'].forEach(function (name) {
+        window.addEventListener(name, place);
+      });
+    })();
+  </script>
+)}
+
+<style is:global>
+  /* Room for the bar, so it never covers the last line of the footer. */
+  @media (max-width: 767px) {
+    body:has(> #sticky-mobile-cta) { padding-bottom: 52px; }
+  }
+</style>
