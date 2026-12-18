@@ -1,0 +1,19 @@
+---
+// The two official store badges, unmodified (the files come from the app repo), each linked to its listing.
+// Shown at one height. Apple and Google both ask for clear space around the badge: keep the gap.
+import { STORE_LINKS } from './content';
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<ul class:list={['flex flex-wrap items-center gap-4', className]}>
+  <li>
+    <a href={STORE_LINKS.apple} rel="noopener" class="block">
+      <img src="/images/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy" decoding="async" class="h-11 w-auto" />
+    </a>
+  </li>
+  <li>
+    <a href={STORE_LINKS.google} rel="noopener" class="block">
+      <img src="/images/badges/get-it-on-google-play.svg" alt="Get it on Google Play" width="148" height="44" loading="lazy" decoding="async" class="h-11 w-auto" />
+    </a>
+  </li>
+</ul>

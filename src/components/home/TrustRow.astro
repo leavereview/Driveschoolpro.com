@@ -1,0 +1,22 @@
+---
+// One real review next to the hero, and the four facts people check before they sign up.
+// No Trustpilot score: src/data/trustpilot.ts forbids showing it without a paid Trustpilot plan.
+import ReviewQuote from '../ReviewQuote.astro';
+
+const points = ['UK GDPR compliant', 'Stripe-secured payments', 'Cancel anytime', 'Built for UK ADIs'];
+---
+<section id="trust" class="border-b border-gray-100 bg-white py-6 md:py-10">
+  <div class="container-custom grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
+    <ReviewQuote id="richard" accent="navy" class="max-w-2xl [&_blockquote]:text-pretty" />
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm font-medium text-gray-700 md:grid-cols-1">
+      {points.map((point) => (
+        <li class="flex items-center gap-2">
+          <svg class="h-5 w-5 flex-shrink-0 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          {point}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+/**
+ * "Watch the 1-minute demo": a link that plays the demo where the visitor is, in a dialog over the page
+ * (John, 18 Dec 2026: the demo is a link that plays in place, not a section of its own).
+ *
+ * With JavaScript off it is a plain link to the MP4. With it on, a click opens the dialog and starts the
+ * video with sound and controls. No <video> tag is in the page until then, so nothing is downloaded and
+ * scripts/verify-demos.js (the silent-loop rules) does not apply. The transcript and the YouTube link sit
+ * in the dialog. Use once per page; the page adds DEMO_VIDEO_SCHEMA to its <head>.
+ */
+import { DEMO_VIDEO } from './content';
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<a href={DEMO_VIDEO.src} data-demo-open class:list={['inline-flex min-h-[44px] items-center gap-2 font-semibold underline underline-offset-4', className]}>
+  <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+  Watch the 1-minute demo
+</a>
+
+<dialog data-demo-dialog aria-labelledby="demo-dialog-title" class="m-auto w-[min(100%-1.5rem,56rem)] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl bg-white p-0 text-left text-gray-700 shadow-2xl backdrop:bg-black/70">
+  <div class="flex items-center justify-between gap-4 px-4 py-2 sm:px-6">
+    <p id="demo-dialog-title" class="font-display text-base font-bold text-brand-navy sm:text-lg">DriveSchoolPro in one minute</p>
+    <button type="button" data-demo-close class="-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-brand-navy hover:bg-gray-100" aria-label="Close the demo">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <div data-demo-stage data-src={DEMO_VIDEO.src} data-poster={DEMO_VIDEO.poster} data-label={DEMO_VIDEO.label} class="aspect-video w-full bg-brand-navy"></div>
+  <div class="px-4 py-4 sm:px-6">
+    <p><a href={DEMO_VIDEO.youtube} rel="noopener" class="link font-semibold">Watch on YouTube</a></p>
+    <details class="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
+      <summary class="cursor-pointer font-semibold text-brand-navy">Read the transcript</summary>
+      <div class="mt-3 space-y-3 text-gray-600">
+        {DEMO_VIDEO.transcript.map((line) => <p>{line}</p>)}
+      </div>
+    </details>
+  </div>
+</dialog>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('a[data-demo-open]');
+  const dialog = document.querySelector<HTMLDialogElement>('dialog[data-demo-dialog]');
+  const stage = dialog?.querySelector<HTMLElement>('[data-demo-stage]');
+  if (link && dialog && stage && typeof dialog.showModal === 'function') {
+    const track = (name: string) => {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      if (typeof w.gtag === 'function') w.gtag('event', name, { clip: 'driveschoolpro-demo', page_path: location.pathname });
+    };
+    link.addEventListener('click', (event) => {
+      // Let modified clicks (new tab, download) behave as a normal link.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      // One clip at a time.
+      document.querySelectorAll<HTMLVideoElement>('.playable-clip video').forEach((v) => v.pause());
+      const video = document.createElement('video');
+      video.src = stage.dataset.src!;
+      video.poster = stage.dataset.poster!;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.width = 1280;
+      video.height = 720;
+      video.setAttribute('aria-label', stage.dataset.label!);
+      video.className = 'h-full w-full bg-black object-contain';
+      stage.replaceChildren(video);
+      dialog.showModal();
+      video.play().catch(() => { /* controls are showing; the visitor can press play */ });
+      track('clip_play');
+      video.addEventListener('ended', () => track('clip_complete'), { once: true });
+    });
+    dialog.querySelector('[data-demo-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the dimmed page behind the dialog closes it.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    // Closing stops the sound and the download.
+    dialog.addEventListener('close', () => {
+      stage.replaceChildren();
+      link.focus({ preventScroll: true });
+    });
+  }
+</script>

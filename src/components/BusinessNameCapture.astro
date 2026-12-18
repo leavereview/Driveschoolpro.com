@@ -14,6 +14,12 @@ interface Props {
   cta?: string;
   /** Optional reassurance line shown above the "Not on Google?" hint. */
   note?: string;
+  /** The small line under the field. Defaults to the wording every other page uses. */
+  hint?: string;
+  /** A second sentence for that line, left off on phones to keep the first screen short. */
+  hintMore?: string;
+  /** A shorter field and button on phones (52 px, not 60), where the first screen is tight. */
+  compact?: boolean;
   /**
    * Focus the field on load — desktop only (fine pointer + hover). Not the HTML
    * `autofocus` attribute: on Android that opens the keyboard over the headline
@@ -27,8 +33,12 @@ const {
   label = 'Your driving school name',
   cta = OFFER.ctaPrimary.label,
   note,
+  hint = 'Not on Google? Just type your name — that works too.',
+  hintMore,
+  compact = false,
   autofocus = false,
 } = Astro.props;
+const padY = compact ? 'py-3 sm:py-4' : 'py-4';
 
 const action = import.meta.env.PUBLIC_APP_SIGNUP_URL || OFFER.ctaPrimary.href;
 const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || '';
@@ -63,7 +73,7 @@ const listId = `${id}-suggestions`;
         aria-autocomplete="list"
         aria-expanded="false"
         aria-controls={listId}
-        class="w-full rounded-lg border border-gray-300 bg-white px-4 py-4 text-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-red"
+        class:list={['w-full rounded-lg border border-gray-300 bg-white px-4 text-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-red', padY]}
       />
       <div class="absolute left-0 right-0 top-full z-20 mt-1">
         <ul
@@ -82,7 +92,7 @@ const listId = `${id}-suggestions`;
       </div>
     </div>
     <input type="hidden" name="place_id" disabled />
-    <button type="submit" class="btn-primary text-lg px-8 py-4 whitespace-nowrap">
+    <button type="submit" class:list={['btn-primary text-lg px-8 whitespace-nowrap', padY]}>
       {cta} →
     </button>
   </div>
@@ -90,7 +100,7 @@ const listId = `${id}-suggestions`;
     <p class={tone === 'dark' ? 'mt-2 text-sm font-medium text-gray-200' : 'mt-2 text-sm font-medium text-gray-700'}>{note}</p>
   )}
   <p class={tone === 'dark' ? (note ? 'mt-1 text-xs text-gray-400' : 'mt-2 text-xs text-gray-400') : (note ? 'mt-1 text-xs text-gray-500' : 'mt-2 text-xs text-gray-500')}>
-    Not on Google? Just type your name — that works too.
+    {hint}{hintMore && <span class="hidden sm:inline"> {hintMore}</span>}
   </p>
 </form>
 
