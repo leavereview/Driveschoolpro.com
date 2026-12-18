@@ -3,6 +3,9 @@
 // Why: on 18 Dec 2026 a phone walk (375 x 667) found 7 of 8 landing pages had no sign-up button
 // before scrolling. The homepage had this bar already, but only after its hero scrolled away.
 // It sits above the cookie notice while that is showing, then drops to the bottom edge.
+// It steps aside whenever one of the page's own sign-up controls is on screen (the homepage's
+// school-name field, a hero button), so there is always one sign-up button in view and never two,
+// and the bar never covers the field someone is about to type in.
 // The id is what names it "sticky-mobile-cta" in dsp_cta and GA4 (src/utils/signup-capture.ts).
 // Pages on LandingLayout (the ad landers, /get-started/) carry their own bar and do not get this one.
 import { OFFER } from '../config/offer';
@@ -23,16 +26,46 @@ const show = !HIDDEN_ON.some((prefix) => path.startsWith(prefix));
 )}
 {show && (
   <script is:inline>
-    // Inline, so the bar is in the right place on the first paint (no jump when the notice slides up).
+    // Inline, so the bar is right on the first paint (no jump when the notice slides up).
     (function () {
       var bar = document.getElementById('sticky-mobile-cta');
       if (!bar) return;
-      function place() {
+      var SIGNUP = 'app.driveschoolpro.com/signup';
+      var own = document.querySelectorAll(
+        'main a[href*="' + SIGNUP + '"], main form[action*="' + SIGNUP + '"] input:not([type="hidden"]), main form[action*="' + SIGNUP + '"] button'
+      );
+      var canWatch = own.length > 0 && 'IntersectionObserver' in window;
+      var inView = new Set();
+      var watcher = null;
+      var watchedHeight = -1;
+      function noticeHeight() {
         var notice = document.getElementById('cookie-consent');
         var answered = false;
         try { answered = localStorage.getItem('dsp-cookie-consent') !== null; } catch (e) {}
-        bar.style.bottom = notice && !answered ? notice.offsetHeight + 'px' : '';
+        return notice && !answered ? notice.offsetHeight : 0;
       }
+      function setHidden(hidden) {
+        if (hidden) bar.setAttribute('data-hidden', '');
+        else bar.removeAttribute('data-hidden');
+      }
+      function place() {
+        var h = noticeHeight();
+        bar.style.bottom = h ? h + 'px' : '';
+        if (!canWatch || h === watchedHeight) return;
+        watchedHeight = h;
+        if (watcher) watcher.disconnect();
+        inView.clear();
+        // "On screen" means at least half showing between the top bar and the cookie notice.
+        watcher = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.intersectionRatio >= 0.5) inView.add(entry.target);
+            else inView.delete(entry.target);
+          });
+          setHidden(inView.size > 0);
+        }, { rootMargin: '-64px 0px -' + h + 'px 0px', threshold: 0.5 });
+        own.forEach(function (el) { watcher.observe(el); });
+      }
+      if (canWatch) setHidden(true); // until the first reading, a moment later
       place();
       window.addEventListener('resize', place);
       ['cookieConsentAccepted', 'cookieConsentRejected'].forEach(function (name) {
@@ -47,4 +80,6 @@ const show = !HIDDEN_ON.some((prefix) => path.startsWith(prefix));
   @media (max-width: 767px) {
     body:has(> #sticky-mobile-cta) { padding-bottom: 52px; }
   }
+  #sticky-mobile-cta { transition: opacity 0.15s ease, visibility 0.15s; }
+  #sticky-mobile-cta[data-hidden] { opacity: 0; visibility: hidden; }
 </style>
