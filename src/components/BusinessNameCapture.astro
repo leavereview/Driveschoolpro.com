@@ -97,6 +97,7 @@ const listId = `${id}-suggestions`;
 <script>
   import { pickReferrerParams, pickTrackingParams, reconcilePlaceId, withEntryParams } from '../utils/signup-capture';
   import { currentEntry } from '../utils/session-entry';
+  import { ctaPositionOf } from '../utils/cta-position';
 
   type Gtag = (...args: unknown[]) => void;
   interface PlacePrediction {
@@ -142,7 +143,13 @@ const listId = `${id}-suggestions`;
     const attribution = form.querySelector<HTMLElement>('[data-attribution]')!;
     const key = form.dataset.mapsKey ?? '';
 
-    for (const [k, v] of withEntryParams([...pickTrackingParams(location.search), ...pickReferrerParams(document.referrer, location.pathname)], currentEntry())) {
+    // Which form this is (the hero, the closing section...), as SignupAttribution adds to links.
+    const cta = ctaPositionOf(form);
+    const forwarded: Array<[string, string]> = [
+      ...withEntryParams([...pickTrackingParams(location.search), ...pickReferrerParams(document.referrer, location.pathname)], currentEntry()),
+      ['dsp_cta', cta],
+    ];
+    for (const [k, v] of forwarded) {
       const hidden = document.createElement('input');
       hidden.type = 'hidden';
       hidden.name = k;
@@ -303,7 +310,7 @@ const listId = `${id}-suggestions`;
       }, 0);
 
       if (typeof w.gtag === 'function') {
-        w.gtag('event', 'signup_start', { has_place_id: placeId !== null, transport_type: 'beacon' });
+        w.gtag('event', 'signup_start', { has_place_id: placeId !== null, cta_position: cta, transport_type: 'beacon' });
         const { adsId, adsLabel } = form.dataset;
         if (adsId && adsLabel) {
           w.gtag('event', 'conversion', { send_to: `${adsId}/${adsLabel}`, transport_type: 'beacon' });

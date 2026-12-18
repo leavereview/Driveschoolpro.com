@@ -6,22 +6,28 @@
 // - dsp_entry (the first page of the visit) and, when this page has no external referrer, the entry's dsp_ref:
 //   kept in sessionStorage only after "Accept All" (src/utils/session-entry.ts). Without consent, links on the
 //   landing page itself still carry it.
+// - dsp_cta: which button it was (nav, a section, the sticky bar, the footer), worked out from the page.
+//   A click also sends a GA4 `signup_click` event with the same name; GA4 only receives it after "Accept All".
 ---
 <script>
   import { pickReferrerParams, pickTrackingParams, withEntryParams } from '../utils/signup-capture';
   import { currentEntry } from '../utils/session-entry';
+  import { ctaPositionOf } from '../utils/cta-position';
+
+  const SIGNUP_LINK = 'a[href^="https://app.driveschoolpro.com/signup"]';
 
   function decorate() {
     const add = withEntryParams(
       [...pickTrackingParams(location.search), ...pickReferrerParams(document.referrer, location.pathname)],
       currentEntry(),
     );
-    document.querySelectorAll<HTMLAnchorElement>('a[href^="https://app.driveschoolpro.com/signup"]').forEach((a) => {
+    document.querySelectorAll<HTMLAnchorElement>(SIGNUP_LINK).forEach((a) => {
       try {
         const url = new URL(a.href);
         add.forEach(([k, v]) => {
           if (!url.searchParams.has(k)) url.searchParams.set(k, v);
         });
+        if (!url.searchParams.has('dsp_cta')) url.searchParams.set('dsp_cta', ctaPositionOf(a));
         a.href = url.toString();
       } catch {
         // leave a malformed link as it is
@@ -30,4 +36,11 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate);
   else decorate();
+
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.(SIGNUP_LINK);
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (!link || typeof gtag !== 'function') return;
+    gtag('event', 'signup_click', { cta_position: ctaPositionOf(link), transport_type: 'beacon' });
+  });
 </script>

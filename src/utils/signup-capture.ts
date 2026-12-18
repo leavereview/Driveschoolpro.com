@@ -155,3 +155,46 @@ export function withEntryParams(params: Array<[string, string]>, entry: SessionE
   if (entry.ref && !params.some(([k]) => k === 'dsp_ref')) out.push(['dsp_ref', entry.ref]);
   return out;
 }
+
+/** What the page knows about where a sign-up link or form sits. */
+export interface CtaContext {
+  /** `data-cta` on the control or an ancestor: the explicit name, when a page gives one. */
+  dataCta?: string | null;
+  inNav?: boolean;
+  /** `id` of the nearest `<section>`. */
+  sectionId?: string | null;
+  /** Text of that section's first h1 or h2, for sections with no id. */
+  sectionHeading?: string | null;
+  inFooter?: boolean;
+  /** The control's own id (the phone sticky bar has one and sits outside every section). */
+  elementId?: string | null;
+}
+
+const MAX_CTA_LENGTH = 40;
+
+function slug(value: string | null | undefined): string {
+  return (value ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, MAX_CTA_LENGTH)
+    .replace(/-+$/, '');
+}
+
+/**
+ * A short name for where a sign-up control sits on the page (`dsp_cta` on the link, `cta_position`
+ * on the GA4 event), so sign-ups can be counted by button. Needs no cookie and stores nothing.
+ * First match wins: an explicit `data-cta`, the nav, the section's id, the section's heading, the
+ * footer, the control's own id, then "body".
+ */
+export function ctaPosition(c: CtaContext): string {
+  return (
+    slug(c.dataCta) ||
+    (c.inNav ? 'nav' : '') ||
+    slug(c.sectionId) ||
+    slug(c.sectionHeading) ||
+    (c.inFooter ? 'footer' : '') ||
+    slug(c.elementId) ||
+    'body'
+  );
+}
