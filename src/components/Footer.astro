@@ -76,12 +76,53 @@ const footerLinks = {
     { label: 'WhatsApp Policy', href: '/whatsapp/' },
   ]
 };
+
+// One entry per footer column; each group folds under its heading on phones.
+const linkColumns = [
+  [{ id: 'software', title: 'Software', links: footerLinks.software }],
+  [
+    { id: 'popular', title: 'Popular Articles', links: footerLinks.popular },
+    { id: 'comparisons', title: 'Comparisons', links: footerLinks.comparisons },
+  ],
+  [{ id: 'driving-skills', title: 'Driving Skills', links: footerLinks.drivingSkills }],
+  [{ id: 'resources', title: 'Resources', links: footerLinks.resources }],
+];
 ---
 
 <footer class="bg-brand-navy text-white">
+  <!-- On phones the five link lists fold under their headings (they made the footer over four screens
+       tall). The script runs before the lists are parsed, so nothing is drawn open and then closed.
+       Without JavaScript the class is never added and every list stays open. Desktop is unchanged. -->
+  <script is:inline>
+    (() => {
+      const footer = document.currentScript.parentElement;
+      const wide = window.matchMedia('(min-width: 768px)');
+      footer.classList.add('footer-fold');
+      const sync = () => {
+        footer.querySelectorAll('[data-footer-toggle]').forEach((button) => {
+          if (wide.matches) {
+            button.removeAttribute('aria-expanded');
+            button.tabIndex = -1;
+          } else {
+            button.setAttribute('aria-expanded', String(button.closest('[data-footer-group]').hasAttribute('data-open')));
+            button.removeAttribute('tabindex');
+          }
+        });
+      };
+      footer.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-footer-toggle]');
+        if (!button || wide.matches) return;
+        button.closest('[data-footer-group]').toggleAttribute('data-open');
+        sync();
+      });
+      wide.addEventListener('change', sync);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
+      else sync();
+    })();
+  </script>
   <div class="container-custom py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-10">
-      <div class="lg:col-span-1">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 md:gap-8 lg:gap-10">
+      <div class="lg:col-span-1 mb-8 md:mb-0">
         <a href="/" class="inline-block mb-6">
           <img src="/images/brand/logo-horizontal-reversed.svg" alt="DriveSchoolPro" width="241" height="36" class="h-9 w-auto" />
         </a>
@@ -119,69 +160,33 @@ const footerLinks = {
         </div>
       </div>
 
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Software</h3>
-        <ul>
-          {footerLinks.software.map((link) => (
-            <li>
-              <a href={link.href} class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm">
-                {link.label}
-              </a>
-            </li>
+      {linkColumns.map((column) => (
+        <div class="md:space-y-8">
+          {column.map((group) => (
+            <div data-footer-group class="border-t border-gray-800 md:border-0">
+              <h3 class="text-sm font-semibold uppercase tracking-wider md:mb-4">
+                <button type="button" data-footer-toggle aria-controls={`footer-${group.id}`} class="flex w-full items-center justify-between min-h-[44px] text-left font-semibold uppercase tracking-wider md:min-h-0 md:pointer-events-none md:cursor-default">
+                  {group.title}
+                  <svg class="footer-chevron w-4 h-4 shrink-0 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </h3>
+              <ul id={`footer-${group.id}`} class="pb-3 md:pb-0">
+                {group.links.map((link) => (
+                  <li>
+                    <a href={link.href} class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-      </div>
+        </div>
+      ))}
 
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Popular Articles</h3>
-        <ul>
-          {footerLinks.popular.map((link) => (
-            <li>
-              <a href={link.href} class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mt-8 mb-4">Comparisons</h3>
-        <ul>
-          {footerLinks.comparisons.map((link) => (
-            <li>
-              <a href={link.href} class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Driving Skills</h3>
-        <ul>
-          {footerLinks.drivingSkills.map((link) => (
-            <li>
-              <a href={link.href} class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Resources</h3>
-        <ul>
-          {footerLinks.resources.map((link) => (
-            <li>
-              <a href={link.href} class="inline-block py-1.5 text-gray-400 hover:text-white transition-colors text-sm">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
+      <div class="border-t border-gray-800 pt-8 md:border-0 md:pt-0">
         <h3 class="text-sm font-semibold uppercase tracking-wider mb-4">Get Started</h3>
         <p class="text-gray-400 text-sm mb-4">
           Ready to streamline your driving school? {OFFER.long}.
