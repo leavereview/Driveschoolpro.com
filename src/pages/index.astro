@@ -1,14 +1,27 @@
 ---
+/**
+ * The homepage (reworked for the 17 Dec 2026 design audit; live 2 Jan 2027). It targets "driving school
+ * software": the h1, title and description carry the term and did not change in the rework.
+ *
+ * Section order: hero, trust row, the three skits, four product sections, reviews, founder, pricing, five
+ * questions, closing call to action. Each section is a component in src/components/home/.
+ * The phone "Get started free" bar comes from BaseLayout (StickySignupBar); this page must not add its own.
+ * The section ids below are link targets (the skits, the nav's /#reviews) and scripts/verify-demos.js
+ * checks them.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductDemo from '../components/ProductDemo.astro';
-import Testimonials from '../components/Testimonials.astro';
-import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
-import BusinessNameCapture from '../components/BusinessNameCapture.astro';
-import OnYourPhone from '../components/marketing/OnYourPhone.astro';
-import ReviewQuote from '../components/ReviewQuote.astro';
-import PlayableClip from '../components/PlayableClip.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import TrustRow from '../components/home/TrustRow.astro';
+import Skits from '../components/home/Skits.astro';
+import ProductSection from '../components/home/ProductSection.astro';
+import HomeReviews from '../components/home/HomeReviews.astro';
+import FounderNote from '../components/home/FounderNote.astro';
+import PricingCards from '../components/home/PricingCards.astro';
+import HomeFaq from '../components/home/HomeFaq.astro';
+import ClosingCta from '../components/home/ClosingCta.astro';
 import { OFFER } from '../config/offer';
 import { planOffers } from '../utils/schema/plan-offers';
+import { DEMO_VIDEO_SCHEMA, HERO_CLIP } from '../components/home/content';
 
 // SoftwareApplication Schema
 const softwareApplicationSchema = {
@@ -47,627 +60,91 @@ const softwareApplicationSchema = {
     "audienceType": "Driving Schools, Driving Instructors, ADI Training Schools"
   }
 };
-
-const features = [
-  {
-    icon: 'calendar',
-    title: 'Never double-booked',
-    description: 'Day, week and month calendar views with colour-coded lessons across every instructor. Three-way conflict detection checks student, instructor, and vehicle before every booking. Drag-and-drop rescheduling and quick booking straight from the calendar.'
-  },
-  {
-    icon: 'users',
-    title: 'Every pupil in one place',
-    description: 'Complete student profiles with DVSA competency tracking across all 27 skills, per-student notification preferences, and every student\'s balance tracked with a full credit and debit ledger.'
-  },
-  {
-    icon: 'bell',
-    title: 'Fewer no-shows',
-    description: 'Automated email reminders, sent the day before every lesson to cut no-shows. (WhatsApp coming soon.)'
-  },
-  {
-    icon: 'chart',
-    title: 'See how the business is doing',
-    description: 'Real-time dashboard with 8 business metrics. Financial reports with 6-month revenue trends, lesson and vehicle reporting, and student progress overviews.'
-  }
-];
-
-
-// Acted skits (John and his daughter), each paired with the feature that fixes the problem.
-// Web encodes live in public/videos/people/; originals are listed in brand/social/MEDIA-LIBRARY.md §3.
-const skits = [
-  {
-    src: '/videos/people/skit-cant-pay-today.mp4',
-    poster: '/images/people/skit-cant-pay-today-poster.webp',
-    title: '“Why I can’t pay you today”',
-    seconds: 23,
-    alt: 'A learner at the wheel of a parked car telling her instructor her mum is paying for this lesson.',
-    fix: 'Pupils pay by card before the lesson, so nobody owes you at the kerb.',
-    href: '#paid-before-they-turn-up',
-    endLine: 'Paid before they get in the car.',
-    linkText: 'See how getting paid works',
-  },
-  {
-    src: '/videos/people/skit-double-booking.mp4',
-    poster: '/images/people/skit-double-booking-poster.webp',
-    title: '“Can I do Thursday at four?”',
-    seconds: 14,
-    alt: 'A learner at the wheel of a parked car asking her instructor whether she can have a lesson on Thursday at four.',
-    fix: 'It won’t let you double-book. Every booking is checked against the pupil, you and the car.',
-    href: '#the-week',
-    endLine: 'It won’t let you double-book.',
-    linkText: 'See how scheduling works',
-  },
-  {
-    src: '/videos/people/skit-am-i-ready.mp4',
-    poster: '/images/people/skit-am-i-ready-poster.webp',
-    title: '“Be honest. Am I ready for my test?”',
-    seconds: 11,
-    alt: 'A learner in a parked car looking at her phone and asking her instructor whether she is ready for her test.',
-    fix: 'Show them. Progress against all 27 DVSA skills is on your phone and theirs.',
-    href: '#log-the-lesson',
-    endLine: 'Pupils can see their own progress.',
-    linkText: 'See how progress tracking works',
-  },
-];
-
-// Homepage FAQ — answers kept strictly to what the product does (FAQ schema auto-generated)
-const homeFaqs = [
-  {
-    question: "Do I need a credit card to start?",
-    answer: "No. DriveSchoolPro is free while we're in early access — until 31 March 2027 — and there's no card required. Just sign up and start using it.",
-  },
-  {
-    question: "Can I cancel anytime? Is there a contract?",
-    answer: "Yes. There's no contract and no card on file, so there's no billing date to beat — close your account whenever you like. DriveSchoolPro is free during early access, and nothing is ever charged automatically.",
-  },
-  {
-    question: "How is my data kept secure, and where is it hosted?",
-    answer: "DriveSchoolPro is run by JOHN POWELL LTD, a UK company. We are the data controller for your account and your processor for the pupil records you add, under our Data Processing Terms. Payments are handled by Stripe (PCI DSS Level 1) and your data is encrypted at rest. Our main sub-processors are Stripe (payments), Neon (database), Vercel (app hosting and AI gateway), Resend (email) and Anthropic (AI lesson briefings); the full list is on our sub-processors page.",
-    links: [{ text: "Privacy policy", url: "/privacy-policy/" }],
-  },
-  {
-    question: "Is my data used to train AI?",
-    answer: "No. Lesson briefings are generated by Claude (Anthropic). Your data is sent securely to produce each briefing and is not used to train any AI model.",
-    links: [{ text: "How AI briefings work", url: "/how-progress-works/" }],
-  },
-  {
-    question: "I'm moving from a paper diary, WhatsApp or a spreadsheet — is it hard to switch?",
-    answer: "Not at all. Setting up takes about two minutes, and you can keep your current diary running alongside until you're confident. DriveSchoolPro is free during early access — no card required.",
-    links: [{ text: "Switching guide", url: "/blog/switch-paper-diary-to-driving-school-software/" }],
-  },
-  {
-    question: "Is there an app for me and my pupils?",
-    answer: "Yes. DriveSchoolPro is free on the App Store and Google Play. You run your diary from it, and your pupils use the same app — or any web browser — to see their lessons and progress, book and pay.",
-    links: [{ text: 'Driving instructor app', url: '/driving-instructor-app/' }],
-  },
-  {
-    question: "Is DriveSchoolPro driving instructor software built for the UK?",
-    answer: "Yes. It's built by a UK company for UK ADIs and driving schools. Progress is tracked against the DVSA's 27 driving skills in 8 categories, prices are in pounds with no VAT charged, and your data is handled under UK GDPR.",
-    links: [{ text: 'Driving instructor software', url: '/driving-instructor-software/' }],
-  },
-  {
-    question: "Can I use DriveSchoolPro as a CRM for my driving school?",
-    answer: "For the pupils you teach, yes. Each pupil has one record with their contact details, pickup address, lesson history, payments, DVSA skill ratings and your notes. The owner and office see every pupil, each instructor sees their own, and an instructor covering a lesson gets a read-only view. Pupils message their instructor from the app, and every reminder and email sent is logged. It doesn't track enquiries from people who haven't booked yet.",
-    links: [{ text: 'Driving school CRM', url: '/driving-school-crm/' }],
-  },
-  {
-    question: "How much does DriveSchoolPro cost?",
-    answer: "Nothing right now. DriveSchoolPro is free while we're in early access — until 31 March 2027 — for solo instructors and multi-instructor schools alike. From 1 April 2027 there's a permanent Free plan (1 instructor, up to 60 lessons a month), Solo at £22 a month, or School at £22 a month plus £10 per extra instructor, with no VAT charged.",
-    links: [{ text: "See full pricing", url: "/pricing/" }],
-  },
-  {
-    question: "Which reminders can I send — email or WhatsApp?",
-    answer: "Reminders go out by email automatically the day before every lesson, and a delivery history shows what was sent. WhatsApp is coming soon.",
-  },
-  {
-    question: "What if I want to stop?",
-    answer: "You can stop anytime. DriveSchoolPro is free until 31 March 2027 with no card on file, so there's nothing to refund — close your account whenever you like and you'll never be charged automatically.",
-  },
-];
 ---
-
-<BaseLayout title="Driving School Software UK: Free Until 2027 | DriveSchoolPro" description={`Driving school software for UK instructors and schools: DVSA 27-skill tracking, online booking, clash checks and reminders. ${OFFER.short}, no card.`} image="/images/marketing/dashboard-overview.webp" modifiedDate="2026-11-29" showUpdated>
+<BaseLayout
+  title="Driving School Software UK: Free Until 2027 | DriveSchoolPro"
+  description={`Driving school software for UK instructors and schools: DVSA 27-skill tracking, online booking, clash checks and reminders. ${OFFER.short}, no card.`}
+  image="/images/marketing/dashboard-overview.webp"
+  modifiedDate="2027-01-02"
+  showUpdated
+  updatedTone="dark"
+>
   <Fragment slot="head">
+    <!-- The hero's still is the first screen's largest image. -->
+    <link rel="preload" as="image" href={HERO_CLIP.poster} type="image/webp" fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(DEMO_VIDEO_SCHEMA)} />
   </Fragment>
 
-  <!-- Hero -->  <!-- (announcement banner now rendered site-wide via PromoBanner in BaseLayout) -->
-  <section id="hero-section" class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white">
-    <div class="container-custom relative py-20 md:py-32 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14 lg:items-center">
-      <div class="max-w-3xl">
-        <span class="badge-primary mb-6">Driving school and driving instructor software for the UK</span>
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-          Driving school software: teach, and <span class="text-brand-red">the rest runs itself.</span>
-        </h1>
-        <!-- Each clause is a live feature (checked 2026-10-05). Not "review requests go out" —
-             reviews are a one-tap nudge, not an automatic send. -->
-        <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
-          DriveSchoolPro is driving school software for UK instructors and schools. Pupils book and pay
-          on their phones, reminders go out before every lesson, your briefing is written before you pull up,
-          and progress is logged against all 27 DVSA skills. Web, iPhone and Android.
-        </p>
-        <BusinessNameCapture id="hero-capture" tone="dark" autofocus />
-        <a href="#the-week" class="mt-4 inline-block text-sm text-gray-300 underline hover:text-white">See it work first</a>
-        <p class="mt-6 text-sm text-gray-400">No credit card required • {OFFER.short}</p>
-      </div>
-      <!-- A real review beside the signup field on desktop, directly under it on mobile. -->
-      <div class="mt-10 max-w-xl rounded-2xl border border-white/10 bg-white/5 p-6 lg:mt-0">
-        <ReviewQuote id="spencer" tone="dark" />
-      </div>
-    </div>
-  </section>
+  <HomeHero />
+  <TrustRow />
+  <Skits />
 
-  <!-- Trust bar -->
-  <section class="bg-white border-b border-gray-100 py-4">
-    <div class="container-custom">
-      <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-gray-700">
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          UK GDPR compliant
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          Stripe-secured payments
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-          </svg>
-          No card to start
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          Cancel anytime
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          Built for UK ADIs
-        </li>
-      </ul>
-    </div>
-  </section>
+  <ProductSection
+    id="the-week"
+    scene="Sunday night, kitchen table, three pupils to move and a diary full of pencil marks."
+    heading="Move a lesson. Everything else catches up."
+    body="Pick a new time and it's done. Every booking is checked against the pupil, the instructor and the car, so you can't double-book. Your pupil gets the change by email."
+    link={{ href: '/features/scheduling/', text: 'See how scheduling works' }}
+    clip={{
+      src: '/videos/home/move-a-lesson.mp4',
+      poster: '/images/marketing/home-move-a-lesson-poster.webp',
+      alt: 'Moving a lesson on a phone: a tap on Reschedule, a new time picked, then the lesson page saying it has moved to Thursday.',
+    }}
+  />
 
-  <!-- Sound familiar? Three acted skits, each pointing at the feature that fixes it.
-       Replaced the "At a glance" stats bar (29 Nov 2026): that listed features, not people. -->
-  <section id="sound-familiar" class="section bg-gray-50 border-b border-gray-100">
-    <div class="container-custom">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="badge-primary mb-4">Sound familiar?</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">You've heard them all.</h2>
-        <p class="text-lg text-gray-600">
-          Three things every instructor hears, acted out by our founder John and his daughter. Each one is a job DriveSchoolPro takes off you.
-        </p>
-      </div>
-      <!-- Phones: one swipeable row (three stacked 9:16 clips would be three screens of scrolling). -->
-      <div class="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:mx-auto sm:grid sm:max-w-4xl sm:grid-cols-3 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0">
-        {skits.map((skit) => (
-          <div class="flex w-[72%] shrink-0 snap-center flex-col sm:w-auto">
-            <PlayableClip
-              src={skit.src}
-              poster={skit.poster}
-              alt={skit.alt}
-              label={`Play: ${skit.title} (${skit.seconds} seconds, acted, with sound)`}
-              class="mx-auto w-full max-w-[260px]"
-              endLine={skit.endLine}
-            />
-            <h3 class="mt-5 text-lg font-bold text-brand-navy">{skit.title}</h3>
-            <p class="mt-2 text-gray-600 flex-1">{skit.fix}</p>
-            <a href={skit.href} class="mt-3 text-brand-red font-semibold hover:underline">{skit.linkText} &rarr;</a>
-          </div>
-        ))}
-      </div>
-      <p class="mt-10 text-center text-sm text-gray-500">Acted. Filmed in a parked car. Each clip plays with sound.</p>
-    </div>
-  </section>
+  <ProductSection
+    id="log-the-lesson"
+    tone="gray"
+    flip
+    scene="Notes get written up at eleven at night, or they don't get written up at all."
+    heading="Logged before they've shut the door."
+    body="Tap the skill, set the level, done. All 27 DVSA skills in 8 categories, and pupils see their own progress in the app, so they stop asking how they're doing."
+    link={{ href: '/features/progress-tracking/', text: 'See how progress tracking works' }}
+    clip={{
+      src: '/videos/home/log-progress.mp4',
+      poster: '/images/marketing/home-log-progress-poster.webp',
+      alt: 'Logging progress on a phone: the Road Types category opens, town driving is set to level 5, and the count of skills mastered goes from 12 to 13 of 27.',
+    }}
+  >
+    <p class="mt-3 text-sm text-gray-500">
+      The average wait for a test was 22 weeks in Great Britain in September 2025
+      (<a href="https://www.nao.org.uk/reports/investigation-into-car-driving-test-waiting-times/" class="underline hover:text-gray-700" rel="noopener" target="_blank">National Audit Office, 17 December 2025</a>),
+      so it pays to know they're ready before you book.
+    </p>
+  </ProductSection>
 
-  <!-- §3 Scheduling — Sunday night -->
-  <section id="the-week" class="section bg-white border-t border-gray-100 scroll-mt-20">
-    <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <p class="text-lg text-gray-500 italic mb-4">
-            Sunday night, kitchen table, three pupils to move and a diary full of pencil marks.
-          </p>
-          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
-            Move a lesson. Everything else catches up.
-          </h2>
-          <p class="text-lg text-gray-600 mb-6">
-            Drag it and it's done. Three-way conflict checking means you can't double-book a
-            pupil, an instructor, or a car. Day, week and month views — the month view shows
-            you where the gaps are.
-          </p>
-          <a href="/features/scheduling/" class="text-brand-red font-semibold hover:underline">
-            See how scheduling works &rarr;
-          </a>
-        </div>
-        <div>
-          <ProductDemo
-            src="/videos/calendar-reschedule.mp4"
-            poster="/images/marketing/calendar-reschedule-poster.webp"
-            href="/features/scheduling/"
-            linkLabel="See how scheduling works"
-            width={944}
-            height={720}
-            alt="The day calendar for 30 September: each lesson laid out by time with the pupil, pick-up address and a Reschedule button, and a lesson being moved to a new slot."
-            posterAlt="The DriveSchoolPro day calendar for Wednesday 30 September showing the day's lessons with pupil names, addresses and Reschedule buttons."
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+  <ProductSection
+    id="know-what-to-teach"
+    scene="You pull up outside their house trying to remember what went wrong at that roundabout three weeks ago."
+    heading="Know exactly what to teach before you pull up."
+    body="Open the lesson and the briefing is already written: what you covered, what they struggled with, what to work on today. Written by Claude, and your data is never used to train it."
+    link={{ href: '/features/lesson-briefings/', text: 'See how lesson briefings work' }}
+    clip={{
+      src: '/videos/home/lesson-briefing.mp4',
+      poster: '/images/marketing/home-lesson-briefing-poster.webp',
+      alt: 'The Today screen on a phone: tomorrow’s 09:15 lesson with Sophie Bennett, a suggested focus, and a lesson briefing already written from the instructor’s lesson notes.',
+    }}
+  />
 
-  <!-- §4 Progress tracking — in the car (DVSA readiness leads; see hero) -->
-  <section id="log-the-lesson" class="section bg-gray-50 border-t border-gray-100 scroll-mt-20">
-    <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <p class="text-lg text-gray-500 italic mb-4">
-            Notes get written up at eleven at night, or they don't get written up at all.
-          </p>
-          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
-            Logged before they've shut the door.
-          </h2>
-          <p class="text-lg text-gray-600 mb-6">
-            Tap the skill, set the level, done. 27 DVSA competencies across 8 categories, six
-            levels from Not Started to Reflection. Any instructor picks up exactly where the
-            last one left off — and pupils can see their own progress in their portal, so they
-            stop asking how they're doing.
-          </p>
-          <p class="text-gray-600 mb-6">
-            With the average test wait at 22 weeks in Great Britain (September 2025), knowing
-            they're ready before you book matters more than ever.
-            <span class="block text-sm text-gray-400 mt-1">Source: <a href="https://www.nao.org.uk/reports/investigation-into-car-driving-test-waiting-times/" class="underline hover:text-gray-600" rel="noopener" target="_blank">National Audit Office, 17 December 2025</a>.</span>
-          </p>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a href="/features/progress-tracking/" class="text-brand-red font-semibold hover:underline">
-              See how progress tracking works &rarr;
-            </a>
-            <a href="/dvsa-27-driving-skills/" class="text-gray-500 hover:text-brand-red hover:underline transition-colors">
-              Explore the 27 DVSA skills &rarr;
-            </a>
-          </div>
-          <ReviewQuote id="richard" class="mt-8" />
-        </div>
-        <div>
-          <ProductDemo
-            src="/videos/progress-tracking.mp4"
-            poster="/images/marketing/dvsa-progress-poster.webp"
-            href="/features/progress-tracking/"
-            linkLabel="See how progress tracking works"
-            width={1234}
-            height={1098}
-            alt="The DVSA Ready to Pass grid: mastered competencies per category, a progress-over-time chart drawing in, then the Manoeuvres category opening to show each skill's proficiency level."
-            posterAlt="The DVSA Ready to Pass grid showing 15 of 27 competencies mastered across 8 categories, with a progress-over-time chart below."
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+  <ProductSection
+    id="paid-before-they-turn-up"
+    tone="navy"
+    flip
+    scene="Asking a 17-year-old for £35 at the kerb, in the rain, is nobody's favourite part of this job."
+    heading="They've already paid before they open the door."
+    body="Pupils buy a block of lessons or pay for a single one by card, through Stripe, and the balance keeps itself up to date. Anything still owed gets a payment link they can tap without logging in."
+    link={{ href: '/features/getting-paid/', text: 'See how getting paid works' }}
+    clip={{
+      src: '/videos/home/get-paid.mp4',
+      poster: '/images/marketing/home-get-paid-poster.webp',
+      alt: 'A pupil paying for a lesson on their phone: the card form, a moment of processing, then “Lesson Booked!”.',
+    }}
+  />
 
-  <!-- §5 AI lesson briefings — the morning (after the DVSA section: AI is the close, not the hook) -->
-  <section id="know-what-to-teach" class="section bg-white border-t border-gray-100 scroll-mt-20">
-    <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="order-2 lg:order-1">
-          <ProductDemo
-            src="/videos/lesson-briefings-today.mp4"
-            poster="/images/marketing/lesson-briefings-today-poster.webp"
-            href="/features/lesson-briefings/"
-            linkLabel="See how lesson briefings work"
-            width={640}
-            height={1156}
-            alt="The Today view on a phone: tomorrow's lesson card with the pupil's name, address, a suggested focus and an AI lesson briefing already written from the instructor's lesson notes."
-            posterAlt="DriveSchoolPro on a phone: the Today view showing tomorrow's 09:15 lesson with Sophie Bennett, a suggested focus and an AI lesson briefing."
-            phone
-          />
-        </div>
-        <div class="order-1 lg:order-2">
-          <span class="badge-primary mb-4">AI · BUILT IN</span>
-          <p class="text-lg text-gray-500 italic mb-4">
-            You pull up outside their house trying to remember what went wrong at that
-            roundabout three weeks ago.
-          </p>
-          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
-            Know exactly what to teach before you pull up.
-          </h2>
-          <p class="text-lg text-gray-600 mb-6">
-            Open the lesson and the briefing is already written: what you covered, what they
-            struggled with, what to work on today. Four sentences, ten seconds to read.
-            Written by Claude — and your data is never used to train it.
-          </p>
-          <a href="/features/lesson-briefings/" class="text-brand-red font-semibold hover:underline">
-            See how briefings work &rarr;
-          </a>
-          <ReviewQuote id="alex" class="mt-8" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- §6 Packages and pre-payment — the pupil's phone -->
-  <section id="paid-before-they-turn-up" class="section bg-brand-navy text-white scroll-mt-20">
-    <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="order-2 lg:order-1">
-          <ProductDemo
-            poster="/images/marketing/portal-dashboard-mobile.webp"
-            href="/features/getting-paid/"
-            linkLabel="See how getting paid works"
-            width={375}
-            height={1193}
-            alt="A pupil opens the package catalogue on their phone, buys a ten-lesson block by card, and books their first slots."
-            posterAlt="A pupil's student portal on a phone showing their next lesson, competencies covered, test readiness and remaining package hours."
-            phone
-          />
-        </div>
-        <div class="order-1 lg:order-2">
-          <span class="badge-primary mb-4">WHAT YOUR PUPILS SEE</span>
-          <p class="text-lg text-gray-300 italic mb-4">
-            Asking a 17-year-old for £35 at the kerb, in the rain, is nobody's favourite part
-            of this job.
-          </p>
-          <h2 class="text-3xl md:text-4xl font-bold mb-6">
-            They've already paid before they open the door.
-          </h2>
-          <p class="text-lg text-gray-300 mb-6">
-            Pupils browse your blocks in their own portal, pay by card through Stripe, and the
-            balance keeps itself up to date. Anything still outstanding gets a payment link
-            they can tap without logging in. Someone who's paid for ten lessons doesn't cancel
-            on a Sunday night.
-          </p>
-          <a href="/features/getting-paid/" class="text-white font-semibold underline hover:text-brand-red transition-colors">
-            See how getting paid works &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- §7 Review collection — end of month -->
-  <section id="get-found" class="section bg-white border-t border-gray-100 scroll-mt-20">
-    <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <p class="text-lg text-gray-500 italic mb-4">
-            Word of mouth got you every pupil you've ever had. It just doesn't scale.
-          </p>
-          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
-            The reviews you meant to ask for, actually asked for.
-          </h2>
-          <p class="text-lg text-gray-600 mb-6">
-            Mark a pupil's test as passed and they get a Google review request by email, on the
-            day they are happiest to write one. Pupils you have marked inactive can be asked
-            from your Today screen.
-          </p>
-          <a href="/features/reviews/" class="text-brand-red font-semibold hover:underline">
-            See how reviews work &rarr;
-          </a>
-        </div>
-        <div>
-          <ProductDemo
-            poster="/images/marketing/review-requests.webp"
-            href="/features/reviews/"
-            linkLabel="See how reviews work"
-            width={1216}
-            height={277}
-            alt="The Review Requests list on the Today screen: two pupils who have just passed their test, each with a Send Email button to ask for a Google review."
-            posterAlt="The Review Requests list on the Today screen: two pupils who have just passed their test, each with a Send Email button to ask for a Google review."
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- On your phone — and theirs (shared with the /start landers) -->
-  <OnYourPhone />
-
-  <!-- Everything You Need — 4 feature cards -->
-  <section class="section bg-white border-t border-gray-100">
-    <div class="container-custom">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="badge-primary mb-4">Features</span>
-        <h2 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">Software for Driving Schools: Everything You Need to Run Yours</h2>
-        <p class="text-xl text-gray-600">
-          Driving school software that fits a solo instructor or a multi-car school — one instructor
-          or fifteen, the same tools, priced the same. <a href="/driving-school-management-software/" class="text-brand-red font-semibold hover:underline">See how it scales &rarr;</a>
-        </p>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {features.map((feature) => (
-          <div class="card group">
-            <div class="w-12 h-12 rounded-xl bg-brand-red-light flex items-center justify-center mb-4 group-hover:bg-brand-red transition-colors">
-              <svg class="w-6 h-6 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {feature.icon === 'calendar' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />}
-                {feature.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
-                {feature.icon === 'chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
-                {feature.icon === 'bell' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />}
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy mb-2">{feature.title}</h3>
-            <p class="text-gray-600">{feature.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- From the founder: the "why I built it" video (n15) beside a short note. -->
-  <section id="from-the-founder" class="section bg-white border-t border-gray-100">
-    <div class="container-custom">
-      <div class="grid gap-10 md:grid-cols-[260px_1fr] md:gap-14 items-center max-w-4xl mx-auto">
-        <PlayableClip
-          src="/videos/people/founder-why-i-built.mp4"
-          poster="/images/people/founder-why-i-built-poster.webp"
-          alt="John Powell, founder of DriveSchoolPro, talking to camera from the driver's seat of a parked car."
-          label="Play: John Powell on why he built DriveSchoolPro (46 seconds, with sound)"
-          class="mx-auto w-full max-w-[260px]"
-        />
-        <div>
-          <span class="badge-primary mb-4">From the founder</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-5">Why I built DriveSchoolPro</h2>
-          <p class="text-lg text-gray-600 mb-4">
-            I'm John Powell. I build software for service businesses, and I built, grew and sold one of my own before this.
-            The instructors I speak to have the same problems those businesses had: bookings, reminders, getting paid and keeping track of progress, spread across a diary, a phone and a spreadsheet.
-          </p>
-          <p class="text-lg text-gray-600 mb-6">
-            So I built one app that does all four. Try it, and if something you need is missing, get in touch and we'll review it.
-          </p>
-          <a href="/about/" class="text-brand-red font-semibold hover:underline">More about John &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real Trustpilot quotes. Spencer, Richard and Alex are shown inline above (hero, progress, briefings),
-       so this block carries the others. -->
-  <Testimonials only={['finlay', 'eva']} />
-
-  <!-- Switching reassurance -->
-  <section class="section bg-white border-t border-gray-100">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center mb-12">
-        <span class="badge-primary mb-4">Switching is easy</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Coming from a paper diary, WhatsApp, or a spreadsheet?</h2>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Moving to DriveSchoolPro is designed to be painless. Set up in about two minutes, then switch at your own pace — on the app or in any browser.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
-        <div class="card">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-2">Set up in about two minutes</h3>
-          <p class="text-gray-600 text-sm">Create your school, then add your pupils and lessons as you go — most instructors are up and running the same day.</p>
-        </div>
-        <div class="card">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-2">Move at your own pace</h3>
-          <p class="text-gray-600 text-sm">Keep your current diary running alongside until you're confident everything's in. No big switch-over day.</p>
-        </div>
-        <div class="card">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-4">
-            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-2">Try it risk-free</h3>
-          <p class="text-gray-600 text-sm">Free until 31 March 2027, no card required, cancel anytime. If it's not for you, you've lost nothing.</p>
-        </div>
-      </div>
-      <div class="text-center mt-8">
-        <a href="/blog/switch-paper-diary-to-driving-school-software/" class="text-brand-red font-semibold hover:underline">Read the switching guide &rarr;</a>
-        <p class="mt-3 text-gray-600">
-          Switching from another app? See how they compare:
-          <a href="/compare/total-drive/" class="text-brand-red font-semibold hover:underline">Total Drive</a> &middot;
-          <a href="/compare/my-drive-time/" class="text-brand-red font-semibold hover:underline">My Drive Time</a> &middot;
-          <a href="/compare/passly/" class="text-brand-red font-semibold hover:underline">Passly</a> &middot;
-          <a href="/compare/lessonbuddy/" class="text-brand-red font-semibold hover:underline">LessonBuddy</a> &middot;
-          <a href="/compare/goroadie/" class="text-brand-red font-semibold hover:underline">GoRoadie Pro and its alternatives</a> &middot;
-          <a href="/compare/" class="text-brand-red font-semibold hover:underline">all comparisons</a> &rarr;
-        </p>
-        <p class="mt-3 text-gray-600">
-          Weighing up the options? Read our guides to
-          <a href="/blog/best-driving-school-software/" class="text-brand-red font-semibold hover:underline">the best driving school software in the UK</a> and
-          <a href="/free-driving-school-software/" class="text-brand-red font-semibold hover:underline">free driving school software</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Know Your Numbers — Calculator -->
-  <section class="section bg-gradient-to-br from-brand-navy to-gray-900 text-white">
-    <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center justify-center px-4 py-2 bg-brand-red-light/10 text-brand-red-light rounded-full text-sm font-medium mb-6">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          Free Tool
-        </div>
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">
-          Know Your Numbers
-        </h2>
-        <p class="text-xl text-gray-300 mb-8">
-          Use our free Revenue Calculator to model your driving school income, instructor earnings,
-          and profit—whether you're a solo ADI or running a multi-instructor school.
-        </p>
-        <a href="/driving-school-calculator/" class="btn-primary inline-flex items-center text-lg">
-          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          Try the Calculator
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing teaser -->
-  <section class="section bg-white border-t border-gray-100">
-    <div class="container-custom">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="badge-primary mb-4">Free during early access</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Free until 31 March 2027</h2>
-        <p class="text-lg text-gray-600">Early access · no card required · 3% on card payments you collect</p>
-      </div>
-      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto items-stretch">
-        <!-- Solo instructors -->
-        <div class="card flex flex-col">
-          <h3 class="text-lg font-bold text-brand-navy mb-1">Solo instructors</h3>
-          <p class="text-gray-500 text-sm mb-4">For independent ADIs</p>
-          <div class="text-3xl font-bold text-brand-navy mb-4">£0<span class="text-base font-normal text-gray-500"> until 31 March 2027</span></div>
-          <p class="text-gray-600 text-sm mb-6 flex-grow">Everything one instructor needs — scheduling, DVSA tracking, reminders, and invoicing. Free while we build with founding schools. <a href="/driving-instructor-software/" class="text-brand-red hover:underline">More for driving instructors &rarr;</a></p>
-          <a href="/pricing/" class="btn-secondary w-full text-center">See what's included</a>
-        </div>
-        <!-- Driving schools -->
-        <div class="card flex flex-col border-2 border-brand-red ring-2 ring-brand-red/15 relative">
-          <span class="badge-primary mb-2 self-start">Early access</span>
-          <h3 class="text-lg font-bold text-brand-navy mb-1">Driving schools</h3>
-          <p class="text-gray-500 text-sm mb-4">For multi-instructor schools</p>
-          <div class="text-3xl font-bold text-brand-navy mb-4">£0<span class="text-base font-normal text-gray-500"> until 31 March 2027</span></div>
-          <p class="text-gray-600 text-sm mb-6 flex-grow">Multi-instructor tools, vehicle compliance, analytics, and role-based access — the full product, free during early access. <a href="/driving-school-management-software/" class="text-brand-red hover:underline">More for driving schools &rarr;</a></p>
-          <a href="/pricing/" class="btn-primary w-full text-center">See what's included</a>
-        </div>
-      </div>
-      <p class="text-center text-gray-500 text-sm mt-8">Free because it's early. From 1 April 2027: a permanent Free plan up to 60 lessons a month, Solo £22 a month, School £22 + £10 per extra instructor. No VAT charged. <a href="/pricing/" class="text-brand-red font-semibold hover:underline">See what's included &rarr;</a></p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section bg-gray-50 border-t border-gray-100">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto">
-        <FAQEnhanced site="driveschool" pageUrl="https://driveschoolpro.com/" faqs={homeFaqs} />
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="section bg-gradient-to-r from-brand-red to-brand-red-dark text-white">
-    <div class="container-custom text-center">
-      <h2 class="text-3xl md:text-5xl font-bold mb-6">Ready to spend less time on admin?</h2>
-      <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-        DriveSchoolPro is free until 31 March 2027 — no card required, cancel anytime. Setting up takes about two minutes.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href={OFFER.ctaPrimary.href} class="btn bg-white text-brand-red hover:bg-gray-100 text-lg px-8 py-4">{OFFER.ctaPrimary.label}</a>
-        <a href={OFFER.ctaSecondary.href} class="btn bg-transparent border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-4">{OFFER.ctaSecondary.label}</a>
-      </div>
-    </div>
-  </section>
-
+  <HomeReviews />
+  <FounderNote />
+  <PricingCards />
+  <HomeFaq />
+  <ClosingCta />
 </BaseLayout>
