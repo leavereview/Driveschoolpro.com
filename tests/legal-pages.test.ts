@@ -86,3 +86,11 @@ test('the privacy notice and the Twilio entry describe pupil texts as the app se
   // LEGAL_UPDATED is the account cut-off in the Data Processing Terms: a privacy-only change must not move it.
   assert.match(read('src/config/legal.ts'), /LEGAL_UPDATED = '24 November 2026'/);
 });
+
+test('the privacy notice says the sign-up page count holds no identifier', () => {
+  const privacy = read('src/pages/privacy-policy.astro');
+  // The app (driveschoolpro #2630, src/lib/analytics/signup-form-server.ts) sends signup_form_viewed with a
+  // fixed distinct_id, no properties and GeoIP off. If the event gains a property, change this sentence first.
+  assert.match(privacy, /count each time the sign-up page at app\.driveschoolpro\.com is opened/);
+  assert.match(privacy, /no identifier of any kind: no cookie, no IP address, no account/);
+});
