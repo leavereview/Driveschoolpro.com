@@ -88,6 +88,14 @@ const faqItems = [
     ]
   },
   {
+    question: "Is there a free app for driving instructors in the UK?",
+    answer: `Yes. DriveSchoolPro is a free driving instructor app for UK instructors, on iPhone, Android and the web. It's free to download and free to use until 31 March 2027, with every feature and no card needed. From ${P.startDate} it stays free on the Free plan: ${P.free.instructors} instructor and up to ${P.free.lessonsPerMonth} lessons a month. You run your diary from the app, and your pupils use the same app, or any browser, to see their lessons and progress, book and pay.`,
+    links: [
+      { text: 'The driving instructor app', url: '/driving-instructor-app/' },
+      { text: 'DriveSchoolPro for driving instructors', url: '/driving-instructor-software/' }
+    ]
+  },
+  {
     question: "Can I download a free version of driving school software?",
     answer: "With DriveSchoolPro there's nothing to install on a Windows PC or Mac: it runs in a web browser, and the free version is the full product. The phone app is a free download from the App Store and Google Play, and uses the same account. Your diary isn't tied to one computer.",
     links: [
@@ -166,14 +174,6 @@ const faqItems = [
     ]
   },
   {
-    question: "Is there a free driving instructor app?",
-    answer: "Yes. DriveSchoolPro is free on the App Store and Google Play, and works in a web browser too. You run your diary from the app, and your pupils use the same app, or any browser, to see their lessons and progress, book and pay.",
-    links: [
-      { text: 'The driving instructor app', url: '/driving-instructor-app/' },
-      { text: 'DriveSchoolPro for driving instructors', url: '/driving-instructor-software/' }
-    ]
-  },
-  {
     question: "Is my data safe on free software?",
     answer: "DriveSchoolPro is run by JOHN POWELL LTD, a UK company: the data controller for your account, and your processor for the pupil records you add. Your data is encrypted at rest, and payments are handled by Stripe (PCI DSS Level 1). Lesson briefings are written by Claude (Anthropic), and your data is not used to train any AI model.",
     links: [
@@ -185,8 +185,8 @@ const faqItems = [
 const schemaMarkup = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Free Driving School Software: What the Free Version Includes, the Limits and How to Switch",
-  "description": "What the free version of DriveSchoolPro includes today, the Free plan limits from 1 April 2027, how it compares with free plans and trials, and how to switch.",
+  "headline": "Free Driving School Software and Free Driving Instructor App: What's Included, the Limits and How to Switch",
+  "description": "Whether there is a free app for driving instructors in the UK, what the free version of DriveSchoolPro includes today, the Free plan limits from 1 April 2027, how it compares with free plans and trials, and how to switch.",
   "author": {
     "@type": "Organization",
     "name": "DriveSchoolPro"
@@ -196,16 +196,16 @@ const schemaMarkup = {
     "name": "DriveSchoolPro"
   },
   "datePublished": "2026-01-18",
-  "dateModified": "2026-11-19"
+  "dateModified": "2026-12-26"
 };
 ---
 
 <BaseLayout
-  title="Free Driving School Software: The Free Version and Its Limits"
-  description="DriveSchoolPro's free version: every feature free until 31 March 2027, then a Free plan for 1 instructor and 60 lessons a month. Limits and switching."
+  title="Free Driving School Software & Free Driving Instructor App"
+  description="Is there a free app for driving instructors in the UK? Yes: DriveSchoolPro is free until 31 March 2027, then free for 1 instructor and 60 lessons a month."
   image="/images/marketing/dashboard-overview.webp"
   publishedDate="2026-01-18"
-  modifiedDate="2026-11-28"
+  modifiedDate="2026-12-26"
   showUpdated
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
@@ -226,7 +226,7 @@ const schemaMarkup = {
         <span class="inline-block px-4 py-1 bg-brand-red/20 text-brand-red-light rounded-full text-sm font-medium mb-4">Free Software Guide</span>
         <h1 class="text-4xl md:text-5xl font-bold mb-4">Free Driving School Software: What the Free Version Includes</h1>
         <p class="text-xl text-gray-300 mb-8">
-          The free version of DriveSchoolPro is the whole product, not a cut-down one. It's free while we're in early access, until 31 March 2027: every feature, no card required. After that there's a permanent Free plan for {P.free.instructors} instructor and up to {P.free.lessonsPerMonth} lessons a month. This page sets out what's free, the limits, how it compares and how to switch.
+          The free version of DriveSchoolPro is the whole product, not a cut-down one. It's free while we're in early access, until 31 March 2027: every feature, no card required. After that there's a permanent Free plan for {P.free.instructors} instructor and up to {P.free.lessonsPerMonth} lessons a month. It's a free driving instructor app too, on iPhone, Android and the web. This page sets out what's free, the limits, how it compares and how to switch.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label}</a>
@@ -256,6 +256,7 @@ const schemaMarkup = {
         <h2 class="text-2xl font-bold text-brand-navy mb-4">In This Guide</h2>
         <nav class="bg-white rounded-xl p-6 shadow-sm">
           <ul class="grid md:grid-cols-2 gap-3">
+            <li><a href="#free-app" class="text-brand-red hover:underline">Is there a free app for instructors?</a></li>
             <li><a href="#whats-free" class="text-brand-red hover:underline">What's free today</a></li>
             <li><a href="#download" class="text-brand-red hover:underline">Is the free version a download?</a></li>
             <li><a href="#limits" class="text-brand-red hover:underline">The limits</a></li>
@@ -273,6 +274,56 @@ const schemaMarkup = {
   <section class="section bg-white">
     <div class="container-custom">
       <div class="max-w-4xl mx-auto">
+
+        <!-- Free instructor app (issue #198) -->
+        <div id="free-app" class="mb-16">
+          <h2 class="text-3xl font-bold text-brand-navy mb-6">Is there a free app for driving instructors in the UK?</h2>
+          <p class="text-gray-600 mb-4">
+            Yes. DriveSchoolPro is a free driving instructor app for UK instructors (ADIs and trainees). It's free to download on iPhone and Android, it also works in any web browser, and it's free to use until 31 March 2027 with every feature and no card needed. From {P.startDate} it stays free on the Free plan, for {P.free.instructors} instructor and up to {P.free.lessonsPerMonth} lessons a month.
+          </p>
+          <p class="text-gray-600 mb-6">
+            That makes it different from a free trial. Most UK driving instructor apps are free for a set number of days, usually 14 to 60, and then charge a monthly fee. Here's what "free" means for each kind of app.
+          </p>
+          <div class="overflow-x-auto mb-6">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="bg-brand-navy text-white">
+                  <th scope="col" class="p-3 text-left">Kind of app</th>
+                  <th scope="col" class="p-3 text-left">How long it's free</th>
+                  <th scope="col" class="p-3 text-left">The catch</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                <tr>
+                  <th scope="row" class="p-3 text-left font-bold text-brand-navy">DriveSchoolPro</th>
+                  <td class="p-3">Until 31 March 2027 with no limits, then for ever on the Free plan</td>
+                  <td class="p-3">From {P.startDate} the Free plan covers {P.free.instructors} instructor and up to {P.free.lessonsPerMonth} lessons a month</td>
+                </tr>
+                <tr class="bg-gray-50">
+                  <th scope="row" class="p-3 text-left font-bold text-brand-navy">Other driving instructor apps</th>
+                  <td class="p-3">A free trial, usually 14 to 60 days</td>
+                  <td class="p-3">A monthly fee once the trial ends</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="p-3 text-left font-bold text-brand-navy">General booking apps</th>
+                  <td class="p-3">For ever, on a free plan</td>
+                  <td class="p-3">Bookings are capped each month, and there's no DVSA progress tracking</td>
+                </tr>
+                <tr class="bg-gray-50">
+                  <th scope="row" class="p-3 text-left font-bold text-brand-navy">Apps for trainee instructors</th>
+                  <td class="p-3">While you're training, with several apps including DriveSchoolPro</td>
+                  <td class="p-3">Terms differ: an offer may need a copy of your trainee licence, or have a 12-month limit</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-gray-600 mb-4">
+            In the free DriveSchoolPro app you get your diary with clash checks, pupil records, DVSA progress tracking across all 27 skills, AI lesson briefings, invoices and card payments, and online booking. Your pupils use the same app, free, to see their lessons and progress, book and pay.
+          </p>
+          <p class="text-gray-600">
+            More on <a href="/driving-instructor-app/" class="text-brand-red hover:underline">what the driving instructor app does</a>, and on the <a href="/free-for-trainee-instructors/" class="text-brand-red hover:underline">free app for trainee instructors</a>, which compares each trainee offer.
+          </p>
+        </div>
 
         <!-- What's free today -->
         <div id="whats-free" class="mb-16">
