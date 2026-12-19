@@ -61,6 +61,10 @@ also runs Mondays 09:00 UTC and on manual dispatch). It runs on Node 24 (`.nvmrc
 `DEPLOY_KEY` (private key for `ubuntu@`) and `SERVER_IP`. A concurrency group stops two deploys overlapping.
 If the build or postbuild checks fail, nothing is deployed — check `gh run list --workflow deploy.yml`.
 
+The deploy build reads `PUBLIC_GOOGLE_MAPS_API_KEY` and `PUBLIC_GOOGLE_ADS_ID` from the repository's Actions
+**variables** (not `.env`, which is local only) and stops if either is empty (#233). The Maps key is
+referrer-restricted to driveschoolpro.com and app.driveschoolpro.com, so suggestions do not work on localhost.
+
 Manual deploy (same flags as CI):
 
 ```bash
