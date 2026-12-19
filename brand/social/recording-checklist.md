@@ -96,3 +96,9 @@ AirDrop everything to the Mac and put it in `~/Projects-code/reference/drivescho
 - [ ] Daughter skit, 15 to 20 s, at home in the evening: she sends a run of 'what time tomorrow?' and 'how many lessons have I got left?' texts from the sofa while John's phone buzzes on the dinner table. Acted, captions burned in like s17, with a pupil-app home screen payoff to add later.
 - [ ] Parked car on a December evening, 20 to 30 s, engine off: John cleans the lights and the screen, switches between dipped and main beam, and does a piece to camera on the first lesson after dark. For winter Useful posts; there is no night footage in the library yet.
 - [ ] Over-the-shoulder phone shot at the kerb, 10 to 15 s, parked: John opens the Today view on the demo account, reads a lesson briefing, then knocks on the door. A real-footage Show clip for briefings, to replace the screen-recording-only demos.
+
+## Filming suggestions 2026-12-17
+
+- [ ] Pupil-app skit (about 15 s): John's daughter as the pupil, typing four quick questions on her phone in the car, while John waits with a flask. Fits the nine-at-night joke and the skits that did best.
+- [ ] Screen recording of a lesson block counting down in the app with demo data (about 15 s): buy a block, book a lesson, balance drops by one. We have no lesson-packages clip.
+- [ ] Frosty-morning routine in John's car (about 20 s): clearing the windows, demisting, wiping the lights, then the pupil saying it out loud. A real winter tip clip for Useful and Show slots.

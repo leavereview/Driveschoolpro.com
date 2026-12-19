@@ -222,7 +222,7 @@
     "type": "video",
     "path": "assets/footage/skits/s16-things-adis-hear-part-2-with-ending.mp4",
     "url": null,
-    "duration": 21.0,
+    "duration": 21,
     "topics": [],
     "joke": "things-adis-hear",
     "voice": "John",
@@ -644,6 +644,36 @@
     "voice": null,
     "created": "2026-12-10",
     "firstPublished": "2026-12-20",
+    "aiVoiced": false
+  },
+  {
+    "id": "car-008",
+    "type": "carousel",
+    "path": "renders/2026-12-21/make/2026-12-21-1",
+    "url": "https://driveschoolpro.com/social/video/auto/car-008-01.png",
+    "duration": null,
+    "topics": [
+      "seasonal quiet-week jobs"
+    ],
+    "joke": null,
+    "voice": null,
+    "created": "2026-12-17",
+    "firstPublished": "2026-12-21",
+    "aiVoiced": false
+  },
+  {
+    "id": "car-009",
+    "type": "carousel",
+    "path": "renders/2026-12-21/make/2026-12-21-7",
+    "url": "https://driveschoolpro.com/social/video/auto/car-009-01.png",
+    "duration": null,
+    "topics": [
+      "MTD"
+    ],
+    "joke": null,
+    "voice": null,
+    "created": "2026-12-17",
+    "firstPublished": "2026-12-27",
     "aiVoiced": false
   }
 ]
