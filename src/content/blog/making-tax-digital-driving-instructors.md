@@ -2,7 +2,7 @@
 title: "Making Tax Digital for Driving Instructors: Do You Need It in 2027?"
 description: "Most full-time ADIs pass the £30,000 Making Tax Digital threshold and start on 6 April 2027. Check if you're in, the quarterly deadlines and a checklist."
 date: "2026-10-16"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-21"
 tags: ["business", "guide", "tax"]
 author: "John Powell"
 image: /images/blog/app-payments.jpg
@@ -24,6 +24,8 @@ howTo:
 faqs:
   - question: "How can driving instructors comply with Making Tax Digital?"
     answer: "Five steps. Check whether your lesson income before expenses is over the threshold (£30,000 from 6 April 2027, £20,000 from 6 April 2028). Choose software on HMRC's list of Making Tax Digital software, or bridging software if you keep a spreadsheet. Keep digital records of every lesson payment and business expense. Send a quarterly update by 7 August, 7 November, 7 February and 7 May. Then file your tax return through the software by 31 January after the tax year. Driving school software such as DriveSchoolPro keeps the income side accurate, lesson by lesson, but doesn't file anything with HMRC."
+  - question: "What tax does a self-employed driving instructor pay?"
+    answer: "Income Tax and Class 4 National Insurance on profit, which is lesson income minus allowable expenses such as franchise fees, fuel and car insurance. For 2026 to 2027 in England, Wales and Northern Ireland the first £12,570 is tax-free, the next £37,700 is taxed at 20% and Class 4 NI is 6% on profit between £12,570 and £50,270. On £30,000 of profit that is about £3,486 Income Tax and £1,046 Class 4 NI. You pay through Self Assessment by 31 January, plus payments on account once your bill is over £1,000."
   - question: "Do driving instructors have to use Making Tax Digital?"
     answer: "Self-employed driving instructors registered for Self Assessment must use Making Tax Digital for Income Tax once their qualifying income passes the threshold: over £50,000 from 6 April 2026, over £30,000 from 6 April 2027 and over £20,000 from 6 April 2028. Qualifying income is your lesson income before expenses, so most full-time ADIs pass £30,000 and start in April 2027."
   - question: "Is the Making Tax Digital threshold based on turnover or profit?"
@@ -47,6 +49,29 @@ If you teach more than about 19 paid hours a week, you will probably have to use
 This guide explains who is in, what counts as income, what you have to do each quarter and how to get ready, using figures from GOV.UK as checked on 16 October 2026. It isn't tax advice. Your own position depends on your figures, so check GOV.UK or ask an accountant if you're close to a threshold.
 
 If you're still choosing tools, our page on [accounting software for driving instructors](/driving-instructor-accounting-software/) explains which jobs need bookkeeping software and which are handled by [driving school software](/).
+
+## Driving instructor tax: what you pay and when
+
+Making Tax Digital changes how you report, so it helps to be clear first on what tax a self-employed driving instructor actually pays. You pay two things on your **profit**, which is your lesson income minus allowable business expenses:
+
+- **Income Tax.** For 2026 to 2027 in England, Wales and Northern Ireland, the first £12,570 is tax-free, the next £37,700 is taxed at 20% and profit above £50,270 at 40%.
+- **Class 4 National Insurance.** 6% on profit between £12,570 and £50,270, and 2% above that. Class 2 is no longer a compulsory payment: with profit over £7,105 you are treated as having paid it.
+
+On £30,000 of profit that comes to about £3,486 Income Tax and £1,046 Class 4 NI, or roughly 15% of your profit. Our [ADI income and tax estimator](/tools/adi-income-tax-calculator/) works it out from your own lesson rate, hours and costs.
+
+You pay it through Self Assessment. The balance for a tax year is due by **31 January** after it ends. Once your bill is over £1,000, HMRC also asks for **payments on account** towards the next year: half of last year's bill on 31 January and half on 31 July.
+
+Source: [GOV.UK, Income Tax rates and allowances](https://www.gov.uk/income-tax-rates) and [payments on account](https://www.gov.uk/understand-self-assessment-bill/payments-on-account).
+
+### Driving instructor tax tips
+
+1. **Put tax aside from every lesson payment.** About 15 to 20% of your profit covers most full-time ADIs. A separate savings account stops it being spent.
+2. **Claim every allowable expense.** Franchise fees, fuel, car insurance, dual-control fitting, ADI registration, CPD and the business share of your phone all reduce your profit. If the car is also used privately, only the business share counts.
+3. **Choose mileage or actual car costs carefully.** You can't switch freely once you've chosen for a car. Our [MTD record keeping guide](/blog/mtd-record-keeping-driving-instructors/) compares the two.
+4. **Plan for your first payments on account.** The first January bill after a good year can be about one and a half times the year's tax: the balance plus the first payment on account for the next year.
+5. **Keep digital records now.** If you will join MTD in April 2027, recording income and expenses in software from today means the first quarterly update holds no surprises.
+
+This is general information, not tax advice. An accountant can check what applies to you.
 
 ## The thresholds and start dates
 
