@@ -4,6 +4,10 @@
  * On a phone the order is: headline, one short paragraph, the school-name field and button, the offer line,
  * then the product clip, so the button and the offer are on the first screen and the clip starts on it.
  * From `lg` the clip sits to the right of the text.
+ * Below 768 px two more things follow the offer line, before the clip (phone walk against Fresha,
+ * 21 Dec 2026: the first review and the demo link were both on the second screen): one short
+ * review, then "Watch the 1-minute demo" as a second button. From 768 px nothing moves: the demo is a
+ * link under the form, and the review under the hero is the trust row's.
  * Sizes are set so the headline is three lines and the paragraph two at every width from 1024 px, with
  * room to spare: text that sits on the edge of wrapping moves the page when the web fonts arrive.
  */
@@ -13,11 +17,17 @@ import DemoVideo from './DemoVideo.astro';
 import StoreBadges from './StoreBadges.astro';
 import { OFFER, PRICING } from '../../config/offer';
 import { HERO_CLIP } from './content';
+import Stars from '../Stars.astro';
+import { TRUSTPILOT_QUOTES, TRUSTPILOT_PROFILE } from '../../data/trustpilot';
+
+// The shortest of the five reviews, so it costs the first screen three lines. HomeReviews leaves it
+// out below 768 px, so no review shows twice on a phone.
+const proof = TRUSTPILOT_QUOTES.eva;
 
 const offerLine = `${OFFER.short}, then free for ever up to ${PRICING.free.lessonsPerMonth} lessons a month. No card.`;
 ---
 <section id="hero-section" class="bg-brand-navy text-white">
-  <div class="container-custom pb-5 pt-4 md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:gap-x-12 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] xl:py-20">
+  <div class="container-custom pb-5 pt-4 max-md:flex max-md:flex-col md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:gap-x-12 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] xl:py-20">
     <div class="max-w-2xl xl:max-w-none">
       <h1 class="mb-2 text-balance text-[1.625rem] font-bold leading-[1.15] sm:text-5xl md:mb-6 xl:text-6xl">
         Driving school software: teach, and the rest runs itself.
@@ -36,14 +46,28 @@ const offerLine = `${OFFER.short}, then free for ever up to ${PRICING.free.lesso
         hint="We'll set your school up from Google."
         hintMore="Not on Google? Just type your name."
       />
+      <figure id="hero-proof" class="mt-3 md:hidden">
+        <blockquote class="text-[0.9375rem] leading-snug text-gray-100">&ldquo;{proof.quote}&rdquo;</blockquote>
+        <figcaption class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
+          <Stars size="w-3.5 h-3.5" />
+          <span>
+            <span class="font-semibold text-white">{proof.name}</span> &middot;
+            <a href={TRUSTPILOT_PROFILE} target="_blank" rel="noopener noreferrer" class="relative underline after:absolute after:inset-x-0 after:-inset-y-3.5">Trustpilot review</a>, <span class="whitespace-nowrap">{proof.date}</span>
+          </span>
+        </figcaption>
+      </figure>
     </div>
-    <PhoneClip {...HERO_CLIP} class="mx-auto mt-4 w-full max-w-[240px] md:mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-[300px]" />
-    <div class="mt-4 max-w-2xl lg:col-start-1 lg:mt-8">
-      <DemoVideo class="text-white hover:text-gray-200" />
-      <p>
-        <a href="/free-for-trainee-instructors/" class="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4 hover:text-gray-200">Trainee instructor? It's free while you train</a>
-      </p>
-      <StoreBadges class="mt-3" />
+    <PhoneClip {...HERO_CLIP} class="mx-auto mt-4 w-full max-w-[240px] max-md:order-3 md:mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-[300px]" />
+    <!-- Below 768 px this wrapper drops out of the layout (display: contents) so the demo button can sit
+         above the clip and the rest below it. From 768 px it is the block under the form, as before. -->
+    <div class="max-w-2xl max-md:contents md:mt-4 lg:col-start-1 lg:mt-8">
+      <DemoVideo class="text-white hover:text-gray-200 max-md:order-2 max-md:mt-3 max-md:flex max-md:min-h-[48px] max-md:w-full max-md:justify-center max-md:rounded-lg max-md:border max-md:border-white/40 max-md:no-underline" />
+      <div class="max-md:order-4 max-md:mt-4">
+        <p>
+          <a href="/free-for-trainee-instructors/" class="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4 hover:text-gray-200">Trainee instructor? It's free while you train</a>
+        </p>
+        <StoreBadges class="mt-3" />
+      </div>
     </div>
   </div>
 </section>
