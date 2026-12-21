@@ -5,11 +5,16 @@
 // code of practice (published 23 Sep 2026, effective date to be confirmed), regulation 15 of the Motor Cars (Driving
 // Instruction) Regulations 2005, and DVSA's Despatch blog of 2 Jul 2026.
 // Replaces the deep trainee-licence section that used to sit on /adi-part-3/, which now summarises and links here.
+// 21 Dec 2026 (#214, #224): "What is a PDI?" is now its own H2 with the PDI licence, badge, charging and time-limit
+// answers; PDI added to the title, description, H1 and lead; link to /for-trainers/ in the sponsoring ADI section.
+// Re-checked that day against all four parts of GOV.UK's trainee licence guide, the apply page, the ADI fees page,
+// "Become a driving instructor" and "Taking driving lessons". The forms, regulation 15, the code of practice and
+// the statistics were last read on 2 December 2026.
 import InstructorGuideLayout from '../../components/guide/InstructorGuideLayout.astro';
 import { FEES, GOVUK } from '../../data/instructor-guide';
 
-const CHECKED = '2026-12-02';
-const CHECKED_LABEL = '2 December 2026';
+const CHECKED = '2026-12-21';
+const CHECKED_LABEL = '21 December 2026';
 
 // The "record of training" topics printed on form ADI 21T (Rev. 5/16), in order, lightly shortened.
 const ADI21T_TOPICS = [
@@ -43,6 +48,14 @@ const faqs = [
   {
     question: 'What does PDI mean?',
     answer: 'PDI stands for potential driving instructor, the trade name for someone training to become an approved driving instructor (ADI). It is not an official status. GOV.UK says that in adverts a trainee licence holder must describe themselves as a "trainee driving instructor" and not use "PDI", because the public does not widely understand it.',
+  },
+  {
+    question: 'Is there a PDI licence or a PDI badge?',
+    answer: `Not under that name. When instructors say PDI licence or PDI badge they mean the trainee driving instructor licence, which is pink. It costs £${FEES.traineeLicence}, lasts 6 months and you can apply for it once you have passed ADI parts 1 and 2 and had 40 hours of training.`,
+  },
+  {
+    question: 'Can a PDI charge for driving lessons?',
+    answer: 'Only with a trainee licence. GOV.UK tells learners that anyone they pay to teach them to drive must be either a qualified and approved driving instructor (ADI) or a trainee driving instructor. A PDI who does not hold a trainee licence cannot be paid for lessons.',
   },
   {
     question: 'What is the difference between an ADI and a PDI?',
@@ -93,10 +106,10 @@ const sources = [
 ];
 ---
 <InstructorGuideLayout
-  title="Trainee Driving Instructor Licence (Pink Badge): Rules"
-  description={`The £${FEES.traineeLicence} trainee driving instructor licence: who can apply, the 40 hours on form ADI 21T, option 1 or 2, the advertising rules and what happens after 6 months.`}
-  h1="The trainee driving instructor licence (pink badge)"
-  lead="The trainee licence lets you teach and charge for lessons after ADI part 2, while you prepare for part 3. This guide covers who can apply, the 40 hours of training, the two supervision options, the rules you must follow and what happens when the 6 months run out."
+  title="Trainee Driving Instructor (PDI) Licence: Pink Badge Rules"
+  description={`The £${FEES.traineeLicence} trainee driving instructor (PDI) licence, or pink badge: who can apply, the 40 hours on form ADI 21T, option 1 or 2 and the rules for 6 months.`}
+  h1="The trainee driving instructor licence: the PDI pink badge"
+  lead="A PDI (potential driving instructor) who has passed ADI part 2 can apply for a trainee licence, the pink badge. It lets you teach and charge for lessons while you prepare for part 3. This guide covers what a PDI is, who can apply, the 40 hours of training, the two supervision options, the rules you must follow and what happens when the 6 months run out."
   crumb="Trainee licence (pink badge)"
   path="/become-a-driving-instructor/trainee-licence/"
   faqs={faqs}
@@ -117,10 +130,24 @@ const sources = [
     DVSA is clear about what it is for. Its new code of practice says the scheme "is not an alternative to full registration" and that you should aim to complete the qualification. In July 2026 DVSA wrote that trainee licences are "for genuine learning, not a shortcut to get instructors working before they're fully qualified".
   </p>
 
-  <h3 id="pdi">PDI, trainee and ADI: what the words mean</h3>
+  <h2 id="pdi">What is a PDI?</h2>
   <p>
-    PDI (potential driving instructor) is a trade term for anyone training to become an ADI. It is not a status DVSA grants, and GOV.UK says not to use it in adverts because it is not widely understood by the public. The official stages look like this:
+    PDI stands for potential driving instructor. It is the trade term for anyone training to become an ADI: in practice, from when you start the qualifying process until you pass part 3 and join the register. It is not a status DVSA grants, and GOV.UK says not to use it in adverts because it is not widely understood by the public.
   </p>
+  <h3>PDI licence and PDI badge</h3>
+  <p>
+    There is no separate PDI licence or PDI badge. When instructors use either name they mean the trainee driving instructor licence on this page, which is pink. Not every PDI has one: it is optional, and you can only apply after part 2.
+  </p>
+  <h3>Can a PDI charge for lessons?</h3>
+  <p>
+    Only with a trainee licence. GOV.UK tells learners that anyone they pay to teach them to drive must be either a qualified and approved driving instructor (ADI) or a trainee driving instructor, and that they can report someone who charges for lessons without being either. So a PDI who has not yet got a trainee licence, or whose licence has run out, cannot be paid for lessons.
+  </p>
+  <h3>How long can you be a PDI?</h3>
+  <p>
+    GOV.UK says that once you pass part 1 you must pass the other parts within 2 years, or start the whole process again. A trainee licence sits inside those 2 years and lasts 6 months. Our guide to the <a href="/become-a-driving-instructor/2-year-rule/">2-year rule</a> covers the dates in detail.
+  </p>
+  <h3>PDI, trainee and ADI: the difference</h3>
+  <p>The official stages look like this:</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th></th><th>Training, no licence</th><th>Trainee licence holder</th><th>ADI</th></tr></thead>
@@ -235,6 +262,9 @@ const sources = [
   <h3>Your sponsoring ADI's side</h3>
   <p>
     Under the new code, an ADI who sponsors a trainee must make sure the trainee completes the required training and supervision, only support an application once the trainee has reached a safe and suitable standard, and provide adequate support, training and pupils. A sponsor who withdraws must email padi@dvsa.gov.uk.
+  </p>
+  <p>
+    If you train or sponsor trainees, they can use DriveSchoolPro free while they train. <a href="/for-trainers/">Build a signup link for your trainees</a> to put in your joining email.
   </p>
 
   <h2>Do you get a car as a trainee?</h2>
