@@ -89,6 +89,8 @@ const { src, poster, label, alt, width = 540, height = 960, class: className = '
         const panel = (tpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
         panel.hidden = true;
         box.appendChild(panel);
+        // The panel's sign-up link is new to the page: ask SignupAttribution to add where the visitor came from.
+        document.dispatchEvent(new Event('dsp:signup-links'));
         video.addEventListener('ended', () => {
           if (document.fullscreenElement === video) document.exitFullscreen().catch(() => {});
           video.controls = false;

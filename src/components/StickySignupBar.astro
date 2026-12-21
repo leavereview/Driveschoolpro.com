@@ -10,8 +10,7 @@
 // Pages on LandingLayout (the ad landers, /get-started/) carry their own bar and do not get this one.
 import { OFFER } from '../config/offer';
 
-// No sign-up bar on legal pages. (/preview/home/ does get it: that page is where the new homepage is
-// tested on a phone, and the homepage has the bar.)
+// No sign-up bar on legal pages.
 const HIDDEN_ON = ['/privacy-policy/', '/terms/', '/pupil-terms/', '/data-processing-terms/', '/subprocessors/'];
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const show = !HIDDEN_ON.some((prefix) => path.startsWith(prefix));

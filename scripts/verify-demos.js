@@ -1,7 +1,7 @@
 /**
  * Demo verification — asserts every <video> the site emits is a well-formed,
  * accessible, performance-safe product demo, and that the homepage carries the
- * section anchors the hero CTA depends on.
+ * section anchors its links depend on and the 1-minute demo that plays in place.
  *
  * Sits alongside verify-seo.js (structure) and verify-claims.js (truth).
  * This one covers the benefit-architecture invariants from
@@ -54,13 +54,17 @@ const HOWTO_RULES = [
   [/aria-label="[^"]+"/, 'aria-label — <video> has no alt attribute'],
 ];
 
-/** Anchors the homepage hero CTA and section navigation depend on. */
+/**
+ * Anchors other things link to: the skits point at three of the product sections, and the nav's
+ * "Reviews" and "Pricing" links point at /#reviews and the pricing cards.
+ */
 const HOME_ANCHORS = [
   'the-week',
-  'know-what-to-teach',
   'log-the-lesson',
+  'know-what-to-teach',
   'paid-before-they-turn-up',
-  'get-found',
+  'reviews',
+  'pricing',
 ];
 
 const files = walk(distDir);
@@ -91,8 +95,15 @@ const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 for (const id of HOME_ANCHORS) {
   if (!home.includes(`id="${id}"`)) errors.push(`index.html: missing section anchor id="${id}"`);
 }
-if (!/href="#the-week"/.test(home)) {
-  errors.push('index.html: hero secondary CTA must target #the-week (a moving demo), not a still');
+// The hero's "Watch the 1-minute demo" link plays the demo in place (src/components/home/DemoVideo.astro):
+// the link, the dialog it opens and the video's schema must all be on the page, once.
+for (const [re, what] of [
+  [/<a\b[^>]*\bdata-demo-open\b/g, 'the "Watch the 1-minute demo" link (data-demo-open)'],
+  [/<dialog\b[^>]*\bdata-demo-dialog\b/g, 'the demo dialog (data-demo-dialog)'],
+  [/"@type":\s*"VideoObject"/g, 'the demo VideoObject schema'],
+]) {
+  const count = (home.match(re) || []).length;
+  if (count !== 1) errors.push(`index.html: expected ${what} exactly once, found ${count}`);
 }
 
 if (errors.length) {
