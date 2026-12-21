@@ -8,9 +8,8 @@
  * forgotten. Remove the entry once the links are in.
  */
 export const INBOUND_LINK_GRACE = {
-  // /for-trainers/ (9 Dec 2026). The one planned link, from /free-for-trainee-instructors/, is a separate PR that
-  // can't merge before 11 Dec 2026. Remove this entry once two pages link to it.
-  '/for-trainers/': '2027-01-10',
+  // Empty since #224: /for-trainers/ (9 Dec 2026) is now linked from /free-for-trainee-instructors/ and the
+  // trainee licence guide, so its grace to 10 Jan 2027 is no longer needed.
 };
 
 /**

@@ -79,8 +79,8 @@ test('inbound-link grace applies up to and including its date, then the normal r
 });
 
 test('an inbound-link grace is short: only the listed new pages may have one, and each ends by January 2027', () => {
-  // Delete the /for-trainers/ entry once two existing pages link to it (PR "Lined up for later").
-  const allowed = ['/for-trainers/'];
+  // Empty since #224 gave /for-trainers/ its second inbound link. Name a new page here before giving it a grace.
+  const allowed: string[] = [];
   for (const [path, until] of Object.entries(INBOUND_LINK_GRACE)) {
     assert.ok(allowed.includes(path), `${path} is not allowed an inbound-link grace`);
     assert.ok(until <= '2027-01-31', `${path} grace runs too long (${until})`);
