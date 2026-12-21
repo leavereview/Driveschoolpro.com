@@ -1,9 +1,11 @@
 ---
 /**
- * A silent, looping clip of the app in the homepage's one phone frame (audit W9: one frame style).
+ * A silent, looping close-up of the app on a phone.
  *
- * The clips in public/videos/home/ are all the same 600 x 996 window of a phone recording, with the
- * status bar and tab bar cut off, so the frame is a plain dark bezel with no notch or home bar drawn on.
+ * The clips in public/videos/home/ are all 1080 x 944 (8:7): a full-width slice of a phone recording, not the
+ * whole screen, so the app's own text can be read. There is no phone bezel, because every pixel of width goes
+ * to the clip. Give it the full container width on phones and about 480 px on desktop: at 200 px wide, inside a
+ * bezel, the app's text was about 6 px high and nobody could read it (21 Dec 2026).
  *
  * Follows the rules scripts/verify-demos.js sets for every <video>: muted, loop, playsinline,
  * preload="none", a poster, fixed width and height, an aria-label, and the real source in data-src.
@@ -20,11 +22,11 @@ interface Props {
   height?: number;
   class?: string;
 }
-const { src, poster, alt, width = 600, height = 996, class: className = '' } = Astro.props;
+const { src, poster, alt, width = 1080, height = 944, class: className = '' } = Astro.props;
 ---
-<div class:list={['home-phone overflow-hidden rounded-[1.75rem] border-[6px] border-gray-900 bg-gray-900 shadow-2xl ring-1 ring-white/20', className]}>
+<div class:list={['overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-xl', className]}>
   <video
-    class="home-clip block h-auto w-full rounded-[1.35rem] bg-white"
+    class="home-clip block h-auto w-full bg-white"
     width={width}
     height={height}
     poster={poster}
