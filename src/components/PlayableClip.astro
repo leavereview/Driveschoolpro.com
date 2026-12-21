@@ -11,7 +11,9 @@
  *
  * With `endLine`, the clip finishes on a panel over the video: that line, the offer, a signup button and
  * "Watch again" (added 5 Dec 2026: the skits stopped dead and left a blank player). The panel sits in a
- * <template>, so it adds no text to the page until a clip ends.
+ * <template>, so it adds no text to the page until a clip ends. The script shows and hides the outer
+ * [data-end] element with `hidden`, so that element must not carry a display class such as `flex`: the
+ * class wins and the panel covers the clip while it plays. scripts/verify-demos.js checks this.
  */
 import { OFFER } from '../config/offer';
 
@@ -41,14 +43,16 @@ const { src, poster, label, alt, width = 540, height = 960, class: className = '
   </a>
   {endLine && (
     <template data-end-panel>
-      <div data-end class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-brand-navy/90 p-6 text-center" role="group" aria-label="Clip finished">
-        <p class="text-xl font-bold leading-snug text-white">{endLine}</p>
-        <p class="text-sm text-gray-300">{OFFER.short}. No card needed.</p>
-        <a href={OFFER.ctaPrimary.href} data-end-cta class="btn-primary w-full max-w-[200px] text-center">{OFFER.ctaPrimary.label}</a>
-        <button type="button" data-end-replay class="flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white hover:underline">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-          Watch again
-        </button>
+      <div data-end class="absolute inset-0 bg-brand-navy/90" role="group" aria-label="Clip finished">
+        <div class="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
+          <p class="text-xl font-bold leading-snug text-white">{endLine}</p>
+          <p class="text-sm text-gray-300">{OFFER.short}. No card needed.</p>
+          <a href={OFFER.ctaPrimary.href} data-end-cta class="btn-primary w-full max-w-[200px] shrink-0 whitespace-nowrap px-2 text-center text-sm">{OFFER.ctaPrimary.label}</a>
+          <button type="button" data-end-replay class="-my-2 flex min-h-[44px] shrink-0 items-center gap-2 px-3 text-sm font-semibold text-white/90 hover:text-white hover:underline">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+            Watch again
+          </button>
+        </div>
       </div>
     </template>
   )}
