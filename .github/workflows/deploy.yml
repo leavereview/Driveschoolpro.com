@@ -41,8 +41,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The Maps key and the Ads ID are public values (both appear in the page source), kept as repository
+      # variables. The build passes without them, but the school-name field then gets no Google suggestions
+      # and the Ads tag never loads, which went unnoticed for weeks (#233). So an empty value stops the deploy.
       - name: Build site
-        run: npm run build
+        env:
+          PUBLIC_GOOGLE_MAPS_API_KEY: ${{ vars.PUBLIC_GOOGLE_MAPS_API_KEY }}
+          PUBLIC_GOOGLE_ADS_ID: ${{ vars.PUBLIC_GOOGLE_ADS_ID }}
+        run: |
+          if [ -z "$PUBLIC_GOOGLE_MAPS_API_KEY" ] || [ -z "$PUBLIC_GOOGLE_ADS_ID" ]; then
+            echo "::error::PUBLIC_GOOGLE_MAPS_API_KEY and PUBLIC_GOOGLE_ADS_ID must both be set as repository variables (Settings > Secrets and variables > Actions > Variables)"
+            exit 1
+          fi
+          npm run build
 
       # IndexNow (issue #16): keep the live manifest from the previous deploy, then write
       # this build's into dist/ so it ships with the site. A missing live copy (first run)

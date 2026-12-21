@@ -61,6 +61,15 @@ also runs Mondays 09:00 UTC and on manual dispatch). It runs on Node 24 (`.nvmrc
 `DEPLOY_KEY` (private key for `ubuntu@`) and `SERVER_IP`. A concurrency group stops two deploys overlapping.
 If the build or postbuild checks fail, nothing is deployed — check `gh run list --workflow deploy.yml`.
 
+The deploy build reads `PUBLIC_GOOGLE_MAPS_API_KEY` and `PUBLIC_GOOGLE_ADS_ID` from the repository's Actions
+**variables** (not `.env`, which is local only) and stops if either is empty (#233). The Maps key is
+referrer-restricted to driveschoolpro.com and app.driveschoolpro.com, so suggestions do not work on localhost.
+
+The site's Content-Security-Policy is not in this repo: nginx sends it from
+`/etc/nginx/snippets/security-headers-driveschoolpro.conf` on the server. A new third-party host (script, fetch,
+iframe or form target) must be added there, then `sudo nginx -t && sudo systemctl reload nginx`, or the browser
+blocks it on the live site only. That is how the school-name suggestions stayed off after the key was set (#233).
+
 Manual deploy (same flags as CI):
 
 ```bash
