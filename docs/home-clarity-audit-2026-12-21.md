@@ -44,3 +44,16 @@ under the button. Now 79. Left is live before the change, right is after.
 The clip's third step is now "Booked" at every width ("Booked, and they're emailed" took two lines), the review breaks evenly, and the
 gaps between the blocks are wider. The headline, field, button, review and demo button stay: the last two were moved up here
 on purpose earlier the same day.
+
+## Follow-up the same evening: the solo-or-school tiles start sign-up
+
+John tapped "I teach on my own" expecting sign-up and got another page to read. The words are an answer, so the tap is a decision; the
+tile now acts on it. Left is live before the change, right is after.
+
+![The two tiles, before and after](home-tiles-2026-12-21.webp)
+
+- A tap anywhere on a tile goes to sign-up, and a "Get started free" button says so. "See how it works" still opens the page the
+  tile used to open.
+- Sign-ups are recorded as `solo-tile` or `school-tile` (`dsp_cta`, stored on the school as `signupCta`), so the two can be counted.
+- Each description is two lines on a phone, not three.
+- Not used: asking the school's name in the tile first. Sign-up asks for it anyway, so it would add a step.
