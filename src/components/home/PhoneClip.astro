@@ -1,11 +1,13 @@
 ---
 /**
- * A silent, looping close-up of the app on a phone.
+ * A silent, looping clip of the app on a phone, with its three steps written above it.
  *
- * The clips in public/videos/home/ are all 1080 x 944 (8:7): a full-width slice of a phone recording, not the
- * whole screen, so the app's own text can be read. There is no phone bezel, because every pixel of width goes
- * to the clip. Give it the full container width on phones and about 480 px on desktop: at 200 px wide, inside a
- * bezel, the app's text was about 6 px high and nobody could read it (21 Dec 2026).
+ * The clips in public/videos/home/ are 1080 x 1350 (4:5). Each step opens on the whole phone screen, then moves in
+ * on the part that matters. Third version (21 Dec 2026): a whole phone at 200 px could not be read, and a close-up
+ * with no screen title could not be understood. Rendered by render-home-clips.py (see brand/social/MEDIA-LIBRARY.md),
+ * which prints the `at` times the steps need.
+ * The steps are HTML, not burned into the clip, so they are sharp at any size and the story is there before the clip
+ * loads, with JavaScript off, and under "reduce motion". While it plays, a bar over each step fills in turn.
  *
  * Follows the rules scripts/verify-demos.js sets for every <video>: muted, loop, playsinline,
  * preload="none", a poster, fixed width and height, an aria-label, and the real source in data-src.
@@ -18,13 +20,32 @@ interface Props {
   poster: string;
   /** Says what HAPPENS in the clip (a <video> has no alt). */
   alt: string;
+  /** Whose phone this is, e.g. "your" or "your pupil's". */
+  phone: string;
+  /** What is being done, e.g. "Booking a lesson". */
+  title: string;
+  /** Three steps. `at` is the second the step starts. */
+  steps: readonly { readonly at: number; readonly label: string }[];
   width?: number;
   height?: number;
   class?: string;
 }
-const { src, poster, alt, width = 1080, height = 944, class: className = '' } = Astro.props;
+const { src, poster, alt, phone, title, steps, width = 1080, height = 1350, class: className = '' } = Astro.props;
 ---
-<div class:list={['overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-xl', className]}>
+<figure class:list={['home-clip-card overflow-hidden rounded-2xl border border-gray-300 bg-white text-left shadow-xl', className]}>
+  <figcaption class="px-3 pb-3 pt-3 sm:px-4">
+    <p class="text-sm text-gray-600"><span class="font-bold text-brand-navy">{title}</span> on {phone} phone</p>
+    <ol class="mt-2 grid grid-cols-3 gap-2">
+      {steps.map((step, i) => (
+        <li data-step data-at={step.at} class="text-[0.8125rem] font-medium leading-tight text-gray-600 data-[on]:font-bold data-[on]:text-brand-navy">
+          <span class="mb-1.5 block h-1 overflow-hidden rounded-full bg-gray-200" aria-hidden="true">
+            <span data-fill class="block h-full origin-left scale-x-0 bg-brand-navy"></span>
+          </span>
+          {i + 1}. {step.label}
+        </li>
+      ))}
+    </ol>
+  </figcaption>
   <video
     class="home-clip block h-auto w-full bg-white"
     width={width}
@@ -37,11 +58,31 @@ const { src, poster, alt, width = 1080, height = 944, class: className = '' } = 
     playsinline
     preload="none"
   ></video>
-</div>
+</figure>
 
 <script>
   const clips = document.querySelectorAll<HTMLVideoElement>('video.home-clip');
+
+  // Fill the bar over the step that is playing, and mark that step.
+  const follow = (video: HTMLVideoElement) => {
+    const steps = [...(video.closest('.home-clip-card')?.querySelectorAll<HTMLElement>('[data-step]') ?? [])];
+    const starts = steps.map((step) => Number(step.dataset.at));
+    const draw = () => {
+      const now = video.currentTime;
+      steps.forEach((step, i) => {
+        const from = starts[i];
+        const to = starts[i + 1] ?? (video.duration || from + 1);
+        step.toggleAttribute('data-on', now >= from && now < to);
+        const fill = step.querySelector<HTMLElement>('[data-fill]');
+        if (fill) fill.style.transform = `scaleX(${Math.min(Math.max((now - from) / (to - from), 0), 1)})`;
+      });
+      if (!video.paused) requestAnimationFrame(draw);
+    };
+    video.addEventListener('playing', () => requestAnimationFrame(draw));
+  };
+
   if (clips.length) {
+    clips.forEach(follow);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // Moving pictures can make some people ill. Keep the still and let them press play.
       clips.forEach((video) => {

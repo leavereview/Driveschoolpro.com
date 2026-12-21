@@ -10,6 +10,9 @@ export default {
           red: '#E94560',
           'red-dark': '#D13354',
           'red-light': '#FFE7EC',
+          // The homepage's tinted bands. gray-50 beside white is 1.05:1, which nobody can see; this is 1.15:1.
+          // Small print on it needs gray-600: gray-500 falls to 4.2:1.
+          mist: '#ECEFF6',
         },
         // Text colors
         text: {

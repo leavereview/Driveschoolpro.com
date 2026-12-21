@@ -8,6 +8,13 @@ export const HERO_CLIP = {
   src: '/videos/home/book-a-lesson.mp4',
   poster: '/images/marketing/home-book-a-lesson-poster.webp',
   alt: 'Booking a lesson on a phone: a tap on 16:30 in the diary, a booking form filled in for Ellie Morgan, then “Lesson booked”.',
+  phone: 'your',
+  title: 'Booking a lesson',
+  steps: [
+    { at: 0, label: 'Tap a free time' },
+    { at: 2.4, label: 'Pick your pupil' },
+    { at: 5.07, label: "Booked, and they're emailed" },
+  ],
 } as const;
 
 export const STORE_LINKS = {

@@ -13,7 +13,7 @@ import { TRUSTPILOT_QUOTES, TRUSTPILOT_PROFILE, type TrustpilotQuoteId } from '.
 const ids: TrustpilotQuoteId[] = ['spencer', 'finlay', 'alex', 'eva'];
 const quotes = ids.map((id) => ({ ...TRUSTPILOT_QUOTES[id], fromTablet: id === 'eva' }));
 ---
-<section id="reviews" class="scroll-mt-20 border-t border-gray-100 bg-gray-50 py-10 md:py-20">
+<section id="reviews" class="scroll-mt-20 bg-brand-mist py-10 md:py-20">
   <div class="container-custom">
     <h2 class="mb-6 text-balance text-center text-2xl font-bold text-brand-navy md:mb-10 md:text-4xl">What instructors say about DriveSchoolPro</h2>
     <!-- Four quotes: one column on a phone, two by two from 768 px (four across is too narrow for a quote and its date). -->
@@ -32,8 +32,9 @@ const quotes = ids.map((id) => ({ ...TRUSTPILOT_QUOTES[id], fromTablet: id === '
     <p class="mt-2 text-center md:mt-4">
       <a href={TRUSTPILOT_PROFILE} target="_blank" rel="noopener noreferrer" class="link inline-flex min-h-[44px] items-center font-semibold">Read all our reviews on Trustpilot</a>
     </p>
-    <!-- The pupil in the picture is John's daughter, on her own pass day. -->
-    <div class="mx-auto mt-2 flex max-w-3xl md:mt-6 items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 md:gap-6 md:p-5">
+    <!-- A feature, not a review, so it is navy: as a white card with a face in it, it read as a fifth review.
+         The pupil in the picture is John's daughter, on her own pass day. -->
+    <div class="mx-auto mt-4 flex max-w-3xl items-center gap-4 rounded-xl bg-brand-navy p-4 md:mt-8 md:gap-6 md:p-5">
       <img
         src="/images/marketing/home-pass-day.webp"
         alt="A new driver giving a thumbs-up beside the car, holding the L-plate she has just taken off."
@@ -43,10 +44,10 @@ const quotes = ids.map((id) => ({ ...TRUSTPILOT_QUOTES[id], fromTablet: id === '
         decoding="async"
         class="h-28 w-[5.6rem] flex-shrink-0 rounded-lg object-cover md:h-36 md:w-[7.2rem]"
       />
-      <p class="text-sm text-gray-700 md:text-base">
-        <span class="font-semibold text-brand-navy">Get reviews of your own.</span>
+      <p class="text-sm text-gray-200 md:text-base">
+        <span class="font-semibold text-white">Get reviews of your own.</span>
         Mark a pupil's test as passed and they get a Google review request by email, on the day they are happiest to write one.
-        <a href="/features/reviews/" class="link font-semibold">See how reviews work</a>
+        <a href="/features/reviews/" class="font-semibold text-white underline hover:text-gray-200">See how reviews work</a>
       </p>
     </div>
   </div>
