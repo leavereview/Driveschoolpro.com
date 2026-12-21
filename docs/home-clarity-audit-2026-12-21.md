@@ -27,3 +27,20 @@ Judged on sign-ups (phone sign-up starts from the homepage), not rankings. Title
 ## Seen, not changed
 
 - The red "Get started free" bar fills about 12% of the screen on an iPhone, because Safari extends its colour under the address bar. It is on every page and it is there for sign-ups, so it needs its own test.
+
+## Follow-up the same evening: less text on the first screen (phones)
+
+John asked if the first screen was "an overload of text". It was: 106 words on an iPhone 17, with four kinds of small print in a row
+under the button. Now 79. Left is live before the change, right is after.
+
+![First screen on an iPhone 17, before and after](home-first-screen-2026-12-21.webp)
+
+| Cut below 768 px | Where it is still said |
+|---|---|
+| "Progress is logged against all 27 DVSA skills." | The progress section further down, and the hero from 768 px |
+| "then free for ever up to 60 lessons a month" | The pricing cards, the closing sign-up form, and the hero from 768 px |
+| "We'll set your school up from Google." | The hero from 768 px |
+
+The clip's third step is now "Booked" at every width ("Booked, and they're emailed" took two lines), the review breaks evenly, and the
+gaps between the blocks are wider. The headline, field, button, review and demo button stay: the last two were moved up here
+on purpose earlier the same day.

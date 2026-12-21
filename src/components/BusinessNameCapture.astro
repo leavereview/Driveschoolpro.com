@@ -14,6 +14,8 @@ interface Props {
   cta?: string;
   /** Optional reassurance line shown above the "Not on Google?" hint. */
   note?: string;
+  /** A shorter `note` for phones (below 768 px), where the first screen is tight. It also leaves out the small line. */
+  notePhone?: string;
   /** The small line under the field. Defaults to the wording every other page uses. */
   hint?: string;
   /** A second sentence for that line, left off on phones to keep the first screen short. */
@@ -33,6 +35,7 @@ const {
   label = 'Your driving school name',
   cta = OFFER.ctaPrimary.label,
   note,
+  notePhone,
   hint = 'Not on Google? Just type your name — that works too.',
   hintMore,
   compact = false,
@@ -97,9 +100,11 @@ const listId = `${id}-suggestions`;
     </button>
   </div>
   {note && (
-    <p class={tone === 'dark' ? 'mt-2 text-sm font-medium text-gray-200' : 'mt-2 text-sm font-medium text-gray-700'}>{note}</p>
+    <p class={tone === 'dark' ? 'mt-2 text-sm font-medium text-gray-200' : 'mt-2 text-sm font-medium text-gray-700'}>
+      {notePhone ? <><span class="md:hidden">{notePhone}</span><span class="max-md:hidden">{note}</span></> : note}
+    </p>
   )}
-  <p class={tone === 'dark' ? (note ? 'mt-1 text-xs text-gray-400' : 'mt-2 text-xs text-gray-400') : (note ? 'mt-1 text-xs text-gray-500' : 'mt-2 text-xs text-gray-500')}>
+  <p class:list={[tone === 'dark' ? (note ? 'mt-1 text-xs text-gray-400' : 'mt-2 text-xs text-gray-400') : (note ? 'mt-1 text-xs text-gray-500' : 'mt-2 text-xs text-gray-500'), notePhone && 'max-md:hidden']}>
     {hint}{hintMore && <span class="hidden sm:inline"> {hintMore}</span>}
   </p>
 </form>
