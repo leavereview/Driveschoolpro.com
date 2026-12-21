@@ -3,7 +3,7 @@
  * The homepage (reworked for the 17 Dec 2026 design audit; live 2 Jan 2027). It targets "driving school
  * software": the h1, title and description carry the term and did not change in the rework.
  *
- * Section order: hero, trust row, the three skits, four product sections, reviews, founder, pricing, five
+ * Section order: hero, trust row, the solo-or-school tiles, the three skits, four product sections, reviews, founder, pricing, five
  * questions, closing call to action. Each section is a component in src/components/home/.
  * The phone "Get started free" bar comes from BaseLayout (StickySignupBar); this page must not add its own.
  * The section ids below are link targets (the skits, the nav's /#reviews) and scripts/verify-demos.js
@@ -12,6 +12,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import TrustRow from '../components/home/TrustRow.astro';
+import WhoFor from '../components/home/WhoFor.astro';
 import Skits from '../components/home/Skits.astro';
 import ProductSection from '../components/home/ProductSection.astro';
 import HomeReviews from '../components/home/HomeReviews.astro';
@@ -78,6 +79,7 @@ const softwareApplicationSchema = {
 
   <HomeHero />
   <TrustRow />
+  <WhoFor />
   <Skits />
 
   <ProductSection

@@ -4,8 +4,10 @@
 // before scrolling. The homepage had this bar already, but only after its hero scrolled away.
 // It sits above the cookie notice while that is showing, then drops to the bottom edge.
 // It steps aside whenever one of the page's own sign-up controls is on screen (the homepage's
-// school-name field, a hero button), so there is always one sign-up button in view and never two,
-// and the bar never covers the field someone is about to type in.
+// school-name field, a hero button) or the footer's "Get started free" button, so there is always
+// one sign-up button in view and never two, and the bar never covers the field someone is about to
+// type in. (Until 21 Dec 2026 the footer's button was not watched, so the last screen of every page
+// showed two.)
 // The id is what names it "sticky-mobile-cta" in dsp_cta and GA4 (src/utils/signup-capture.ts).
 // Pages on LandingLayout (the ad landers, /get-started/) carry their own bar and do not get this one.
 import { OFFER } from '../config/offer';
@@ -32,7 +34,7 @@ const show = !HIDDEN_ON.some((prefix) => path.startsWith(prefix));
       if (!bar) return;
       var SIGNUP = 'app.driveschoolpro.com/signup';
       var own = document.querySelectorAll(
-        'main a[href*="' + SIGNUP + '"], main form[action*="' + SIGNUP + '"] input:not([type="hidden"]), main form[action*="' + SIGNUP + '"] button'
+        'main a[href*="' + SIGNUP + '"], footer a[href*="' + SIGNUP + '"], main form[action*="' + SIGNUP + '"] input:not([type="hidden"]), main form[action*="' + SIGNUP + '"] button'
       );
       var canWatch = own.length > 0 && 'IntersectionObserver' in window;
       var inView = new Set();
