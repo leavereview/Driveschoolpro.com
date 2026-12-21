@@ -4,7 +4,7 @@ description: "UK driving school management software compared: prices, apps, DVSA
 image: /images/blog/app-dashboard-overview.jpg
 imageAlt: "The DriveSchoolPro Today screen showing the day's lessons for each instructor and the day's lesson value"
 date: "2026-02-24"
-updatedDate: "2026-11-19"
+updatedDate: "2026-12-21"
 tags: ["Software"]
 author: "John Powell"
 faqs:
