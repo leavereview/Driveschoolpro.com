@@ -91,6 +91,19 @@ for (const file of files) {
   }
 }
 
+// A played clip's end panel (src/components/PlayableClip.astro) is shown and hidden with the `hidden`
+// attribute. A display class on the same element beats that attribute, so the panel never hides: from
+// 5 to 21 Dec 2026 it covered every clip from the first second, and "Watch again" looked dead.
+const DISPLAY_CLASS = /^(?:[a-z0-9-]+:)*(?:block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents|flow-root)$/;
+for (const file of files) {
+  const rel = path.relative(distDir, file);
+  for (const tag of fs.readFileSync(file, 'utf8').match(/<div\b[^>]*\sdata-end(?=[\s>=])[^>]*>/g) || []) {
+    const classes = (tag.match(/class="([^"]*)"/)?.[1] || '').split(/\s+/);
+    const bad = classes.filter((c) => DISPLAY_CLASS.test(c));
+    if (bad.length) errors.push(`${rel}: clip end panel has "${bad.join(' ')}" on the element that takes \`hidden\`, so it never hides; put it on the inner wrapper`);
+  }
+}
+
 const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 for (const id of HOME_ANCHORS) {
   if (!home.includes(`id="${id}"`)) errors.push(`index.html: missing section anchor id="${id}"`);
