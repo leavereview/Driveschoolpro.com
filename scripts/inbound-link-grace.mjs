@@ -8,9 +8,6 @@
  * forgotten. Remove the entry once the links are in.
  */
 export const INBOUND_LINK_GRACE = {
-  // /switch/ (4 Dec 2026). Links go on /switch/total-drive/ and /switch/mydrivetime/ (free from 26 Dec 2026)
-  // and /pricing/ (free from 27 Dec 2026); the exact diffs are in the PR body under "Lined up for later".
-  '/switch/': '2027-01-10',
   // /for-trainers/ (9 Dec 2026). The one planned link, from /free-for-trainee-instructors/, is a separate PR that
   // can't merge before 11 Dec 2026. Remove this entry once two pages link to it.
   '/for-trainers/': '2027-01-10',

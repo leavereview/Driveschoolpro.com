@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { OFFER, PROMO, PRICING, TRAINEE_LINE } from '../config/offer';
 import { planOffers } from '../utils/schema/plan-offers';
+import { GUARANTEE_MONTHS } from '../config/switch-offer';
 
 const P = PRICING;
 // Offer schema: early access now, the trainee offer, then the three plans from 1 April 2027 (shared with the homepage)
@@ -38,6 +39,10 @@ const faqs = [
   {
     q: "Is there a contract?",
     a: "No. Plans are monthly, with no contract and no cancellation fees. You can stop using DriveSchoolPro at any time.",
+  },
+  {
+    q: "Is there a money-back guarantee?",
+    a: `Yes. If a paid plan doesn't suit you, ask within ${GUARANTEE_MONTHS} months of your first payment and we refund every plan payment, no questions. Reply to any email from us or use the Help panel in the app.`,
   },
   {
     q: "How do my pupils pay me?",
@@ -114,7 +119,7 @@ const plans = [
 ];
 ---
 
-<BaseLayout title="Driving School Software Pricing: Free Plan, Solo £22" description={`Driving school software pricing: free until 31 March 2027, then a permanent Free plan (60 lessons a month) or Solo at £22 a month. No VAT, no card needed.`} image="/images/marketing/payments.webp" modifiedDate="2026-11-28" showUpdated>
+<BaseLayout title="Driving School Software Pricing: Free Plan, Solo £22" description={`Driving school software pricing: free until 31 March 2027, then a permanent Free plan (60 lessons a month) or Solo at £22 a month. No VAT, no card needed.`} image="/images/marketing/payments.webp" modifiedDate="2026-12-21" showUpdated>
   <Fragment slot="head">
     {offerSchemas.map(offerSchema => (
       <script type="application/ld+json" set:html={JSON.stringify(offerSchema)} />
@@ -178,6 +183,7 @@ const plans = [
           <p class="text-gray-700 text-sm">Add a card by {P.founding.cardBy} and pay £{P.founding.price} a month instead of £{P.solo.price} (School: £{P.founding.price} + £{P.founding.perExtraInstructor} per extra instructor), locked from {P.startDate} for {P.founding.lockMonths} months. Nothing is charged before {P.startDate}. If you do nothing, your account simply moves to the Free plan.</p>
         </div>
         <p class="mt-6 max-w-3xl mx-auto text-center text-gray-700"><strong class="text-brand-navy">Training to be an instructor?</strong> {TRAINEE_LINE} <a href="/free-for-trainee-instructors/" class="text-brand-red font-semibold hover:underline">Free for trainee instructors &rarr;</a></p>
+        <p class="mt-6 max-w-3xl mx-auto text-center text-gray-700"><strong class="text-brand-navy">Moving from another app or a paper diary?</strong> We move your records for you, free, and paid plans come with a {GUARANTEE_MONTHS}-month money-back guarantee. <a href="/switch/" class="text-brand-red font-semibold hover:underline">Switching to DriveSchoolPro &rarr;</a></p>
         <p class="text-center text-gray-500 text-xs mt-6">{P.cardFeePercent}% on card payments you collect through DriveSchoolPro; Stripe's own processing fee is separate. Cash and bank transfers carry no fee.</p>
       </div>
     </div>
