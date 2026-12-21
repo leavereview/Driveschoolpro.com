@@ -8,6 +8,8 @@
 //   landing page itself still carry it.
 // - dsp_cta: which button it was (nav, a section, the sticky bar, the footer), worked out from the page.
 //   A click also sends a GA4 `signup_click` event with the same name; GA4 only receives it after "Accept All".
+// A sign-up link added after the page loads (the panel at the end of a played clip) is not there for the first
+// pass: whatever adds one sends `dsp:signup-links` on `document` and the pass runs again. It never overwrites.
 ---
 <script>
   import { pickReferrerParams, pickTrackingParams, withEntryParams } from '../utils/signup-capture';
@@ -36,6 +38,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate);
   else decorate();
+  document.addEventListener('dsp:signup-links', decorate);
 
   document.addEventListener('click', (event) => {
     const link = (event.target as Element | null)?.closest?.(SIGNUP_LINK);
