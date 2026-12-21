@@ -88,6 +88,29 @@ const barLinks = [
   { label: 'Reviews', href: '/#reviews' },
 ];
 
+// Phones (below 768 px) get a one-screen menu: sign-up first, then seven rows, with the three long
+// sections folded away. The flat list it replaces was 41 links and 2.9 screens tall on an iPhone,
+// with Pricing 36th and the sign-up button last (walk-through against Fresha, 21 Dec 2026).
+// Every link is still in the page, so internal links are unchanged.
+type MenuLink = { label: string; href: string };
+type PhoneRow =
+  | { kind: 'section'; title: string; groups: MenuLink[][] }
+  | { kind: 'link'; label: string; href: string };
+const phoneSection = (title: string): PhoneRow => {
+  const section = menuSections.find((s) => s.title === title);
+  if (!section) throw new Error(`Navigation: no menu section called "${title}"`);
+  return { kind: 'section', title: section.title, groups: section.groups };
+};
+const phoneRows: PhoneRow[] = [
+  phoneSection('Features'),
+  { kind: 'link', label: 'Pricing', href: '/pricing/' },
+  phoneSection('Software'),
+  phoneSection('Driving Skills'),
+  { kind: 'link', label: 'Blog', href: '/blog/' },
+  { kind: 'link', label: 'About', href: '/about/' },
+  { kind: 'link', label: 'Contact', href: '/contact/' },
+];
+
 function isActive(href: string): boolean {
   if (href === '/') {
     return currentPath === '/';
@@ -149,8 +172,62 @@ function isActive(href: string): boolean {
 
   <div class="hidden" id="nav-menu">
     <div class="bg-white border-t border-gray-100 shadow-lg overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)]">
-      <div class="container-custom py-6 md:py-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+      <div class="container-custom py-3 md:py-10">
+        <div class="md:hidden">
+          <div class="flex flex-col gap-2 pb-3 sm:hidden">
+            <a href={OFFER.ctaPrimary.href} class="btn-primary w-full text-center">
+              {OFFER.ctaPrimary.label}
+            </a>
+            <a href="https://app.driveschoolpro.com/login" class="btn-secondary w-full text-center">
+              Log in
+            </a>
+          </div>
+          <ul class="border-t border-gray-100 divide-y divide-gray-100">
+            {phoneRows.map((row) => (
+              <li>
+                {row.kind === 'link' ? (
+                  <a
+                    href={row.href}
+                    class:list={[
+                      'flex items-center justify-between min-h-[48px] text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red',
+                      isActive(row.href) ? 'text-brand-red' : 'text-brand-navy'
+                    ]}
+                  >
+                    {row.label}
+                  </a>
+                ) : (
+                  <details name="nav-section" class="group">
+                    <summary class="flex items-center justify-between min-h-[48px] text-base font-semibold text-brand-navy cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                      {row.title}
+                      <svg class="w-5 h-5 text-gray-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </summary>
+                    <div class="pb-3">
+                      {row.groups.map((group, groupIndex) => (
+                        <div class:list={[groupIndex > 0 && 'mt-2 pt-2 border-t border-gray-100']}>
+                          {group.map((item) => (
+                            <a
+                              href={item.href}
+                              class:list={[
+                                'flex items-center min-h-[44px] px-3 -mx-3 rounded-lg text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red',
+                                isActive(item.href) ? 'text-brand-red bg-brand-red-light' : 'text-gray-600'
+                              ]}
+                            >
+                              {item.label}
+                            </a>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="hidden md:grid md:grid-cols-3 md:gap-10">
           {menuSections.map((section) => (
             <div>
               <a
@@ -183,14 +260,6 @@ function isActive(href: string): boolean {
           ))}
         </div>
 
-        <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:hidden gap-2">
-          <a href={OFFER.ctaPrimary.href} class="btn-primary w-full text-center">
-            {OFFER.ctaPrimary.labelShort}
-          </a>
-          <a href="https://app.driveschoolpro.com/login" class="btn-secondary w-full text-center">
-            Log in
-          </a>
-        </div>
       </div>
     </div>
   </div>
