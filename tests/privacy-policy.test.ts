@@ -36,10 +36,16 @@ test('says the app can load Google Analytics on pupil and parent pages after Acc
   assert.match(pupils, /Google Analytics[^]*including pupil and parent pages/);
 });
 
-test('makes no unverified AI-provider training promise and shows no ICO number', () => {
+test('makes no unverified AI-provider training promise', () => {
   assert.ok(!/not used to train AI models/.test(src));
   assert.ok(!/never used to train/.test(src));
-  assert.ok(!/ICO registration number|Z[0-9X]{7}/.test(src));
+});
+
+test('shows the ICO registration reference from the public register, and no other', () => {
+  // John Powell Ltd, registered 16 December 2026: https://ico.org.uk/ESDWebPages/Entry/ZC331513
+  const refs = src.match(/\bZ[A-Z0-9]\d{6}\b/g) ?? [];
+  assert.ok(refs.length >= 2, 'the reference is in section 1 and in the contact block');
+  assert.deepEqual([...new Set(refs)], ['ZC331513']);
 });
 
 test('uses privacy@ as the single contact for this notice', () => {
