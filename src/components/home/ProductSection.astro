@@ -1,7 +1,7 @@
 ---
 /**
  * One of the homepage's four product sections: a scene-setting line, a heading, a short paragraph,
- * one phone clip, at most one text link, and a sign-up button at the end (audit H8, H11, W3).
+ * one close-up clip of the app, at most one text link, and a sign-up button at the end (audit H8, H11, W3).
  * On phones the button is left out: the fixed "Get started free" bar (StickySignupBar) is already there.
  * Extra small print (a sourced figure, say) goes in the default slot, under the paragraph.
  */
@@ -38,7 +38,7 @@ const bg = navy ? 'bg-brand-navy text-white' : tone === 'gray' ? 'bg-gray-50' : 
       >{link.text}</a>
     </div>
     <div class:list={['lg:row-span-2 lg:row-start-1 lg:self-center', flip ? 'lg:col-start-1' : 'lg:col-start-2']}>
-      <PhoneClip {...clip} class="mx-auto w-full max-w-[200px] md:max-w-[280px]" />
+      <PhoneClip {...clip} class="mx-auto w-full max-w-[480px]" />
     </div>
     <!-- Not on phones: there the "Get started free" bar is fixed to the bottom of the screen all the way down. -->
     <div class:list={['hidden text-center md:mt-4 md:block lg:row-start-2 lg:mt-0 lg:self-start lg:text-left', flip ? 'lg:col-start-2' : 'lg:col-start-1']}>
