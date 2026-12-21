@@ -13,7 +13,7 @@ export const HERO_CLIP = {
   steps: [
     { at: 0, label: 'Tap a free time' },
     { at: 2.4, label: 'Pick your pupil' },
-    { at: 5.07, label: "Booked, and they're emailed" },
+    { at: 5.07, label: 'Booked' },
   ],
 } as const;
 

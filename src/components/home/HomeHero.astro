@@ -8,6 +8,9 @@
  * 21 Dec 2026: the first review and the demo link were both on the second screen): one short
  * review, then "Watch the 1-minute demo" as a second button. From 768 px nothing moves: the demo is a
  * link under the form, and the review under the hero is the trust row's.
+ * Below 768 px the text is cut to what a first look needs (21 Dec 2026: John asked if the first screen was
+ * "an overload of text", and it was): two sentences, not three, and a one-line offer. The 27 DVSA skills and the 60 free lessons
+ * a month are said in full further down the page (the progress section and the pricing cards).
  * Sizes are set so the headline is three lines and the paragraph two at every width from 1024 px, with
  * room to spare: text that sits on the edge of wrapping moves the page when the web fonts arrive.
  */
@@ -25,6 +28,7 @@ import { TRUSTPILOT_QUOTES, TRUSTPILOT_PROFILE } from '../../data/trustpilot';
 const proof = TRUSTPILOT_QUOTES.eva;
 
 const offerLine = `${OFFER.short}, then free for ever up to ${PRICING.free.lessonsPerMonth} lessons a month. No card.`;
+const offerLinePhone = `${OFFER.short}. No card needed.`;
 ---
 <section id="hero-section" class="bg-brand-navy text-white">
   <div class="container-custom pb-5 pt-4 max-lg:flex max-lg:flex-col md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_480px] xl:py-20">
@@ -32,10 +36,9 @@ const offerLine = `${OFFER.short}, then free for ever up to ${PRICING.free.lesso
       <h1 class="mb-2 text-balance text-[1.625rem] font-bold leading-[1.15] sm:text-5xl md:mb-6 xl:text-6xl">
         Driving school software: teach, and the rest runs itself.
       </h1>
-      <!-- Each sentence is a live feature (checked 14 Dec 2026). Below 390 px the text is a pixel smaller so the
-           last sentence still fits on one line: at 16 px it is 339 px wide and a 360 px phone has 328. -->
-      <p class="mb-3 text-base leading-snug max-[389px]:text-[0.9375rem] text-gray-300 md:mb-8 md:text-xl md:leading-relaxed lg:text-lg lg:leading-relaxed xl:text-xl xl:leading-relaxed">
-        Pupils book and pay on their phones. Reminders go out before every lesson. Progress is logged against all 27 DVSA skills.
+      <!-- Each sentence is a live feature (checked 14 Dec 2026). -->
+      <p class="mb-5 text-base leading-snug text-gray-300 md:mb-8 md:text-xl md:leading-relaxed lg:text-lg lg:leading-relaxed xl:text-xl xl:leading-relaxed">
+        Pupils book and pay on their phones. Reminders go out before every lesson.<span class="max-md:hidden"> Progress is logged against all 27 DVSA skills.</span>
       </p>
       <BusinessNameCapture
         id="hero-capture"
@@ -43,12 +46,13 @@ const offerLine = `${OFFER.short}, then free for ever up to ${PRICING.free.lesso
         autofocus
         compact
         note={offerLine}
+        notePhone={offerLinePhone}
         hint="We'll set your school up from Google."
         hintMore="Not on Google? Just type your name."
       />
       <!-- The bar sets the review apart from the two lines of small print above it. -->
-      <figure id="hero-proof" class="mt-4 border-l-2 border-yellow-400 pl-3 md:hidden">
-        <blockquote class="text-[0.9375rem] leading-snug text-gray-100">&ldquo;{proof.quote}&rdquo;</blockquote>
+      <figure id="hero-proof" class="mt-5 border-l-2 border-yellow-400 pl-3 md:hidden">
+        <blockquote class="text-balance text-[0.9375rem] leading-snug text-gray-100">&ldquo;{proof.quote}&rdquo;</blockquote>
         <figcaption class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
           <Stars size="w-3.5 h-3.5" />
           <span>
@@ -61,7 +65,7 @@ const offerLine = `${OFFER.short}, then free for ever up to ${PRICING.free.lesso
     <!-- Below 768 px this wrapper drops out of the layout (display: contents) so the demo button can sit
          above the clip and the rest below it. From 768 px it is one block, below the clip until 1024 px. -->
     <div class="max-w-2xl max-md:contents md:mt-4 md:max-lg:order-2 lg:col-start-1 lg:mt-8">
-      <DemoVideo class="text-white hover:text-gray-200 max-md:order-2 max-md:mt-3 max-md:flex max-md:min-h-[48px] max-md:w-full max-md:justify-center max-md:rounded-lg max-md:border max-md:border-white/40 max-md:no-underline" />
+      <DemoVideo class="text-white hover:text-gray-200 max-md:order-2 max-md:mt-5 max-md:flex max-md:min-h-[48px] max-md:w-full max-md:justify-center max-md:rounded-lg max-md:border max-md:border-white/40 max-md:no-underline" />
       <div class="max-md:order-4 max-md:mt-4">
         <p>
           <a href="/free-for-trainee-instructors/" class="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4 hover:text-gray-200">Trainee instructor? It's free while you train</a>
