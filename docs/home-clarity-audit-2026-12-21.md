@@ -9,7 +9,7 @@ Judged on sign-ups (phone sign-up starts from the homepage), not rankings. Title
 
 | # | Finding | Change |
 |---|---|---|
-| 1 | The phone was darkening the page. The site has no dark styles; Safari 27.3 (14 Dec 2026) can recolour light sites ("Adaptive Dark Mode"). White, grey and navy bands all came out near-black. | `<meta name="color-scheme" content="light only">` on the homepage, WebKit's documented opt-out. Other pages: John to decide, because it touches every page. |
+| 1 | The phone was darkening the page. The site has no dark styles; Safari 27.3 (14 Dec 2026) can recolour light sites ("Adaptive Dark Mode"). White, grey and navy bands all came out near-black. | `<meta name="color-scheme" content="light only">` on every page (John's yes, 21 Dec 2026), WebKit's documented opt-out. |
 | 2 | In normal light mode the bands barely differ either: white beside gray-50 is 1.05:1, and two pairs of neighbours were both white. | A visible tint (`brand-mist`, 1.15:1), strictly alternating with white and navy. Small print on it goes to gray-600 to stay readable. |
 | 3 | The clips were cropped so close that the screen's title was gone. "Move a lesson" cut off the line reading "Tomorrow 16:00 → Tomorrow 12:00". | Each step opens on the whole phone screen, then moves in. A dot shows each tap. |
 | 4 | Nothing said what a clip was showing, or whose phone it was. | A title ("Moving a lesson on your phone") and three numbered steps above each clip, with a bar that fills as it plays. |

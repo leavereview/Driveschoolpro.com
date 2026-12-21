@@ -71,10 +71,6 @@ const softwareApplicationSchema = {
   updatedTone="dark"
 >
   <Fragment slot="head">
-    <!-- Safari 27.3 (14 Dec 2026) recolours light pages for visitors who turn on its Adaptive Dark Mode. Here it made
-         the white, tinted and navy bands all but the same black. "light only" is WebKit's documented way to say no:
-         https://webkit.org/blog/18541/introducing-adaptive-dark-mode/ -->
-    <meta name="color-scheme" content="light only" />
     <!-- The hero's still is the first screen's largest image. -->
     <link rel="preload" as="image" href={HERO_CLIP.poster} type="image/webp" fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
