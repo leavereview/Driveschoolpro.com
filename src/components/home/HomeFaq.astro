@@ -41,7 +41,8 @@ const faqs = [
 ];
 ---
 <!-- No id here: FAQEnhanced renders its own id="faq". -->
-<section class="border-t border-gray-100 bg-gray-50 md:py-12">
+<!-- flow-root keeps the FAQ's own 48 px margins inside the band; without it they showed as a gap above and below. -->
+<section class="flow-root bg-white md:py-12">
   <div class="container-custom">
     <div class="mx-auto max-w-4xl">
       <FAQEnhanced site="driveschool" pageUrl={pageUrl} faqs={faqs} title="Frequently asked questions" />

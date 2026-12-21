@@ -1,13 +1,17 @@
 ---
 // One real review next to the hero, and the four facts people check before they sign up.
+// The review sits in its own card, like the ones further down: as bare text above the four facts, the two read as
+// one block (John's phone walk, 21 Dec 2026).
 // No Trustpilot score: src/data/trustpilot.ts forbids showing it without a paid Trustpilot plan.
 import ReviewQuote from '../ReviewQuote.astro';
 
 const points = ['UK GDPR compliant', 'Stripe-secured payments', 'Cancel anytime', 'Built for UK ADIs'];
 ---
-<section id="trust" class="border-b border-gray-100 bg-white py-6 md:py-10">
+<section id="trust" class="bg-brand-mist py-8 md:py-12">
   <div class="container-custom grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
-    <ReviewQuote id="richard" accent="navy" class="max-w-2xl [&_blockquote]:text-pretty" />
+    <div class="max-w-2xl rounded-xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
+      <ReviewQuote id="richard" accent="navy" class="!border-l-0 !pl-0 [&_blockquote]:text-pretty" />
+    </div>
     <ul class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm font-medium text-gray-700 md:grid-cols-1">
       {points.map((point) => (
         <li class="flex items-center gap-2">

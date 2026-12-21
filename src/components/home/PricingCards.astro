@@ -22,7 +22,7 @@ const cards = [
   },
 ];
 ---
-<section id="pricing" class="scroll-mt-20 border-t border-gray-100 bg-white py-10 md:py-20">
+<section id="pricing" class="scroll-mt-20 bg-brand-mist py-10 md:py-20">
   <div class="container-custom">
     <div class="mx-auto mb-6 max-w-3xl text-center md:mb-12">
       <h2 class="mb-2 text-2xl font-bold text-brand-navy md:mb-3 md:text-4xl">{OFFER.short}</h2>
@@ -42,7 +42,7 @@ const cards = [
         </div>
       ))}
     </div>
-    <p class="mx-auto mt-4 max-w-3xl text-center text-sm text-gray-500 md:mt-6">
+    <p class="mx-auto mt-4 max-w-3xl text-center text-sm text-gray-600 md:mt-6">
       From {PRICING.startDate}: a permanent Free plan up to {PRICING.free.lessonsPerMonth} lessons a month, Solo £{PRICING.solo.price} a month, School £{PRICING.school.price} + £{PRICING.school.perExtraInstructor} per extra instructor. {PRICING.vatNote}.
     </p>
   </div>
