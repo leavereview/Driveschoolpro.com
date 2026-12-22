@@ -7,6 +7,11 @@ description: Use when writing, planning, loading or scheduling DriveSchoolPro so
 
 The rules and evidence to apply every time posts are built. Background and sources: `docs/metricool-review-2026-10-20.md`. House rules in full: `brand/social/november-2026.md` §1.
 
+## Where posts may go (John, 22 Dec 2026)
+- **Videos showing John or his daughter go on YouTube only**: every skit (s-series), talking head (n09, n15, n39), pupil clip and car filming. Never schedule them to another network, even if it is connected.
+- **Facebook, Instagram and TikTok are off** and disconnected in Metricool. Schedule nothing to them until John says they are back. The advice for them below is kept for then.
+- The videos of them already on the website stay (John, same day).
+
 ## Before writing
 1. Read prices and dates from `src/config/offer.ts` (never from memory or old posts). Today: free until 31 March 2027; then Free (1 instructor, 60 lessons/month), Solo £22, School £22 + £10 per extra instructor; founding £15 (School £15 + £8) for cards added by 1 March 2027; no VAT.
 2. Only claim features that are live. If unsure, check the app repo (`~/Projects-code/driveschoolpro`) or `scripts/verify-claims.js`. Known no-gos: bulk import, parent accounts, CSV/data export, text or WhatsApp reminders as live, calendar export.

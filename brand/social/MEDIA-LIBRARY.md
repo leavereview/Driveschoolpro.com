@@ -144,6 +144,7 @@ Index paths must exist on the box or the planner is never offered the asset. The
 | car-009 | carousel | - | - | https://driveschoolpro.com/social/video/auto/car-009-01.png |
 
 ## Rules that apply to every post
+- **Videos showing John or his daughter go on YouTube only** (John, 22 Dec 2026). This covers §3's skits, talking heads, pupil clips and car filming, and any ad cut from them. Facebook, Instagram and TikTok are switched off. "Use them" in §3 means on YouTube. The videos already on the website stay.
 - Follow the house rules in `november-2026.md`: UK English, plain words, no hype, and no emojis in body text (one is fine in an Instagram first line). Label acted skits as "acted".
 - Claim only features that exist: diary, reminders, card payments (including pay at booking), DVSA 27-skill progress, briefings, invoices.
 - Use made-up names in fake chats.
