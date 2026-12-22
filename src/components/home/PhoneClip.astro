@@ -13,7 +13,7 @@
  * preload="none", a poster, fixed width and height, an aria-label, and the real source in data-src.
  * No clip is downloaded until the page has finished loading and the clip is near the screen, so the
  * hero's poster is the first screen's largest image (the page preloads it; see HERO_POSTER in HomeHero).
- * Under "reduce motion" nothing plays by itself: the poster stays, with controls.
+ * Every clip has a play/pause button. Under "reduce motion" nothing plays until the visitor presses it.
  */
 interface Props {
   src: string;
@@ -46,18 +46,27 @@ const { src, poster, alt, phone, title, steps, width = 1080, height = 1350, clas
       ))}
     </ol>
   </figcaption>
-  <video
-    class="home-clip block h-auto w-full bg-white"
-    width={width}
-    height={height}
-    poster={poster}
-    aria-label={alt}
-    data-src={src}
-    muted
-    loop
-    playsinline
-    preload="none"
-  ></video>
+  <div class="relative">
+    <video
+      class="home-clip block h-auto w-full bg-white"
+      width={width}
+      height={height}
+      poster={poster}
+      aria-label={alt}
+      data-src={src}
+      muted
+      loop
+      playsinline
+      preload="none"
+    ></video>
+    <!-- Motion longer than 5 seconds must be stoppable (WCAG 2.2.2). Shown by the script. -->
+    <button type="button" data-clip-toggle hidden aria-label="Play clip" class="absolute bottom-1 right-1 flex h-11 w-11 items-center justify-center text-white">
+      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy/75 shadow-md">
+        <svg data-icon-play class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg data-icon-pause class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+      </span>
+    </button>
+  </div>
 </figure>
 
 <script>
@@ -81,38 +90,56 @@ const { src, poster, alt, phone, title, steps, width = 1080, height = 1350, clas
     video.addEventListener('playing', () => requestAnimationFrame(draw));
   };
 
+  // Under "reduce motion" every clip waits for the visitor. Otherwise it plays while it is near the
+  // screen, unless the visitor paused it.
+  const held = new Set<HTMLVideoElement>();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const play = (video: HTMLVideoElement) => {
+    if (!video.src && video.dataset.src) video.src = video.dataset.src;
+    video.play().catch(() => { /* autoplay refused: the still and the play button stay */ });
+  };
+
   if (clips.length) {
-    clips.forEach(follow);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Moving pictures can make some people ill. Keep the still and let them press play.
-      clips.forEach((video) => {
-        if (video.dataset.src) video.src = video.dataset.src;
-        video.controls = true;
-      });
-    } else {
-      const start = () => {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const video = entry.target as HTMLVideoElement;
-              if (!entry.isIntersecting) {
-                video.pause();
-                return;
-              }
-              if (!video.src && video.dataset.src) video.src = video.dataset.src;
-              // A refused play() means the browser blocked autoplay: show controls, not a dead frame.
-              video.play().catch(() => {
-                video.controls = true;
-              });
-            });
-          },
-          { rootMargin: '200px 0px' },
-        );
-        clips.forEach((video) => observer.observe(video));
+    clips.forEach((video) => {
+      follow(video);
+      if (reduceMotion) held.add(video);
+      const button = video.parentElement?.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+      if (!button) return;
+      const sync = () => {
+        button.setAttribute('aria-label', video.paused ? 'Play clip' : 'Pause clip');
+        button.querySelector('[data-icon-play]')?.classList.toggle('hidden', !video.paused);
+        button.querySelector('[data-icon-pause]')?.classList.toggle('hidden', video.paused);
       };
-      // Never compete with the first paint: every clip waits for the page to finish loading.
-      if (document.readyState === 'complete') start();
-      else window.addEventListener('load', start, { once: true });
-    }
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      button.addEventListener('click', () => {
+        if (video.paused) {
+          held.delete(video);
+          play(video);
+        } else {
+          held.add(video);
+          video.pause();
+        }
+      });
+      button.hidden = false;
+    });
+
+    const start = () => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target as HTMLVideoElement;
+            if (!entry.isIntersecting) video.pause();
+            else if (!held.has(video)) play(video);
+          });
+        },
+        { rootMargin: '200px 0px' },
+      );
+      clips.forEach((video) => observer.observe(video));
+    };
+    // Never compete with the first paint: every clip waits for the page to finish loading.
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
   }
 </script>
