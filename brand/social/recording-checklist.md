@@ -102,3 +102,9 @@ AirDrop everything to the Mac and put it in `~/Projects-code/reference/drivescho
 - [ ] Pupil-app skit (about 15 s): John's daughter as the pupil, typing four quick questions on her phone in the car, while John waits with a flask. Fits the nine-at-night joke and the skits that did best.
 - [ ] Screen recording of a lesson block counting down in the app with demo data (about 15 s): buy a block, book a lesson, balance drops by one. We have no lesson-packages clip.
 - [ ] Frosty-morning routine in John's car (about 20 s): clearing the windows, demisting, wiping the lights, then the pupil saying it out loud. A real winter tip clip for Useful and Show slots.
+
+## Filming suggestions 2026-12-24
+
+- [ ] John in the car, 20 seconds to camera: the first thing he checks before a pupil's first lesson in the dark, filmed at dusk, for a winter Useful tip.
+- [ ] Phone screen recording, 15 seconds, of the lesson briefing appearing before a lesson with demo data, for a Show clip.
+- [ ] A short acted skit with his daughter, about 15 seconds, of a pupil booking a test they are not ready for, for a Laugh slot.
