@@ -119,9 +119,10 @@ const comparisonData = [
 // Enhanced FAQ Items
 const faqItems = [
   {
-    question: "What is driving school management software?",
-    answer: "Driving school management software is an all-in-one platform that handles student records, scheduling, payments, instructor management, and reporting. It replaces spreadsheets and paper records with automated digital systems that cut admin time — early users report saving 10+ hours a week — and bring student records, scheduling, payments, and reporting into one place.",
+    question: "What is a driving school management system?",
+    answer: "A driving school management system is software that runs the whole school in one place: every instructor's diary, online booking, pupil records and DVSA progress, reminders, invoices and pupil balances, and, for multi-car schools, vehicles and staff logins. \"Management system\" and \"management software\" mean the same thing. A booking tool covers the diary and payments but not DVSA progress, vehicles or instructors.",
     links: [
+      { text: 'Management system or booking tool?', url: '#system-or-booking-tool' },
       { text: 'View all features', url: '/features/' },
       { text: 'See pricing', url: '/pricing/' }
     ]
@@ -221,20 +222,21 @@ const faqItems = [
 const schemaMarkup = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Driving School Management Software: Complete Guide",
-  "description": "Everything you need to know about management software for driving schools. Student records, payments, instructor management, and business analytics.",
+  "headline": "Driving School Management System: Complete Guide",
+  "description": "Everything you need to know about a driving school management system. Student records, payments, instructor management, and business analytics.",
   "author": {
     "@type": "Organization",
     "name": "DriveSchoolPro"
   },
   "datePublished": "2025-01-01",
-  "dateModified": "2026-11-28"
+  "dateModified": "2026-12-28"
 };
 ---
 
 <BaseLayout
-  title="Driving School Management Software: Pupils, Diary, Payments"
-  description="Driving school management software for UK ADIs: track each pupil's DVSA progress, test readiness, bookings and pass rates. Free until 31 March 2027."
+  title="Driving School Management System: Diary, Pupils, Payments"
+  description="A driving school management system for UK schools and ADIs: every instructor's diary, pupils' DVSA progress, payments and vehicles. Free until 31 March 2027."
+  modifiedDate="2026-12-28"
   image="/images/marketing/dvsa-progress-tracking.webp"
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
@@ -253,11 +255,11 @@ const schemaMarkup = {
     <div class="container-custom relative">
       <div class="max-w-3xl">
         <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Complete Guide</span>
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">Driving School Management Software</h1>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Driving School Management System</h1>
         <p class="text-xl text-gray-300 mb-4">
-          <strong>Driving school student management software</strong> centralizes pupil records, DVSA progress tracking, driving test readiness, scheduling, payments, and reporting into one integrated system — purpose-built for UK ADIs.
+          DriveSchoolPro is a <strong>driving school management system</strong>: management software that puts every instructor's diary, pupil records, DVSA progress, driving test readiness, payments, vehicles and reporting in one place, built for UK schools and ADIs.
         </p>
-        <p class="text-gray-400 mb-8">Last updated: November 2026 | Reading time: 12 minutes</p>
+        <p class="text-gray-400 mb-8">Last updated: December 2026 | Reading time: 12 minutes</p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href={OFFER.ctaPrimary.href} class="btn-primary text-lg px-8 py-4">{OFFER.ctaPrimary.label}</a>
           <a href="#what-is" class="btn-secondary text-lg px-8 py-4">Read the Guide</a>
@@ -267,8 +269,8 @@ const schemaMarkup = {
   </section>
 
   <!-- Featured Answer -->
-  <FeaturedAnswer question="What is driving school management software?">
-    Driving school management software is an all-in-one platform that handles student records, DVSA competency tracking, scheduling, invoicing, instructor management, and business reporting. It replaces spreadsheets and paper files with automated systems that cut admin time — early users report saving 10+ hours a week — through features like three-way conflict detection, automated reminders, and a student self-service portal.
+  <FeaturedAnswer question="What is a driving school management system?">
+    A driving school management system (or driving school management software) is an all-in-one platform that handles student records, DVSA competency tracking, scheduling, invoicing, instructor management, and business reporting. It replaces spreadsheets and paper files with automated systems that cut admin time — early users report saving 10+ hours a week — through features like three-way conflict detection, automated reminders, and a student self-service portal.
   </FeaturedAnswer>
 
   <!-- Statistics Section -->
@@ -287,7 +289,8 @@ const schemaMarkup = {
         <div class="bg-white p-6 rounded-lg shadow-sm">
           <h2 class="text-xl font-bold text-brand-navy mb-4">In This Guide</h2>
           <ul class="grid md:grid-cols-2 gap-2 text-gray-700">
-            <li><a href="#what-is" class="hover:text-brand-red">→ What Is Management Software?</a></li>
+            <li><a href="#what-is" class="hover:text-brand-red">→ What Is a Management System?</a></li>
+            <li><a href="#system-or-booking-tool" class="hover:text-brand-red">→ Management System or Booking Tool?</a></li>
             <li><a href="#key-features" class="hover:text-brand-red">→ Key Features</a></li>
             <li><a href="#student-management" class="hover:text-brand-red">→ Student Management</a></li>
             <li><a href="#test-management" class="hover:text-brand-red">→ Driving Test Tracking</a></li>
@@ -307,9 +310,9 @@ const schemaMarkup = {
     <div class="container-custom">
       <div class="max-w-4xl mx-auto prose prose-lg">
 
-        <h2 id="what-is" class="text-3xl font-bold text-brand-navy mb-6">What Is Driving School Management Software?</h2>
+        <h2 id="what-is" class="text-3xl font-bold text-brand-navy mb-6">What Is a Driving School Management System?</h2>
 
-        <p><strong>Driving school management software</strong> is a comprehensive platform that handles all aspects of running a driving school: student records, scheduling, payments, instructor management, communication, and business reporting. It replaces the patchwork of spreadsheets, paper files, and separate tools that many schools rely on.</p>
+        <p>A <strong>driving school management system</strong>, also called driving school management software, is a comprehensive platform that handles all aspects of running a driving school: student records, scheduling, payments, instructor management, communication, and business reporting. It replaces the patchwork of spreadsheets, paper files, and separate tools that many schools rely on.</p>
 
         <p>The goal is simple: spend less time on admin and more time growing your business and teaching students to drive safely.</p>
 
@@ -321,6 +324,28 @@ const schemaMarkup = {
           <li><strong>Better decisions:</strong> Real-time reporting shows what's working and what needs attention.</li>
           <li><strong>Professional image:</strong> Professional invoicing, automated communications, and a student portal make you look modern and organised.</li>
         </ul>
+
+        <h2 id="system-or-booking-tool" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Management System or Booking Tool?</h2>
+
+        <p>Many schools start with a booking tool or a shared calendar. That covers the diary and taking payment, and stops there. A management system also keeps the things a booking tool can't: each pupil's progress against the DVSA skills, test dates, balances, instructors and cars.</p>
+
+        <div class="not-prose overflow-x-auto my-6">
+          <table class="w-full text-left text-sm border border-gray-200">
+            <thead class="bg-gray-50 text-brand-navy">
+              <tr><th class="p-3">You need to…</th><th class="p-3">Booking tool</th><th class="p-3">Management system</th></tr>
+            </thead>
+            <tbody class="text-gray-700">
+              <tr class="border-t"><td class="p-3">Let pupils book and pay online</td><td class="p-3">Yes</td><td class="p-3">Yes</td></tr>
+              <tr class="border-t"><td class="p-3">Record DVSA progress after each lesson</td><td class="p-3">No</td><td class="p-3">Yes, 27 skills</td></tr>
+              <tr class="border-t"><td class="p-3">See who owes you money</td><td class="p-3">Sometimes</td><td class="p-3">Yes, a ledger for each pupil</td></tr>
+              <tr class="border-t"><td class="p-3">Stop a pupil, instructor or car being double-booked</td><td class="p-3">Diary only</td><td class="p-3">Yes, all three are checked</td></tr>
+              <tr class="border-t"><td class="p-3">Give each instructor their own login</td><td class="p-3">Rarely</td><td class="p-3">Yes, with role-based access</td></tr>
+              <tr class="border-t"><td class="p-3">Track MOT, insurance and tax on each car</td><td class="p-3">No</td><td class="p-3">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Who needs which?</strong> If you teach on your own and only want pupils to book and pay online, a booking tool can be enough; DriveSchoolPro covers that too, and adds the DVSA progress and pupil balances. If you run more than one instructor or car, you want a management system, because the diary, the pupils and the cars all depend on each other.</p>
 
         <h2 id="key-features" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Key Features of Driving School Management Software</h2>
 
