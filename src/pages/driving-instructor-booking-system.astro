@@ -31,7 +31,7 @@ const pageUrl = 'https://driveschoolpro.com/driving-instructor-booking-system/';
 const options = [
   { label: 'Pupils book at any hour without messaging you', values: [true, true, false] },
   { label: 'Only offers times you are actually free', values: ['From your working hours and diary', 'If you keep its calendar up to date', false] },
-  { label: 'Checks the pupil, the instructor and the car', values: [true, 'Your own calendar only', false] },
+  { label: 'Checks the pupil, the instructor and the car', values: ['All three on lessons you add; online bookings check your diary only', 'Your own calendar only', false] },
   { label: 'Travel buffer between lessons', values: ['Up to two hours', 'Usually', false] },
   { label: 'Booking lands next to the pupil’s record and progress', values: [true, false, false] },
   { label: 'Card payment or prepaid lessons at booking', values: [true, 'Card, if connected', false] },
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: 'What is the best booking software for driving instructors?',
-    answer: "For a UK ADI, the best driving instructor booking software reads your real diary, so pupils can only pick times you are actually free, and checks the pupil, the instructor and the car before confirming. It should also apply your notice and travel-time rules and put the booking next to the pupil's record. General booking tools can take bookings but do not know about pupils, cars or DVSA progress. DriveSchoolPro does all of these, and is free until 31 March 2027.",
+    answer: "For a UK ADI, the best driving instructor booking software reads your real diary, so pupils can only pick times you are actually free, and checks the pupil, the instructor and the car before confirming. It should also apply your notice and travel-time rules and put the booking next to the pupil's record. General booking tools can take bookings but do not know about pupils, cars or DVSA progress. DriveSchoolPro does these with one limit: the pupil and car checks run on lessons you add, not on online bookings, which are only offered in your free time. It is free until 31 March 2027.",
     links: [{ text: 'Online booking in detail', url: '/features/online-booking/' }],
   },
 
@@ -104,7 +104,7 @@ const softwareSchema = {
   name: 'DriveSchoolPro',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, iOS, Android',
-  description: 'Driving instructor booking system: pupils book lessons online from your website or the pupil app, into your real availability, with clash checks across pupil, instructor and car and optional card payment at booking.',
+  description: 'Driving instructor booking system: pupils book lessons online from your website or the pupil app, into your real availability, with clash checks on the instructor’s diary and optional card payment at booking.',
   url: 'https://driveschoolpro.com/',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: OFFER.meta },
 };
@@ -136,8 +136,7 @@ const softwareSchema = {
         <p class="text-xl text-gray-300 mb-4">
           Driving instructor booking that runs while you teach: pupils book their own lessons online,
           from a button on your website or from their app, at ten at night or in the middle of a
-          lesson. Every booking is checked against your diary, your rules and the car before it
-          lands, with the pupil's details already attached. No more scrolling back through messages
+          lesson. Every booking is checked against your diary and your rules before it lands, with the pupil's details already attached. No more scrolling back through messages
           to find a free slot.
         </p>
         <p class="text-gray-400 mb-8">Web, iPhone and Android &middot; {OFFER.short} &middot; No card needed</p>
@@ -154,8 +153,7 @@ const softwareSchema = {
     first. It shows only the slots you would agree to, based on your working hours, your existing
     lessons and your rules on notice and travel time, then puts the booking straight into your
     diary with the pupil's contact details and pick-up address. DriveSchoolPro does this from a
-    widget on your own website and from the pupils' app, and checks every booking against the pupil,
-    the instructor and the car.
+    widget on your own website and from the pupils' app, and only offers times the instructor is free.
   </FeaturedAnswer>
 
   <section class="section bg-white">
@@ -237,8 +235,9 @@ const softwareSchema = {
         <li class="card p-5"><strong class="text-brand-navy">Cancellation notice.</strong> One hour up to 72 hours, with separate switches for cancelling and rescheduling online.</li>
       </ul>
       <p class="text-lg text-gray-600 max-w-3xl">
-        Every online booking is then checked against the pupil, the instructor and the car, exactly
-        like a lesson you add yourself, so it cannot double-book anyone or anything.
+        An online booking is only offered in the instructor's free time, so the instructor cannot be
+        double-booked. Unlike a lesson you add yourself, it is not checked against the pupil's other
+        lessons or the car.
       </p>
       <p class="text-lg text-gray-600 max-w-3xl mt-4">
         Cancellations follow the same logic. Inside the notice period you set, a pupil cannot cancel or
@@ -344,9 +343,9 @@ const softwareSchema = {
       </p>
       <p class="text-lg text-gray-600 mb-4">
         In a school, pupils can pick an instructor or choose "any available", and the system offers
-        the times when an instructor is free. Because every booking is checked
-        against the car as well as the instructor, two instructors sharing a vehicle can't both be
-        booked into it.
+        the times when an instructor is free. Lessons you add are checked against the car as well as the instructor, so two instructors
+        sharing a vehicle can't both be booked into it that way. Online bookings arrive with no car
+        on them; the car is checked when you add one.
       </p>
       <p class="text-lg text-gray-600">
         Each instructor sees their own diary on their phone, and the office sees everyone's. For the
