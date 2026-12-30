@@ -120,7 +120,7 @@ const comparisonData = [
 const faqItems = [
   {
     question: "What is a driving school management system?",
-    answer: "A driving school management system is software that runs the whole school in one place: every instructor's diary, online booking, pupil records and DVSA progress, reminders, invoices and pupil balances, and, for multi-car schools, vehicles and staff logins. \"Management system\" and \"management software\" mean the same thing. A booking tool covers the diary and payments but not DVSA progress, vehicles or instructors.",
+    answer: "A driving school management system is software that runs the whole school in one place: every instructor's diary, online booking, pupil records and DVSA progress, reminders, invoices and pupil balances, and, for multi-car schools, vehicles and staff logins. \"Management system\" and \"management software\" mean the same thing. A booking tool covers the diary and payments but not DVSA progress.",
     links: [
       { text: 'Management system or booking tool?', url: '#system-or-booking-tool' },
       { text: 'View all features', url: '/features/' },
@@ -229,14 +229,14 @@ const schemaMarkup = {
     "name": "DriveSchoolPro"
   },
   "datePublished": "2025-01-01",
-  "dateModified": "2026-12-28"
+  "dateModified": "2026-12-30"
 };
 ---
 
 <BaseLayout
   title="Driving School Management System: Diary, Pupils, Payments"
-  description="A driving school management system for UK schools and ADIs: every instructor's diary, pupils' DVSA progress, payments and vehicles. Free until 31 March 2027."
-  modifiedDate="2026-12-28"
+  description="A driving school management system for UK schools and ADIs: instructor diaries, pupils' DVSA progress, payments and vehicles. Free until 31 March 2027."
+  modifiedDate="2026-12-30"
   image="/images/marketing/dvsa-progress-tracking.webp"
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
@@ -327,7 +327,7 @@ const schemaMarkup = {
 
         <h2 id="system-or-booking-tool" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Management System or Booking Tool?</h2>
 
-        <p>Many schools start with a booking tool or a shared calendar. That covers the diary and taking payment, and stops there. A management system also keeps the things a booking tool can't: each pupil's progress against the DVSA skills, test dates, balances, instructors and cars.</p>
+        <p>Many schools start with a booking tool or a shared calendar. That usually covers the diary and taking payment, and little more. A management system also keeps the things a booking tool usually doesn't: each pupil's progress against the DVSA skills, test dates, balances, instructors and cars.</p>
 
         <div class="not-prose overflow-x-auto my-6">
           <table class="w-full text-left text-sm border border-gray-200">
@@ -338,9 +338,9 @@ const schemaMarkup = {
               <tr class="border-t"><td class="p-3">Let pupils book and pay online</td><td class="p-3">Yes</td><td class="p-3">Yes</td></tr>
               <tr class="border-t"><td class="p-3">Record DVSA progress after each lesson</td><td class="p-3">No</td><td class="p-3">Yes, 27 skills</td></tr>
               <tr class="border-t"><td class="p-3">See who owes you money</td><td class="p-3">Sometimes</td><td class="p-3">Yes, a ledger for each pupil</td></tr>
-              <tr class="border-t"><td class="p-3">Stop a pupil, instructor or car being double-booked</td><td class="p-3">Diary only</td><td class="p-3">Yes, all three are checked</td></tr>
-              <tr class="border-t"><td class="p-3">Give each instructor their own login</td><td class="p-3">Rarely</td><td class="p-3">Yes, with role-based access</td></tr>
-              <tr class="border-t"><td class="p-3">Track MOT, insurance and tax on each car</td><td class="p-3">No</td><td class="p-3">Yes</td></tr>
+              <tr class="border-t"><td class="p-3">Stop a pupil, instructor or car being double-booked</td><td class="p-3">Diary; some check cars</td><td class="p-3">Yes, all three on bookings your team makes</td></tr>
+              <tr class="border-t"><td class="p-3">Give each instructor their own login</td><td class="p-3">Sometimes</td><td class="p-3">Yes, with role-based access</td></tr>
+              <tr class="border-t"><td class="p-3">Track MOT, insurance and tax on each car</td><td class="p-3">Usually not</td><td class="p-3">Yes, with email reminders, in early access and on the School plan</td></tr>
             </tbody>
           </table>
         </div>
@@ -527,7 +527,7 @@ const schemaMarkup = {
 
         <h3 class="text-xl font-bold text-brand-navy mt-8 mb-4">Self-Service for Instructors</h3>
 
-        <p>Give instructors their own login with role-based access (Owner, Manager, Instructor, Staff) to:</p>
+        <p>Give instructors their own login with role-based access (there are Owner and Staff roles, and instructors sign in as Staff) to:</p>
 
         <ul class="space-y-2">
           <li>View their schedule on any device (fully responsive web app)</li>
