@@ -50,7 +50,7 @@ export function planOffers() {
       ...common,
       "@id": `${BASE}#solo`,
       name: "Solo plan",
-      description: `For one instructor: unlimited lessons, every feature, text and WhatsApp reminders when they launch (coming soon). £${P.solo.price} a month, no VAT charged.`,
+      description: `Unlimited lessons and every feature for one instructor, with text and WhatsApp reminders when they launch (coming soon). Vehicle tracking and staff roles are on the School plan. £${P.solo.price} a month, no VAT charged.`,
       price: String(P.solo.price),
       priceSpecification: monthly(P.solo.price),
       validFrom: "2027-04-01",
