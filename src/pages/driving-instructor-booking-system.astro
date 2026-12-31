@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: 'What is the best booking software for driving instructors?',
-    answer: "For a UK ADI, the best driving instructor booking software reads your real diary, so pupils can only pick times you are actually free, and checks the pupil, the instructor and the car before confirming. It should also apply your notice and travel-time rules and put the booking next to the pupil's record. General booking tools can take bookings but do not know about pupils, cars or DVSA progress. DriveSchoolPro does these with one limit: the pupil and car checks run on lessons you add, not on online bookings, which are only offered in your free time. It is free until 31 March 2027.",
+    answer: "For a UK ADI, the best driving instructor booking software reads your real diary, lets pupils pick only times you are actually free, and checks the pupil, the instructor and the car on lessons you book yourself. It should also apply your notice and travel-time rules and put the booking next to the pupil's record. General booking tools can take bookings but do not know about pupils, cars or DVSA progress. DriveSchoolPro does all of these, and is free until 31 March 2027.",
     links: [{ text: 'Online booking in detail', url: '/features/online-booking/' }],
   },
 
@@ -236,8 +236,8 @@ const softwareSchema = {
       </ul>
       <p class="text-lg text-gray-600 max-w-3xl">
         An online booking is only offered in the instructor's free time, so the instructor cannot be
-        double-booked. Unlike a lesson you add yourself, it is not checked against the pupil's other
-        lessons or the car.
+        double-booked. Unlike a lesson you add yourself, it is not checked against the pupil's other lessons when they
+        book, and it has no car on it until you add one. The car is checked then.
       </p>
       <p class="text-lg text-gray-600 max-w-3xl mt-4">
         Cancellations follow the same logic. Inside the notice period you set, a pupil cannot cancel or
@@ -316,7 +316,7 @@ const softwareSchema = {
       <ol class="space-y-5 text-lg text-gray-700 list-decimal pl-6">
         <li><strong class="text-brand-navy">Does it read your real diary?</strong> If lessons you add yourself don't block the slot, a pupil will book over them.</li>
         <li><strong class="text-brand-navy">Can you protect travel time?</strong> Door-to-door lessons need a gap after each one, and it should be set once, not remembered.</li>
-        <li><strong class="text-brand-navy">Does it check the car?</strong> In a school with shared cars, a booking that only checks the instructor can still put two lessons in one vehicle.</li>
+        <li><strong class="text-brand-navy">Does it check the car?</strong> In a school with shared cars, a diary that only checks the instructor can still put two lessons in one vehicle.</li>
         <li><strong class="text-brand-navy">Who controls cancellations?</strong> Look for a notice period that stops late online cancellations and sends the pupil back to you.</li>
         <li><strong class="text-brand-navy">Where does the booking end up?</strong> The best place is next to the pupil's record, payments and progress, not in a separate calendar you copy from.</li>
         <li><strong class="text-brand-navy">What does it do about payment?</strong> Card at booking, prepaid lessons, or neither: check it matches how you are paid today.</li>

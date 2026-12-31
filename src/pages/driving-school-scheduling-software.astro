@@ -28,7 +28,7 @@ const schedulingStats = [
   {
     label: 'Conflict Detection',
     value: '3-way',
-    context: 'Checks student, instructor and vehicle before every booking'
+    context: 'Checks student, instructor and vehicle on every lesson you add'
   },
   {
     label: 'Repeating Lessons',
@@ -119,7 +119,7 @@ const faqItems = [
   },
   {
     question: "Is booking software good for driving schools?",
-    answer: "Yes, once booking and rescheduling by message takes up real time. Booking software lets pupils book outside your working hours, stops instructors being double-booked, and sends reminders without anyone in the office remembering to. The trade-off is that online bookings follow rules you set in advance: in DriveSchoolPro they are confirmed straight away, with no approve-first step.",
+    answer: "Yes, once booking and rescheduling by message takes up real time. Booking software lets pupils book outside your working hours, stops instructors being double-booked (and cars, on lessons you add), and sends reminders without anyone in the office remembering to. The trade-off is that online bookings follow rules you set in advance: in DriveSchoolPro they are confirmed straight away, with no approve-first step.",
     links: [
       { text: 'Driving instructor booking system', url: '/driving-instructor-booking-system/' }
     ]
@@ -272,7 +272,7 @@ const schemaMarkup = {
 
   <!-- Featured Answer -->
   <FeaturedAnswer question="What is driving school booking and scheduling software?">
-    Driving school booking and scheduling software is a shared lesson diary that pupils can also book into online. It shows each instructor's free times, checks that the pupil, the instructor and the car are all free before a lesson is saved, and sends the pupil a reminder automatically. DriveSchoolPro does this on the web, iPhone and Android, with a booking button for your website, and is free until 31 March 2027.
+    Driving school booking and scheduling software is a shared lesson diary that pupils can also book into online. It shows each instructor's free times, checks that the pupil, the instructor and the car are all free when you add a lesson, and sends the pupil a reminder automatically. DriveSchoolPro does this on the web, iPhone and Android, with a booking button for your website, and is free until 31 March 2027.
   </FeaturedAnswer>
 
   <!-- Statistics Section -->
@@ -327,7 +327,7 @@ const schemaMarkup = {
 
         <h2 id="booking-software" class="text-3xl font-bold text-brand-navy mt-12 mb-6">Driving School Booking Software: How Online Booking Works</h2>
 
-        <p><strong>With driving school booking software, pupils book their own lessons online and the booking goes straight into the right instructor's diary.</strong> In DriveSchoolPro pupils book from a button on your school's website or from their app. They pick a lesson type, an instructor or "any available", a day and a time, and only see slots that are free for the instructor and the car. The booking is confirmed straight away and the pupil gets an email reminder before the lesson.</p>
+        <p><strong>With driving school booking software, pupils book their own lessons online and the booking goes straight into the right instructor's diary.</strong> In DriveSchoolPro pupils book from a button on your school's website or from their app. They pick a lesson type, an instructor or "any available", a day and a time, and only see times the instructor is free. The booking is confirmed straight away and the pupil gets an email reminder before the lesson.</p>
 
         <p>You stay in control through rules set in advance: how much notice pupils must give, how far ahead they can book, whether same-day bookings are allowed, a travel buffer between lessons, a limit on upcoming bookings per pupil and whether pupils can cancel or reschedule online. If you connect Stripe, pupils can pay by card when they book, or use prepaid lessons from a package.</p>
 
