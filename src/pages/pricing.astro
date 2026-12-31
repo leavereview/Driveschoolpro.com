@@ -82,7 +82,7 @@ const plans = [
     points: [
       "1 instructor",
       `Up to ${P.free.lessonsPerMonth} lessons a month`,
-      "Every feature, including AI lesson briefings",
+      "Every feature for one instructor, including AI lesson briefings",
       "Email reminders",
       "Online booking, invoicing and pupil portal",
     ],
@@ -96,7 +96,7 @@ const plans = [
     points: [
       "1 instructor",
       "Unlimited lessons",
-      "Every feature, including AI lesson briefings",
+      "Every feature for one instructor, including AI lesson briefings",
       "Text and WhatsApp reminders (coming soon)",
       `Founding price £${P.founding.price} for ${P.founding.lockMonths} months`,
     ],
@@ -178,6 +178,7 @@ const plans = [
             </div>
           ))}
         </div>
+        <p class="mt-4 text-center text-sm text-gray-600">Vehicle tracking and staff roles are on School.</p>
         <div class="mt-8 max-w-3xl mx-auto bg-brand-red-light rounded-xl p-6 text-center">
           <h3 class="font-bold text-brand-navy mb-2">Founding member price: £{P.founding.price} a month for {P.founding.lockMonths} months</h3>
           <p class="text-gray-700 text-sm">Add a card by {P.founding.cardBy} and pay £{P.founding.price} a month instead of £{P.solo.price} (School: £{P.founding.price} + £{P.founding.perExtraInstructor} per extra instructor), locked from {P.startDate} for {P.founding.lockMonths} months. Nothing is charged before {P.startDate}. If you do nothing, your account simply moves to the Free plan.</p>
